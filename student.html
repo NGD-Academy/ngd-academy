@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/portal.css">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="config/supabase-config.js"></script>
   <script src="assets/portal-common.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow"></head>
@@ -315,9 +315,9 @@
 
   document.getElementById("profile").innerHTML = `
     <div class="userline">
-      ${user.user_metadata?.avatar_url
+      ${safeUrl(user.user_metadata?.avatar_url)
         ? `<img class="avatar"
-                src="${esc(user.user_metadata.avatar_url)}"
+                src="${esc(safeUrl(user.user_metadata.avatar_url))}"
                 alt="">`
         : ""}
       <div>
