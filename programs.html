@@ -7,314 +7,16 @@
   <meta name="description" content="استكشف مسارات وكورسات NGD Academy الحالية والقادمة والسابقة وروابط التسجيل والتسجيلات المتاحة.">
   <title>الكورسات والمسارات | NGD Academy</title>
   <link rel="stylesheet" href="assets/site.css">
-
-  <style>
-    :root {
-      --navy: #092342;
-      --gold: #B48F4C;
-      --ivory: #F9F7F1;
-      --muted: #707A84;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--ivory);
-      color: var(--navy);
-      font-family: Arial, sans-serif;
-    }
-
-    .top {
-      background: var(--navy);
-      color: white;
-      padding: 18px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      color: white;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: .04em;
-    }
-
-    .nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .nav a:hover { color: var(--gold); }
-
-    .hero {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 54px 20px 62px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4vw, 44px);
-      margin: 0 0 14px;
-    }
-
-    .hero p {
-      color: #e2e8f0;
-      margin: 0 auto;
-      max-width: 720px;
-      line-height: 1.9;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: 0 auto;
-      padding: 42px 0 64px;
-    }
-
-    .back-link {
-      display: inline-block;
-      color: var(--navy);
-      margin-bottom: 28px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .section-head h2 {
-      margin: 0 0 8px;
-      font-size: 27px;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .count {
-      border: 1px solid #e5d6b9;
-      border-radius: 999px;
-      padding: 8px 14px;
-      white-space: nowrap;
-      font-size: 13px;
-    }
-
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .course-card {
-      background: white;
-      border: 1px solid #e1e5e9;
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-      box-shadow: 0 5px 20px rgba(9, 35, 66, .04);
-    }
-
-    .course-image {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      background: #e8ebef;
-    }
-
-    .course-image-placeholder {
-      height: 120px;
-      background: linear-gradient(135deg, #092342, #284760);
-    }
-
-    .course-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .course-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .pill {
-      display: inline-block;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      background: #f7f0e3;
-      color: #7b602f;
-    }
-
-    .pill-open {
-      background: #e8f5ec;
-      color: #21683b;
-    }
-
-    .pill-completed {
-      background: #edf0f4;
-      color: #596575;
-    }
-
-    .pill-coming {
-      background: #fff3d8;
-      color: #805c13;
-    }
-
-    .course-card h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-      line-height: 1.5;
-    }
-
-    .course-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.9;
-      margin: 0 0 16px;
-      white-space: pre-line;
-    }
-
-    .course-details {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      margin-bottom: 18px;
-    }
-
-    .course-details div {
-      margin-bottom: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .course-actions {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 11px 15px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .btn:hover { filter: brightness(.96); }
-
-    .btn-secondary {
-      border: 1px solid #d7dce2;
-      color: var(--navy);
-      background: white;
-    }
-
-    .notice {
-      margin-top: 28px;
-      padding: 16px 18px;
-      border: 1px solid #ead6ad;
-      border-radius: 10px;
-      background: #fff7e8;
-      color: #66512c;
-      line-height: 1.8;
-      font-size: 13px;
-    }
-
-    .state {
-      background: white;
-      border: 1px solid #e1e5e9;
-      border-radius: 14px;
-      padding: 34px 20px;
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.9;
-      grid-column: 1 / -1;
-    }
-
-    .state h3 {
-      color: var(--navy);
-      margin: 0 0 8px;
-    }
-
-    .course-section { margin-top: 44px; }
-
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    footer a { color: #e5c98d; }
-
-    @media(max-width: 850px) {
-      .course-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media(max-width: 560px) {
-      .course-grid { grid-template-columns: 1fr; }
-      .top { align-items: flex-start; }
-      .nav { gap: 12px; }
-      .container { padding-top: 30px; }
-    }
-  </style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#092342"><link rel="canonical" href="https://ngd-academy.github.io/ngd-academy/programs.html"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="NGD Academy"><meta property="og:title" content="الكورسات والمسارات | NGD Academy"><meta property="og:description" content="استكشف مسارات وكورسات NGD Academy الحالية والقادمة والسابقة وروابط التسجيل والتسجيلات المتاحة."><meta property="og:url" content="https://ngd-academy.github.io/ngd-academy/programs.html"><meta property="og:image" content="https://ngd-academy.github.io/ngd-academy/assets/ngd-logo.png"><meta name="twitter:card" content="summary_large_image"></head>
 
 <body>
   <header class="top">
-    <a class="brand" href="index.html">NGD ACADEMY</a>
-
-    <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="index.html">الرئيسية</a>
-      <a href="index.html#about">عن الأكاديمية</a>
-      <a href="events.html">الفعاليات</a>
-      <a href="volunteer.html">التطوع</a>
-      <a href="contact.html">تواصل معنا</a>
-    </nav>
-  </header>
+  <a class="brand" href="index.html" aria-label="NGD Academy - الصفحة الرئيسية"><span class="brand-mark">NGD</span><span>NGD ACADEMY<small>Next Generation Developers</small></span></a>
+  <nav class="nav" aria-label="التنقل الرئيسي"><a href="index.html#about">عن الأكاديمية</a><a href="index.html#founder">كلمة المؤسس</a><a href="programs.html" aria-current="page">البرامج</a><a href="index.html#courses-offered">الكورسات المقدمة</a><a href="events.html">الفعاليات</a><a href="volunteer.html">التطوع</a><a href="contact.html">تواصل معنا</a></nav>
+  <div class="header-actions"><a class="portal-link" href="login.html">بوابة الطلاب</a><a class="programs-link" href="programs.html">استكشف البرامج</a></div>
+  <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+</header>
+<nav id="mobile-menu" class="mobile-menu" aria-label="قائمة الهاتف"><a href="index.html#about">عن الأكاديمية</a><a href="index.html#founder">كلمة المؤسس</a><a href="programs.html" aria-current="page">البرامج</a><a href="index.html#courses-offered">الكورسات المقدمة</a><a href="events.html">الفعاليات</a><a href="volunteer.html">التطوع</a><a href="contact.html">تواصل معنا</a><a class="mobile-cta" href="login.html">بوابة الطلاب</a><a class="mobile-cta primary" href="programs.html">استكشف البرامج</a></nav>
 
   <section class="hero">
     <div class="eyebrow">NGD ACADEMY</div>
@@ -365,11 +67,37 @@
 
   </main>
 
-  <footer>
-    © 2026 NGD Academy · أكاديمية تدريب وتأهيل مجانية تأسست عام 2023 ·
-    <a href="mailto:ngd.academy@gmail.com">ngd.academy@gmail.com</a> ·
-    <a href="privacy.html">سياسة الخصوصية</a>
-  </footer>
+  <footer class="site-footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">NGD</span><span>NGD ACADEMY</span></div>
+      <p>أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي يعمل عبر الإنترنت في مصر والوطن العربي، لبناء المهارات العملية والاستعداد لسوق العمل منذ عام 2023.</p>
+    </div>
+    <div>
+      <h2>روابط سريعة</h2>
+      <ul class="footer-links">
+        <li><a href="index.html#about">عن الأكاديمية</a></li>
+        <li><a href="index.html#founder">كلمة المؤسس</a></li>
+        <li><a href="programs.html">البرامج التدريبية</a></li>
+        <li><a href="index.html#courses-offered">الكورسات المقدمة</a></li>
+        <li><a href="events.html">الفعاليات والمعسكرات</a></li>
+        <li><a href="volunteer.html">طلب التطوع</a></li>
+        <li><a href="login.html">بوابة الطلاب</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>التواصل والشفافية</h2>
+      <p>للتواصل والاستفسارات: <a href="mailto:ngd.academy@gmail.com">ngd.academy@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="contact.html">تواصل معنا</a></li>
+        <li><a href="index.html#contact-links">روابط المنصات الرسمية</a></li>
+        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 NGD Academy. جميع الحقوق محفوظة.</p><p dir="ltr">Student-led, Volunteer-based Educational Initiative.</p></div>
+</footer>
+<script src="assets/site.js" defer></script>
 
   <script>
     const API_URL =
