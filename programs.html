@@ -22,7 +22,7 @@
     <div class="eyebrow">NGD ACADEMY</div>
     <h1 id="page-title">الكورسات والبرامج</h1>
     <p id="page-description">
-      اكتشف الكورسات الحالية، وتابع التسجيلات والمواد التعليمية للكورسات السابقة.
+      استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وارجع إلى تسجيلات الكورسات السابقة المتاحة.
     </p>
   </section>
 
@@ -31,7 +31,12 @@
       ← الرجوع إلى كل المسارات
     </a>
 
-    <section>
+    <div class="notice-card"><strong>ملحوظة مهمة:</strong> مسارات التعلم في الأكاديمية ثمانية، لكن ما تم تنفيذه فعليًا حتى الآن تركز في أربعة مسارات رئيسية. أرشيف هذه الصفحة يعرض الكورسات السابقة التي تتوفر لها روابط تسجيلات حاليًا، وليس قائمة بكل البرامج والجلسات التي قدمتها الأكاديمية.</div>
+    <div class="program-tools">
+      <label>ابحث عن كورس<input id="course-search" type="search" placeholder="اكتب اسم الكورس أو كلمة من وصفه"></label>
+      <div id="track-filters" class="track-filters" aria-label="تصفية الكورسات حسب المسار"></div>
+    </div>
+<section>
       <div class="section-head">
         <div>
           <h2 id="current-title">الكورسات الحالية والقادمة</h2>
@@ -162,8 +167,20 @@
     };
 
     const params = new URLSearchParams(window.location.search);
-    const trackKey = params.get("track");
-    const selectedTrack = TRACKS[trackKey] || null;
+    let trackKey = params.get("track");
+    let selectedTrack = TRACKS[trackKey] || null;
+    let allCourses = [];
+    const CATEGORY_LABELS = {
+      technology: "المسار التكنولوجي",
+      business: "الإدارة والأعمال",
+      creative: "الإبداع وصناعة المحتوى",
+      personal: "المهارات الشخصية والمهنية",
+      professional: "المهارات الشخصية والمهنية",
+      languages: "اللغات",
+      research: "البحث العلمي والتعلم الأكاديمي",
+      camps: "المعسكرات والبرامج المكثفة",
+      training: "التدريب والتعليم"
+    };
 
     const pageTitle = document.getElementById("page-title");
     const pageDescription = document.getElementById("page-description");
@@ -247,9 +264,12 @@
       const registrationURL = safeURL(
         course.registration_url || course.registration_link || course.url
       );
-      const archiveURL = safeURL(
+      let archiveURL = safeURL(
         course.archive_url || course.recordings_url || course.telegram_url
       );
+      if (archiveURL === "https://t.me/+8KWL8SsmsV9kZGI0") {
+        archiveURL = "https://t.me/+rf80S9usU20yNGE0";
+      }
 
       const image = imageURL
         ? `<img class="course-image" src="${escapeHTML(imageURL)}"
@@ -293,7 +313,7 @@
         instructor ? `<div>👨‍🏫 المدرب: ${escapeHTML(instructor)}</div>` : "",
         startDate ? `<div>📅 بداية الكورس: ${escapeHTML(startDate)}</div>` : "",
         getCategory(course)
-          ? `<div>📚 التصنيف: ${escapeHTML(getCategory(course))}</div>`
+          ? `<div>📚 المسار: ${escapeHTML(CATEGORY_LABELS[normalized(getCategory(course))] || getCategory(course))}</div>`
           : ""
       ].filter(Boolean).join("");
 
@@ -328,6 +348,68 @@
       `;
     }
 
+
+    function updateTrackFilters() {
+      const wrap = document.getElementById("track-filters");
+      const items = [["", "كل المسارات"], ...Object.entries(TRACKS).map(([key, track]) => [key, track.name])];
+      wrap.innerHTML = items.map(([key, label]) =>
+        `<button type="button" class="track-filter ${key === (trackKey || "") ? "active" : ""}" data-track="${escapeHTML(key)}">${escapeHTML(label)}</button>`
+      ).join("");
+      wrap.querySelectorAll("[data-track]").forEach(button => {
+        button.addEventListener("click", () => {
+          trackKey = button.dataset.track || null;
+          selectedTrack = TRACKS[trackKey] || null;
+          const url = new URL(window.location.href);
+          if (trackKey) url.searchParams.set("track", trackKey);
+          else url.searchParams.delete("track");
+          window.history.replaceState({}, "", url);
+          updatePageHeading();
+          updateTrackFilters();
+          renderFilteredCourses();
+        });
+      });
+    }
+
+    function updatePageHeading() {
+      pageTitle.textContent = selectedTrack ? selectedTrack.name : "الكورسات والبرامج";
+      pageDescription.textContent = selectedTrack
+        ? "تعرّف على الكورسات الحالية والسابقة في هذا المسار، وشاهد التسجيلات المتاحة."
+        : "استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وارجع إلى تسجيلات الكورسات السابقة المتاحة.";
+    }
+
+    function renderFilteredCourses() {
+      const currentList = document.getElementById("current-list");
+      const archiveList = document.getElementById("archive-list");
+      const currentCount = document.getElementById("current-count");
+      const archiveCount = document.getElementById("archive-count");
+      const query = normalized(document.getElementById("course-search").value);
+      const filteredCourses = allCourses.filter(course => {
+        const inTrack = !selectedTrack || belongsToTrack(course, selectedTrack);
+        const haystack = normalized([course.title, course.course_name, course.description, getCategory(course)].join(" "));
+        return inTrack && (!query || haystack.includes(query));
+      });
+      const currentCourses = filteredCourses
+        .filter(course => ["Open", "Coming Soon"].includes(String(course.status || "").trim()))
+        .sort((a, b) => String(a.status).localeCompare(String(b.status)) || String(a.start_date || "9999").localeCompare(String(b.start_date || "9999")));
+      const archivedCourses = filteredCourses
+        .filter(course => String(course.status || "").trim() === "Completed")
+        .sort((a, b) => String(b.start_date || "").localeCompare(String(a.start_date || "")));
+      currentCount.textContent = `${currentCourses.length} كورس`;
+      archiveCount.textContent = `${archivedCourses.length} كورس`;
+      if (currentCourses.length) {
+        currentList.className = "course-grid";
+        currentList.innerHTML = currentCourses.map(course => renderCourse(course, false)).join("");
+      } else {
+        showState(currentList, "لا توجد كورسات حالية أو قادمة مطابقة", "لا يوجد تسجيل مفتوح حاليًا لهذا الاختيار. تابع قنوات الأكاديمية الرسمية، أو جرّب مسارًا آخر، أو شاهد الكورسات السابقة والتسجيلات المتاحة بالأسفل.");
+      }
+      if (archivedCourses.length) {
+        archiveList.className = "course-grid";
+        archiveList.innerHTML = archivedCourses.map(course => renderCourse(course, true)).join("");
+      } else {
+        showState(archiveList, "لا توجد كورسات سابقة مطابقة", "لا توجد تسجيلات متاحة لهذا الاختيار حاليًا. جرّب تغيير المسار أو كلمة البحث.");
+      }
+    }
+
     async function loadCourses() {
       const currentList = document.getElementById("current-list");
       const archiveList = document.getElementById("archive-list");
@@ -348,54 +430,13 @@
           throw new Error("Invalid response");
         }
 
-        const courses = result.courses.filter(course =>
+        allCourses = result.courses.filter(course =>
           ["Open", "Coming Soon", "Completed"].includes(
             String(course.status || "").trim()
           )
         );
-
-        const filteredCourses = selectedTrack
-          ? courses.filter(course => belongsToTrack(course, selectedTrack))
-          : courses;
-
-        const currentCourses = filteredCourses.filter(course =>
-          ["Open", "Coming Soon"].includes(
-            String(course.status || "").trim()
-          )
-        );
-
-        const archivedCourses = filteredCourses.filter(course =>
-          String(course.status || "").trim() === "Completed"
-        );
-
-        currentCount.textContent = `${currentCourses.length} كورس`;
-        archiveCount.textContent = `${archivedCourses.length} كورس`;
-
-        if (currentCourses.length) {
-          currentList.className = "course-grid";
-          currentList.innerHTML = currentCourses
-            .map(course => renderCourse(course, false))
-            .join("");
-        } else {
-          showState(
-            currentList,
-            "لا توجد كورسات حالية أو قادمة",
-            "ستظهر الكورسات هنا عند نشرها بحالة Open أو Coming Soon."
-          );
-        }
-
-        if (archivedCourses.length) {
-          archiveList.className = "course-grid";
-          archiveList.innerHTML = archivedCourses
-            .map(course => renderCourse(course, true))
-            .join("");
-        } else {
-          showState(
-            archiveList,
-            "لا توجد كورسات سابقة في هذا المسار",
-            "ستظهر الكورسات المنتهية هنا عند تسجيل حالتها Completed في قاعدة البيانات."
-          );
-        }
+        updateTrackFilters();
+        renderFilteredCourses();
       } catch (error) {
         console.error("Failed to load NGD courses:", error);
 
@@ -405,7 +446,7 @@
         showState(
           currentList,
           "لم نتمكن من تحميل الكورسات",
-          "تحقق من الاتصال بالإنترنت ورابط قاعدة البيانات، ثم أعد تحميل الصفحة."
+          "تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة، أو تابع إعلانات الكورسات على قنوات الأكاديمية الرسمية."
         );
 
         showState(
@@ -416,6 +457,8 @@
       }
     }
 
+    document.getElementById("course-search").addEventListener("input", renderFilteredCourses);
+    updateTrackFilters();
     loadCourses();
   </script>
 </body>

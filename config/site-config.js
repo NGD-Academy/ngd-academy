@@ -2,5 +2,6 @@
 window.NGD_CONFIG = {
   courseRegistrationForm: "",
   volunteerForm: "https://forms.gle/RLpTE6RhYaSWkmy98",
-  academyEmail: "ngd.academy@gmail.com"
+  academyEmail: "ngd.academy@gmail.com",
+  contactForm: ""
 };
