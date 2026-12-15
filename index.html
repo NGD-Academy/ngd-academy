@@ -3,13 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NGD Academy | Next Generation Developers</title>
-  <meta name="description" content="أكاديمية تعليمية طلابية تطوعية لبناء المهارات التقنية، القيادية، والعملية.">
+  <title>NGD Academy | أكاديمية تعليمية تطوعية مجانية</title>
+  <meta name="description" content="NGD Academy أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي عبر الإنترنت في مصر والوطن العربي، لبناء المهارات التقنية والإدارية والشخصية والاستعداد لسوق العمل.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#092342">
+  <link rel="canonical" href="https://ngd-academy.github.io/ngd-academy/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="NGD Academy">
+  <meta property="og:title" content="NGD Academy | أكاديمية تعليمية تطوعية مجانية">
+  <meta property="og:description" content="تعليم وتدريب مجاني عبر الإنترنت لبناء المهارات العملية والاستعداد لسوق العمل في مصر والوطن العربي.">
+  <meta property="og:url" content="https://ngd-academy.github.io/ngd-academy/">
+  <meta property="og:image" content="https://ngd-academy.github.io/ngd-academy/assets/ngd-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NGD Academy | أكاديمية تعليمية تطوعية مجانية">
+  <meta name="twitter:description" content="تعليم وتدريب مجاني عبر الإنترنت لبناء المهارات العملية والاستعداد لسوق العمل.">
+  <meta name="twitter:image" content="https://ngd-academy.github.io/ngd-academy/assets/ngd-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"NGD Academy","alternateName":"Next Generation Developers","url":"https://ngd-academy.github.io/ngd-academy/","logo":"https://ngd-academy.github.io/ngd-academy/assets/ngd-logo.png","email":"ngd.academy@gmail.com","foundingDate":"2023-07-10","description":"أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي عبر الإنترنت في مصر والوطن العربي.","sameAs":["https://facebook.com/people/NGD-Academy/61578782645147/","https://www.facebook.com/groups/3702264260003947/","https://www.linkedin.com/company/ngd-academy/"]}</script>
   
   <!-- Font & Tailwind Config -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,6 +48,7 @@
   <style>
     body { background-color: #F9F7F1; color: #092342; }
     .gold-border-subtle { border-color: rgba(180, 143, 76, 0.2); }
+    section[id] { scroll-margin-top: 96px; }
   </style>
 </head>
 <body class="font-sans antialiased text-[#092342] bg-[#F9F7F1] flex flex-col min-h-screen">
@@ -52,21 +69,18 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300" aria-label="التنقل الرئيسي">
         <a href="#about" class="hover:text-[#B48F4C] transition">عن الأكاديمية</a>
-        <a href="#programs" class="hover:text-[#B48F4C] transition">البرامج التدريبية</a>
         <a href="#founder" class="hover:text-[#B48F4C] transition">كلمة المؤسس</a>
-        <a href="#journey" class="hover:text-[#B48F4C] transition">رحلتنا</a>
+        <a href="#programs" class="hover:text-[#B48F4C] transition">البرامج</a>
         <a href="#courses-offered" class="hover:text-[#B48F4C] transition">الكورسات المقدمة</a>
-        <a href="#committees" class="hover:text-[#B48F4C] transition">اللجان</a>
-        <a href="#volunteer" class="hover:text-[#B48F4C] transition">التطوع</a>
         <a href="events.html" class="hover:text-[#B48F4C] transition">الفعاليات</a>
-        <a href="login.html" class="hover:text-[#B48F4C] transition">بوابة الطلاب</a>
-        <a href="contact.html" class="hover:text-[#B48F4C] transition">تواصل معنا</a>
-</nav>
+        <a href="#volunteer" class="hover:text-[#B48F4C] transition">التطوع</a>
+        <a href="#contact-links" class="hover:text-[#B48F4C] transition">تواصل معنا</a>
+      </nav>
 
       <!-- CTA Button -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-3">
         <a href="login.html" class="px-4 py-2.5 rounded text-xs font-semibold border border-white/25 text-white hover:border-[#B48F4C] hover:text-[#B48F4C] transition">
           بوابة الطلاب
         </a>
@@ -76,7 +90,7 @@
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-toggle" class="md:hidden text-white focus:outline-none" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
+      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
         </svg>
@@ -84,34 +98,21 @@
     </div>
 
     <!-- Mobile Nav Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-6 bg-[#092342] border-t border-white/10 space-y-3 text-sm">
+    <div id="mobile-menu" class="hidden lg:hidden px-6 pt-2 pb-6 bg-[#092342] border-t border-white/10 space-y-3 text-sm">
       <a href="#about" class="block py-2 text-gray-300 hover:text-[#B48F4C]">عن الأكاديمية</a>
-      <a href="#programs" class="block py-2 text-gray-300 hover:text-[#B48F4C]">البرامج التدريبية</a>
       <a href="#founder" class="block py-2 text-gray-300 hover:text-[#B48F4C]">كلمة المؤسس</a>
-      <a href="#journey" class="block py-2 text-gray-300 hover:text-[#B48F4C]">رحلتنا</a>
+      <a href="#programs" class="block py-2 text-gray-300 hover:text-[#B48F4C]">البرامج</a>
       <a href="#courses-offered" class="block py-2 text-gray-300 hover:text-[#B48F4C]">الكورسات المقدمة</a>
-      <a href="#committees" class="block py-2 text-gray-300 hover:text-[#B48F4C]">اللجان وأقسامها</a>
-      <a href="#volunteer" class="block py-2 text-gray-300 hover:text-[#B48F4C]">التطوع</a>
       <a href="events.html" class="block py-2 text-gray-300 hover:text-[#B48F4C]">الفعاليات</a>
-      <a href="login.html" class="block py-2 text-gray-300 hover:text-[#B48F4C]">بوابة الطلاب</a>
-      <a href="contact.html" class="block py-2 text-gray-300 hover:text-[#B48F4C]">تواصل معنا</a>
-      <a href="login.html" class="block mt-4 text-center px-4 py-2.5 border border-[#B48F4C] text-[#B48F4C] font-semibold rounded text-xs">تسجيل الدخول للطلاب</a>
+      <a href="#volunteer" class="block py-2 text-gray-300 hover:text-[#B48F4C]">التطوع</a>
+      <a href="#contact-links" class="block py-2 text-gray-300 hover:text-[#B48F4C]">تواصل معنا</a>
+      <a href="login.html" class="block mt-4 text-center px-4 py-2.5 border border-[#B48F4C] text-[#B48F4C] font-semibold rounded text-xs">بوابة الطلاب</a>
       <a href="#programs" class="block text-center px-4 py-2.5 bg-[#B48F4C] text-[#092342] font-semibold rounded text-xs">استكشف البرامج</a>
     </div>
   </header>
 
   <main class="flex-grow">
-    <section aria-label="أرقام الأكاديمية" class="bg-[#F9F7F1] border-b border-[#092342]/10">
-      <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div><strong class="block text-3xl font-bold text-[#B48F4C]">+30</strong><span class="text-xs text-[#707A84]">كورسًا وبرنامجًا</span></div>
-        <div><strong class="block text-3xl font-bold text-[#B48F4C]">+700</strong><span class="text-xs text-[#707A84]">ساعة تدريبية</span></div>
-        <div><strong class="block text-3xl font-bold text-[#B48F4C]">+5000</strong><span class="text-xs text-[#707A84]">عضو ومتابع عبر منصاتنا</span></div>
-        <div><strong class="block text-3xl font-bold text-[#B48F4C]">2023</strong><span class="text-xs text-[#707A84]">عام التأسيس</span></div>
-      </div>
-    </section>
-
-    <!-- ================= SECTION 1: HERO ================= -->
-    <section class="relative bg-[#092342] text-white py-24 md:py-32 overflow-hidden border-b border-white/10">
+<section class="relative bg-[#092342] text-white py-24 md:py-32 overflow-hidden border-b border-white/10">
       <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div class="lg:col-span-7 space-y-6">
@@ -139,7 +140,7 @@
   <div class="relative rounded border border-white/15 bg-white/5 p-3 shadow-2xl">
     <div class="aspect-[4/3] rounded bg-[#092342] flex items-center justify-center p-6 border border-white/10 overflow-hidden">
       <img
-        src="assets/ngd-logo.png"
+        src="assets/ngd-logo-optimized.svg" width="640" height="427" fetchpriority="high" decoding="async"
         alt="NGD Academy Logo"
         class="w-full h-full object-contain"
         loading="eager"
@@ -151,8 +152,7 @@
       </div>
     </section>
 
-    <!-- ================= SECTION 2: ABOUT NGD ================= -->
-    <section id="about" class="relative overflow-hidden bg-[#F9F7F1] py-20 md:py-24 text-[#092342]">
+<section id="about" class="relative overflow-hidden bg-[#F9F7F1] py-20 md:py-24 text-[#092342]">
       <div aria-hidden="true" class="absolute -top-24 -left-24 h-72 w-72 rounded-full border border-[#B48F4C]/20"></div>
       <div aria-hidden="true" class="absolute -bottom-40 -right-16 h-96 w-96 rounded-full border border-[#B48F4C]/15"></div>
 
@@ -214,7 +214,21 @@
       </div>
     </section>
 
-<!-- FOUNDER -->
+<section id="impact" class="py-20 md:py-24 bg-[#F9F7F1]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">أثر يتنامى</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">أثرنا بالأرقام</h2></div>
+    <div class="grid md:grid-cols-3 gap-5 text-center">
+      <div class="rounded-[2rem] bg-[#092342] text-white p-9"><strong class="block text-5xl">+30</strong><span class="mt-2 block font-bold">برنامجًا وكورسًا</span></div>
+      <div class="rounded-[2rem] bg-[#B48F4C] text-[#092342] p-9"><strong class="block text-5xl">+700</strong><span class="mt-2 block font-bold">ساعة تدريبية</span></div>
+      <div class="rounded-[2rem] bg-[#092342] text-white p-9"><strong class="block text-5xl">+5000</strong><span class="mt-2 block font-bold">عضو ومتابع عبر منصاتنا</span></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5 mt-6">
+      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7"><h3 class="text-xl font-bold">الجودة والمتابعة</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تشمل الساعات التدريبية المحاضرات المباشرة والورش والجلسات والتدريب الداخلي للمتطوعين، ونقيّم برامجنا من خلال استبيانات رضا المتدربين وتقييم المدربين والمحتوى.</p></article>
+      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7"><h3 class="text-xl font-bold">أثر يمتد إلى المحتوى</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">يمتد أثر الأكاديمية إلى المنشورات والمقالات والتصميمات التوعوية والتعليمية التي تصل إلى مجتمعنا الرقمي وتدعم التعلم المستمر.</p></article>
+    </div>
+  </div>
+</section>
+
 <section id="founder" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
   <div class="max-w-5xl mx-auto px-6">
     <div class="text-center mb-10">
@@ -236,60 +250,7 @@
   </div>
 </section>
 
-
-<!-- METHODOLOGY, JOURNEY AND IMPACT -->
-<section id="methodology" class="py-20 md:py-24 bg-[#F9F7F1]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-3xl mx-auto text-center mb-12">
-      <span class="text-sm font-semibold tracking-wide text-[#B48F4C]">كيف نطوّر المتعلم والمتطوع؟</span>
-      <h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">منهجيتنا في التطوير</h2>
-      <p class="mt-5 text-[#707A84] leading-8">لا نكتفي بنقل المعرفة، بل نبني تجربة تعلم وتطوع متكاملة تربط بين اكتساب المهارة، وتطبيقها عمليًا، والانتماء إلى مجتمع داعم، وتحمل مسؤولية حقيقية داخل فريق العمل.</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-5">
-      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">01</span><h3 class="mt-3 text-xl font-bold">الكفاءة التقنية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">بناء مهارات عملية قابلة للتطبيق في مجالات التقنية والأعمال والمحتوى.</p></article>
-      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">02</span><h3 class="mt-3 text-xl font-bold">الفعالية الإدارية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تنمية مهارات التنظيم والإدارة والعمل المؤسسي واتخاذ القرار.</p></article>
-      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">03</span><h3 class="mt-3 text-xl font-bold">التوازن النفسي والمهارات الشخصية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تعزيز الثقة والتواصل والمرونة والقدرة على التعامل مع الضغوط.</p></article>
-    </div>
-    <div class="mt-8 flex flex-wrap justify-center gap-2 text-sm font-semibold text-[#092342]">
-      <span class="px-4 py-2 rounded-full bg-[#F3E3B3]">تدريب مجاني</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مسارات متكاملة</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مجتمع داعم</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مدربون وخبراء متطوعون</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">تطبيق عملي</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">فرص تطوع وقيادة</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">محتوى محدث باستمرار</span>
-    </div>
-  </div>
-</section>
-
-<section id="journey" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">منذ 2023</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">رحلتنا</h2></div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2023</strong><h3 class="mt-5 text-xl font-bold">التأسيس والانطلاق</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">بدأ العمل على تأسيس الأكاديمية في أبريل، وانطلقت رسميًا في 10 يوليو، مع أول برنامج تدريبي والفريق الأول وأول المتطوعين.</p></article>
-      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2024</strong><h3 class="mt-5 text-xl font-bold">التوسع وبناء المجتمع</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">ازداد عدد الكورسات والمسارات، ونما فريق المتطوعين، وتطورت البنية التنظيمية واتسع مجتمع الأكاديمية.</p></article>
-      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2025</strong><h3 class="mt-5 text-xl font-bold">تطوير البرامج والهوية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">أطلقنا برامج وكورسات جديدة، وواصلنا تطوير الفرق واللجان والمحتوى والهوية والحضور الرقمي.</p></article>
-      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#B48F4C] text-[#092342] text-lg">2026</strong><h3 class="mt-5 text-xl font-bold">إعادة هيكلة ونمو مستمر</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">أعدنا هيكلة الأقسام، وأطلقنا برامج جديدة، ونواصل استقطاب المتطوعين والمدربين وتطوير منظومة العمل.</p></article>
-    </div>
-    <div class="mt-8 rounded-3xl border border-[#B48F4C]/30 bg-[#FFF9EA] p-7 text-center">
-      <h3 class="text-xl font-bold">دروس من الرحلة</h3>
-      <p class="mt-3 text-[#707A84] leading-8">علمتنا التجربة أن استمرارية العمل التطوعي تحتاج إلى تنظيم واضح، ومتابعة مستمرة، وبناء انتماء حقيقي لدى الفريق، وأن جودة التدريب والوصول إلى الشباب مسؤولية تتطلب تطويرًا لا يتوقف.</p>
-    </div>
-  </div>
-</section>
-
-<section id="impact" class="py-20 md:py-24 bg-[#F9F7F1]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">أثر يتنامى</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">أثرنا بالأرقام</h2></div>
-    <div class="grid md:grid-cols-3 gap-5 text-center">
-      <div class="rounded-[2rem] bg-[#092342] text-white p-9"><strong class="block text-5xl">+30</strong><span class="mt-2 block font-bold">برنامجًا وكورسًا</span></div>
-      <div class="rounded-[2rem] bg-[#B48F4C] text-[#092342] p-9"><strong class="block text-5xl">+700</strong><span class="mt-2 block font-bold">ساعة تدريبية</span></div>
-      <div class="rounded-[2rem] bg-[#092342] text-white p-9"><strong class="block text-5xl">+5000</strong><span class="mt-2 block font-bold">عضو ومتابع عبر منصاتنا</span></div>
-    </div>
-    <div class="grid md:grid-cols-2 gap-5 mt-6">
-      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7"><h3 class="text-xl font-bold">الجودة والمتابعة</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تشمل الساعات التدريبية المحاضرات المباشرة والورش والجلسات والتدريب الداخلي للمتطوعين، ونقيّم برامجنا من خلال استبيانات رضا المتدربين وتقييم المدربين والمحتوى.</p></article>
-      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7"><h3 class="text-xl font-bold">أثر يمتد إلى المحتوى</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">يمتد أثر الأكاديمية إلى المنشورات والمقالات والتصميمات التوعوية والتعليمية التي تصل إلى مجتمعنا الرقمي وتدعم التعلم المستمر.</p></article>
-    </div>
-  </div>
-</section>
-
-
-    <!-- ================= SECTION 3: LEARNING PATHS ================= -->
-    <section id="programs" class="py-24 bg-white border-y border-[#092342]/10">
+<section id="programs" class="py-24 bg-white border-y border-[#092342]/10">
       <div class="max-w-7xl mx-auto px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
           <div>
@@ -359,7 +320,6 @@
       </div>
     </section>
 
-<!-- COURSES OFFERED -->
 <section id="courses-offered" class="py-20 md:py-24 bg-[#F9F7F1] border-b border-[#092342]/10">
   <div class="max-w-7xl mx-auto px-6">
     <div class="max-w-3xl mx-auto text-center mb-12">
@@ -376,9 +336,7 @@
   </div>
 </section>
 
-
-        <!-- ================= SECTION 6: EVENTS & CAMPS ================= -->
-    <section id="events" class="py-24 max-w-7xl mx-auto px-6">
+<section id="events" class="py-24 max-w-7xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
         <div>
           <span class="text-xs font-semibold uppercase tracking-widest text-[#B48F4C] block mb-2">الأجندة</span>
@@ -418,7 +376,40 @@
       </div>
     </section>
 
-<!-- STRUCTURE AND COMMITTEES -->
+<section id="methodology" class="py-20 md:py-24 bg-[#F9F7F1]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <span class="text-sm font-semibold tracking-wide text-[#B48F4C]">كيف نطوّر المتعلم والمتطوع؟</span>
+      <h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">منهجيتنا في التطوير</h2>
+      <p class="mt-5 text-[#707A84] leading-8">لا نكتفي بنقل المعرفة، بل نبني تجربة تعلم وتطوع متكاملة تربط بين اكتساب المهارة، وتطبيقها عمليًا، والانتماء إلى مجتمع داعم، وتحمل مسؤولية حقيقية داخل فريق العمل.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">01</span><h3 class="mt-3 text-xl font-bold">الكفاءة التقنية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">بناء مهارات عملية قابلة للتطبيق في مجالات التقنية والأعمال والمحتوى.</p></article>
+      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">02</span><h3 class="mt-3 text-xl font-bold">الفعالية الإدارية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تنمية مهارات التنظيم والإدارة والعمل المؤسسي واتخاذ القرار.</p></article>
+      <article class="rounded-3xl bg-white border border-[#092342]/10 p-7 shadow-sm"><span class="text-[#B48F4C] font-bold">03</span><h3 class="mt-3 text-xl font-bold">التوازن النفسي والمهارات الشخصية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">تعزيز الثقة والتواصل والمرونة والقدرة على التعامل مع الضغوط.</p></article>
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-2 text-sm font-semibold text-[#092342]">
+      <span class="px-4 py-2 rounded-full bg-[#F3E3B3]">تدريب مجاني</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مسارات متكاملة</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مجتمع داعم</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">مدربون وخبراء متطوعون</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">تطبيق عملي</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">فرص تطوع وقيادة</span><span class="px-4 py-2 rounded-full bg-white border border-[#092342]/10">محتوى محدث باستمرار</span>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">منذ 2023</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">رحلتنا</h2></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2023</strong><h3 class="mt-5 text-xl font-bold">التأسيس والانطلاق</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">بدأ العمل على تأسيس الأكاديمية في أبريل، وانطلقت رسميًا في 10 يوليو، مع أول برنامج تدريبي والفريق الأول وأول المتطوعين.</p></article>
+      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2024</strong><h3 class="mt-5 text-xl font-bold">التوسع وبناء المجتمع</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">ازداد عدد الكورسات والمسارات، ونما فريق المتطوعين، وتطورت البنية التنظيمية واتسع مجتمع الأكاديمية.</p></article>
+      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#092342] text-white text-lg">2025</strong><h3 class="mt-5 text-xl font-bold">تطوير البرامج والهوية</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">أطلقنا برامج وكورسات جديدة، وواصلنا تطوير الفرق واللجان والمحتوى والهوية والحضور الرقمي.</p></article>
+      <article class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><strong class="inline-grid place-items-center w-16 h-16 rounded-full bg-[#B48F4C] text-[#092342] text-lg">2026</strong><h3 class="mt-5 text-xl font-bold">إعادة هيكلة ونمو مستمر</h3><p class="mt-3 text-sm leading-7 text-[#707A84]">أعدنا هيكلة الأقسام، وأطلقنا برامج جديدة، ونواصل استقطاب المتطوعين والمدربين وتطوير منظومة العمل.</p></article>
+    </div>
+    <div class="mt-8 rounded-3xl border border-[#B48F4C]/30 bg-[#FFF9EA] p-7 text-center">
+      <h3 class="text-xl font-bold">دروس من الرحلة</h3>
+      <p class="mt-3 text-[#707A84] leading-8">علمتنا التجربة أن استمرارية العمل التطوعي تحتاج إلى تنظيم واضح، ومتابعة مستمرة، وبناء انتماء حقيقي لدى الفريق، وأن جودة التدريب والوصول إلى الشباب مسؤولية تتطلب تطويرًا لا يتوقف.</p>
+    </div>
+  </div>
+</section>
+
 <section id="structure" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
   <div class="max-w-7xl mx-auto px-6">
     <div class="max-w-3xl mx-auto text-center mb-12">
@@ -446,9 +437,7 @@
   </div>
 </section>
 
-
-    <!-- ================= SECTION 7: VOLUNTEER RECRUITMENT ================= -->
-    <section id="volunteer" class="py-24 bg-[#092342] text-white">
+<section id="volunteer" class="py-24 bg-[#092342] text-white">
       <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-8 space-y-4">
           <span class="text-xs font-semibold uppercase tracking-widest text-[#B48F4C] block">انضم كمتطوع</span>
@@ -471,7 +460,6 @@
       </div>
     </section>
 
-<!-- VOLUNTEER JOURNEY -->
 <section id="volunteer-journey" class="py-20 md:py-24 bg-[#F9F7F1]">
   <div class="max-w-7xl mx-auto px-6">
     <div class="max-w-3xl mx-auto text-center mb-12">
@@ -495,9 +483,22 @@
   </div>
 </section>
 
+<section id="future" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">نحو مرحلة أوسع من الأثر</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">إلى أين نتجه؟</h2></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 font-semibold">
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">بناء مجتمع للخريجين والمستفيدين.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">إطلاق مسارات مهنية متكاملة ومعسكرات تدريبية مكثفة.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تقديم برامج داخل الجامعات وبرامج تدريبية لفرق الشركات والمؤسسات.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تطوير منصة أو نظام متابعة يدعم تجربة المتدرب والمتطوع.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">بناء شراكات مع الشركات والجامعات والمؤسسات.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">إطلاق برامج مدعومة ومنح تعليمية.</div>
+      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تنظيم ملتقى أو مؤتمر شبابي يجمع المتعلمين والخبراء وصناع الأثر.</div>
+    </div>
+  </div>
+</section>
 
-    <!-- ================= STUDENT PORTAL & LEARNING RESOURCES ================= -->
-    <section id="student-portal" class="py-16 bg-[#F9F7F1] border-b border-[#092342]/10">
+<section id="student-portal" class="py-16 bg-[#F9F7F1] border-b border-[#092342]/10">
       <div class="max-w-7xl mx-auto px-6">
         <div class="bg-white border border-[#092342]/10 rounded-2xl p-7 md:p-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 shadow-sm">
           <div class="max-w-2xl">
@@ -519,22 +520,6 @@
       </div>
     </section>
 
-<!-- FUTURE AND CONTACT -->
-<section id="future" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-12"><span class="text-sm font-semibold tracking-wide text-[#B48F4C]">نحو مرحلة أوسع من الأثر</span><h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">إلى أين نتجه؟</h2></div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 font-semibold">
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">بناء مجتمع للخريجين والمستفيدين.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">إطلاق مسارات مهنية متكاملة ومعسكرات تدريبية مكثفة.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تقديم برامج داخل الجامعات وبرامج تدريبية لفرق الشركات والمؤسسات.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تطوير منصة أو نظام متابعة يدعم تجربة المتدرب والمتطوع.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">بناء شراكات مع الشركات والجامعات والمؤسسات.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">إطلاق برامج مدعومة ومنح تعليمية.</div>
-      <div class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-6">تنظيم ملتقى أو مؤتمر شبابي يجمع المتعلمين والخبراء وصناع الأثر.</div>
-    </div>
-  </div>
-</section>
-
 <section id="contact-links" class="py-20 md:py-24 bg-[#F9F7F1]">
   <div class="max-w-7xl mx-auto px-6">
     <div class="max-w-3xl mx-auto text-center mb-12">
@@ -544,19 +529,18 @@
       <p class="mt-3 font-bold text-[#092342]">انضم كمتطوع، تابع برامجنا، وكن جزءًا من مجتمع يتعلم ويبني ويقود.</p>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4 text-center">
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://facebook.com/people/NGD-Academy/61578782645147/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/facebook.svg" alt="Facebook logo"><strong class="mt-3 block" dir="ltr">Facebook</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://www.facebook.com/groups/3702264260003947/?ref=share&amp;mibextid=lOuIew" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/facebook-group.svg" alt="Facebook Group logo"><strong class="mt-3 block" dir="ltr">Facebook Group</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://www.linkedin.com/company/ngd-academy/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/linkedin.svg" alt="LinkedIn logo"><strong class="mt-3 block" dir="ltr">LinkedIn</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://chat.whatsapp.com/DZ1fNLhEnpf63RqYH4DCwO" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/whatsapp.svg" alt="WhatsApp logo"><strong class="mt-3 block" dir="ltr">WhatsApp</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://t.me/+rf80S9usU20yNGE0" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/telegram.svg" alt="Telegram logo"><strong class="mt-3 block" dir="ltr">Telegram</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://ngd-academy.github.io/ngd-academy/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/website.svg" alt="Website icon"><strong class="mt-3 block" dir="ltr">Website</strong></a>
-      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://forms.gle/RLpTE6RhYaSWkmy98" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/googleforms.svg" alt="Volunteer Form logo"><strong class="mt-3 block" dir="ltr">Volunteer Form</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://facebook.com/people/NGD-Academy/61578782645147/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/facebook.svg" alt="Facebook logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">Facebook</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://www.facebook.com/groups/3702264260003947/?ref=share&amp;mibextid=lOuIew" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/facebook-group.svg" alt="Facebook Group logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">Facebook Group</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://www.linkedin.com/company/ngd-academy/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/linkedin.svg" alt="LinkedIn logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">LinkedIn</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://chat.whatsapp.com/DZ1fNLhEnpf63RqYH4DCwO" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/whatsapp.svg" alt="WhatsApp logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">WhatsApp</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://t.me/+rf80S9usU20yNGE0" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/telegram.svg" alt="Telegram logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">Telegram</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://ngd-academy.github.io/ngd-academy/" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/website.svg" alt="Website icon" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">Website</strong></a>
+      <a class="group rounded-3xl bg-white border border-[#092342]/10 p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#B48F4C]/60 transition" href="https://forms.gle/RLpTE6RhYaSWkmy98" target="_blank" rel="noopener noreferrer"><img class="mx-auto w-16 h-16 md:w-20 md:h-20" src="assets/icons/googleforms.svg" alt="Volunteer Form logo" loading="lazy" decoding="async"><strong class="mt-3 block" dir="ltr">Volunteer Form</strong></a>
     </div>
     <p class="mt-8 text-center text-xl font-bold" dir="ltr"><a href="mailto:ngd.academy@gmail.com">ngd.academy@gmail.com</a></p>
   </div>
 </section>
-
-  </main>
+</main>
 
   <!-- ================= SECTION 8: FOOTER ================= -->
   <footer class="bg-[#092342] text-white pt-16 pb-12 border-t border-white/10 text-sm">
@@ -580,15 +564,15 @@
         <h4 class="text-xs font-bold uppercase tracking-wider text-[#B48F4C]">روابط سريعة</h4>
         <ul class="space-y-2 text-xs text-gray-300">
           <li><a href="#about" class="hover:text-white transition">عن الأكاديمية</a></li>
-          <li><a href="#programs" class="hover:text-white transition">البرامج التدريبية</a></li>
-          <li><a href="#events" class="hover:text-white transition">المعسكرات والفعاليات</a></li>
-          <li><a href="login.html" class="hover:text-white transition">بوابة الطلاب</a></li>
           <li><a href="#founder" class="hover:text-white transition">كلمة المؤسس</a></li>
-          <li><a href="#journey" class="hover:text-white transition">رحلتنا</a></li>
+          <li><a href="#programs" class="hover:text-white transition">البرامج التدريبية</a></li>
           <li><a href="#courses-offered" class="hover:text-white transition">الكورسات المقدمة</a></li>
+          <li><a href="events.html" class="hover:text-white transition">الفعاليات والمعسكرات</a></li>
+          <li><a href="#journey" class="hover:text-white transition">رحلتنا</a></li>
           <li><a href="#committees" class="hover:text-white transition">اللجان وأقسامها</a></li>
-          <li><a href="#contact-links" class="hover:text-white transition">روابط التواصل</a></li>
           <li><a href="#volunteer" class="hover:text-white transition">طلب التطوع</a></li>
+          <li><a href="login.html" class="hover:text-white transition">بوابة الطلاب</a></li>
+          <li><a href="#contact-links" class="hover:text-white transition">روابط التواصل</a></li>
         </ul>
       </div>
 

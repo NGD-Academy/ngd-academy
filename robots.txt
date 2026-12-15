@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ngd-academy/admin.html
+Disallow: /ngd-academy/student.html
+Disallow: /ngd-academy/login.html
+Sitemap: https://ngd-academy.github.io/ngd-academy/sitemap.xml
