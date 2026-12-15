@@ -254,9 +254,11 @@
 
         <label for="vm-status">حالة العضوية</label>
         <select id="vm-status" name="status">
+          <option value="pending">قيد المراجعة</option>
           <option value="active">فعّال</option>
           <option value="inactive">غير فعّال</option>
           <option value="suspended">موقوف</option>
+          <option value="graduated">متخرج</option>
         </select>
 
         <button type="submit">حفظ العضوية</button>
@@ -931,12 +933,12 @@
           <article class="item">
             <div class="item-top">
               <strong>${NGDPortal.esc(committeeNames[member.committee_key] || member.committee_key)}</strong>
-              <span class="pill">${member.status === 'active' ? 'فعّال' : member.status === 'inactive' ? 'غير فعّال' : 'موقوف'}</span>
+              <span class="pill">${({pending:'قيد المراجعة',active:'فعّال',inactive:'غير فعّال',suspended:'موقوف',graduated:'متخرج'})[member.status] || member.status}</span>
             </div>
             <p class="muted small">User ID: ${NGDPortal.esc(member.user_id)}</p>
             ${member.cohort ? `<p class="muted small">الدفعة: ${NGDPortal.esc(member.cohort)}</p>` : ''}
             <div class="button-row">
-              <button type="button" class="secondary-btn membership-status" data-id="${NGDPortal.esc(member.id)}" data-status="${NGDPortal.esc(member.status)}">${member.status === 'active' ? 'إيقاف العضوية' : 'تفعيل العضوية'}</button>
+              <button type="button" class="secondary-btn membership-status" data-id="${NGDPortal.esc(member.id)}" data-status="${NGDPortal.esc(member.status)}">${member.status === 'active' ? 'إيقاف العضوية مؤقتًا' : 'تفعيل العضوية'}</button>
             </div>
           </article>`).join('') : '<div class="empty">لا توجد عضويات مسجلة حاليًا. يمكنك تجهيز التدريبات أولًا وإضافة الأعضاء لاحقًا.</div>';
 
