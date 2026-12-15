@@ -82,3 +82,5 @@ th,td{padding:13px;border-bottom:1px solid var(--line);text-align:right}th{backg
 .faq-item p{margin-top:0;color:var(--muted)}
 .channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .form-status{min-height:28px;margin:0;color:var(--muted);font-size:14px}
+
+.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px}
