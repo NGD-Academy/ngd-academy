@@ -78,6 +78,20 @@
 
     <div id="global-status" class="status hidden" role="status" aria-live="polite"></div>
 
+
+    <section class="card">
+      <div class="section-title"><h2>بيانات الطلاب والمتطوعين</h2><button id="profiles-refresh" type="button" class="secondary-btn">تحديث</button></div>
+      <p class="muted small">ابحث وفلتر بيانات الملفات الشخصية، وصدّر النتائج الظاهرة إلى ملف يفتح في Excel.</p>
+      <div class="two-col">
+        <label>بحث بالاسم أو الهاتف أو المحافظة<input id="profiles-search" placeholder="اكتب للبحث..."></label>
+        <label>الاهتمام<select id="profiles-interest"><option value="">الكل</option><option value="courses">الكورسات</option><option value="volunteering">التطوع</option><option value="both">الكورسات والتطوع</option></select></label>
+        <label>اللجنة المفضلة<select id="profiles-committee"><option value="">الكل</option><option value="hr">HR</option><option value="graphics">Graphics</option><option value="media">Media</option><option value="marketing">Marketing</option><option value="content-writing">Content Writing</option><option value="organizing">Organizing</option><option value="monitoring-evaluation">Monitoring &amp; Evaluation</option><option value="training-development">Training &amp; Development</option></select></label>
+        <label>اكتمال الملف<select id="profiles-completion"><option value="">الكل</option><option value="complete">مكتمل</option><option value="incomplete">غير مكتمل</option></select></label>
+      </div>
+      <div class="button-row"><button id="profiles-export" type="button">تصدير النتائج إلى Excel</button><span id="profiles-count" class="pill">—</span></div>
+      <div id="profiles-list" class="list"><div class="empty">جارٍ تحميل البيانات…</div></div>
+    </section>
+
     <section class="card">
       <h2>إضافة كورس</h2>
       <form id="course-form" class="portal-form">
@@ -864,6 +878,17 @@
         await loadVolunteerTrainings();
       }
 
+
+      let allProfiles=[];
+      const profileLabels={gender:{male:'ذكر',female:'أنثى',prefer_not_to_say:'أفضل عدم الذكر'},current_status:{student:'طالب',graduate:'خريج',employee:'موظف',job_seeker:'باحث عن عمل',other:'أخرى'},interest_type:{courses:'الكورسات',volunteering:'التطوع',both:'الكورسات والتطوع'},experience_level:{beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم'}};
+      function profileIsComplete(x){return ['full_name','phone','country','governorate','city','education_level','current_status','interest_type'].every(f=>String(x?.[f]||'').trim())}
+      function filteredProfiles(){const q=byId('profiles-search').value.trim().toLowerCase(),interest=byId('profiles-interest').value,committee=byId('profiles-committee').value,completion=byId('profiles-completion').value;return allProfiles.filter(x=>(!q||[x.full_name,x.phone,x.alt_phone,x.country,x.governorate,x.city,x.institution,x.faculty_specialization].join(' ').toLowerCase().includes(q))&&(!interest||x.interest_type===interest)&&(!committee||x.preferred_committee===committee)&&(!completion||(completion==='complete')===profileIsComplete(x)))}
+      function renderProfiles(){const rows=filteredProfiles();byId('profiles-count').textContent=rows.length+' ملف';byId('profiles-list').innerHTML=rows.length?rows.map(x=>`<article class="item"><div class="item-top"><strong>${NGDPortal.esc(x.full_name||'بدون اسم')}</strong><span class="pill">${profileIsComplete(x)?'مكتمل':'غير مكتمل'}</span></div><p class="muted small">الهاتف: ${NGDPortal.esc(x.phone||'—')}${x.alt_phone?' · بديل: '+NGDPortal.esc(x.alt_phone):''} · ${NGDPortal.esc(x.country||'—')} · ${NGDPortal.esc(x.governorate||'—')} / ${NGDPortal.esc(x.city||'—')}</p><p class="muted small">المؤهل: ${NGDPortal.esc(x.education_level||'—')} · ${NGDPortal.esc(x.institution||'')} ${NGDPortal.esc(x.faculty_specialization||'')} · الحالة: ${NGDPortal.esc(profileLabels.current_status[x.current_status]||x.current_status||'—')}</p><p class="muted small">الاهتمام: ${NGDPortal.esc(profileLabels.interest_type[x.interest_type]||x.interest_type||'—')} · المجالات: ${NGDPortal.esc(x.interest_areas||'—')} · اللجنة: ${NGDPortal.esc(x.preferred_committee||'—')} · الخبرة: ${NGDPortal.esc(profileLabels.experience_level[x.experience_level]||x.experience_level||'—')}</p><p class="muted small">المهارات: ${NGDPortal.esc(x.skills||'—')} · اللغات: ${NGDPortal.esc(x.languages||'—')} · موافقة التواصل: ${x.contact_consent?'نعم':'لا'}</p>${x.learning_notes?`<p>${NGDPortal.esc(x.learning_notes)}</p>`:''}</article>`).join(''):'<div class="empty">لا توجد ملفات مطابقة.</div>'}
+      async function loadProfiles(){const {data,error}=await db.from('profiles').select('*').order('updated_at',{ascending:false});if(error){byId('profiles-list').innerHTML='<div class="empty">تعذر تحميل بيانات الطلاب والمتطوعين.</div>';return}allProfiles=data||[];renderProfiles()}
+      ['profiles-search','profiles-interest','profiles-committee','profiles-completion'].forEach(id=>byId(id).addEventListener('input',renderProfiles));
+      byId('profiles-refresh').addEventListener('click',loadProfiles);
+      byId('profiles-export').addEventListener('click',()=>{const cols=['full_name','phone','country','alt_phone','governorate','city','birth_date','gender','education_level','institution','faculty_specialization','study_year_or_graduation_year','current_status','current_job','linkedin_url','github_url','portfolio_url','interest_type','interest_areas','preferred_committee','experience_level','referral_source','contact_consent','skills','languages','learning_notes','profile_completed_at','updated_at'];const escCsv=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='\ufeff'+[cols.join(','),...filteredProfiles().map(x=>cols.map(c=>escCsv(x[c])).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='ngd-profiles.csv';a.click();URL.revokeObjectURL(a.href)});
+
       async function loadAuthUsers() {
         const select = byId('vm-user-id');
         select.innerHTML = '<option value="">جارٍ تحميل الحسابات…</option>';
@@ -913,7 +938,7 @@
         form.reset();
         byId('vm-status').value = 'active';
         NGDPortal.show(statusId, 'تم حفظ عضوية المتطوع.', 'success');
-        await loadVolunteerMemberships();
+        await loadVolunteerMemberships(); loadProfiles();
       }
 
       async function loadVolunteerMemberships() {
