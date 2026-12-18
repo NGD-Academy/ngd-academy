@@ -2,12 +2,28 @@
   const mount = document.getElementById('recorded-course-app');
   if (!mount || !window.NGDPortal?.client || !window.NGD_RECORDED_COURSES) return;
   const db = NGDPortal.client, esc = NGDPortal.esc;
-  const course = NGD_RECORDED_COURSES.courses[0];
-  let user, profileName = '', player, currentLesson = null, timer = null, state, profileComplete = false, view = 'dashboard', notice = '';
+  // كل كورس في config/recorded-courses.js يظهر في اللوحة ويُفتح مستقلًا.
+  // مفتاح تقدم كل كورس: ngd-recorded-<userId>-<courseId> — وهو نفس مفتاح
+  // كورس كتابة المحتوى الحالي، فلا يضيع تقدم أي طالب عند إضافة كورسات جديدة.
+  const seenCourseIds = new Set();
+  const courses = (NGD_RECORDED_COURSES.courses || []).filter(c => {
+    if(!c || !c.id || seenCourseIds.has(c.id) || !Array.isArray(c.lessons) || !c.lessons.length || !c.exam) return false;
+    seenCourseIds.add(c.id); return true;
+  });
+  let user, profileName = '', player, currentLesson = null, timer = null, profileComplete = false, view = 'dashboard', notice = '';
+  let course = null, state = null;
+  const states = new Map();
   const requiredProfileFields = ['full_name','phone','country','governorate','city','education_level','current_status','interest_type'];
-  const key = () => `ngd-recorded-${user.id}-${course.id}`;
-  const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
-  const save = () => localStorage.setItem(key(), JSON.stringify(state));
+  const keyFor = c => `ngd-recorded-${user.id}-${c.id}`;
+  function stateFor(c){
+    if(!states.has(c.id)){
+      let loaded = {};
+      try { loaded = JSON.parse(localStorage.getItem(keyFor(c))) || {}; } catch { loaded = {}; }
+      states.set(c.id, loaded);
+    }
+    return states.get(c.id);
+  }
+  const save = () => { if(course && state) localStorage.setItem(keyFor(course), JSON.stringify(state)); };
   const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
   async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   function lessonState(id){state.lessons ||= {}; state.lessons[id] ||= {max:0,completed:false}; return state.lessons[id]}
@@ -15,9 +31,32 @@
   function quizPassed(l){return Boolean(lessonState(l.id).quizPassed)}
   function allDone(){return course.lessons.every(l=>quizPassed(l))}
   function lessonUnlocked(i){return i===0||quizPassed(course.lessons[i-1])}
-  function courseProgress(){
-    const done=course.lessons.filter(l=>quizPassed(l)).length;
-    return {done,total:course.lessons.length,percent:Math.round(done/course.lessons.length*100)};
+  function progressFor(c, st){
+    const done=c.lessons.filter(l=>st.lessons?.[l.id]?.quizPassed).length;
+    const total=c.lessons.length;
+    return {done,total,percent:total?Math.round(done/total*100):0};
+  }
+  function courseProgress(){return progressFor(course,state)}
+  function statusFor(c, st, p){
+    if(st.certificate) return 'الشهادة جاهزة';
+    if(p.total && p.done===p.total) return 'جاهز للامتحان النهائي';
+    const started=p.done>0 || (st.attempts||0)>0 || Object.values(st.lessons||{}).some(l=>l&&(l.max||l.watched||l.completed||l.quizAttempts));
+    return started?'قيد التقدم':'لم يبدأ بعد';
+  }
+  function totalDuration(c){return c.lessons.reduce((a,l)=>a+(l.durationSeconds||0),0)}
+  function durationLabel(c){
+    const minutes=Math.round(totalDuration(c)/60);
+    if(minutes<60) return `حوالي ${minutes} دقيقة`;
+    const h=Math.floor(minutes/60), m=minutes%60;
+    return m?`حوالي ${h} ساعة و${m} دقيقة`:`حوالي ${h} ساعة`;
+  }
+  function openCourse(c){
+    course=c; state=stateFor(c); view='course'; notice='';
+    render(); mount.scrollIntoView({behavior:'smooth'});
+  }
+  function backToDashboard(){
+    stopPlayer(); view='dashboard'; course=null; state=null; notice='';
+    render(); mount.scrollIntoView({behavior:'smooth'});
   }
   function stopPlayer(){
     clearInterval(timer); timer=null; currentLesson=null;
@@ -26,13 +65,18 @@
   }
   function render(){
     if(!profileComplete){stopPlayer(); mount.innerHTML=''; return;}
-    if(view==='course') renderCourse(); else renderDashboard();
+    if(view==='course' && course && state) renderCourse(); else renderDashboard();
   }
   function renderDashboard(){
     stopPlayer();
-    const p=courseProgress();
-    const totalMinutes=Math.round(course.lessons.reduce((a,l)=>a+l.durationSeconds,0)/60);
-    const status=state.certificate?'الشهادة جاهزة':p.done===p.total?'جاهز للامتحان النهائي':p.done?'قيد التقدم':'لم يبدأ بعد';
+    const summaries=courses.map(c=>{
+      const st=stateFor(c), p=progressFor(c,st);
+      return {course:c,state:st,progress:p,status:statusFor(c,st,p)};
+    });
+    const totalLessons=summaries.reduce((a,x)=>a+x.progress.total,0);
+    const totalDone=summaries.reduce((a,x)=>a+x.progress.done,0);
+    const overallPercent=totalLessons?Math.round(totalDone/totalLessons*100):0;
+    const certificates=summaries.filter(x=>x.state.certificate).length;
     mount.innerHTML=`
       <section class="student-dashboard" aria-label="لوحة الطالب">
         <div class="dashboard-head">
@@ -41,25 +85,28 @@
           <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
         </div>
         <div class="dashboard-stats">
-          <article class="stat-card"><span>الكورسات المتاحة</span><strong>1</strong><small>كورس مسجل داخل البوابة</small></article>
-          <article class="stat-card"><span>دروس مجتازة</span><strong dir="ltr">${p.done} / ${p.total}</strong><small>من اختبارات الدروس</small></article>
-          <article class="stat-card"><span>تقدمك الحالي</span><strong>${p.percent}٪</strong><small>${esc(status)}</small></article>
-          <article class="stat-card"><span>الشهادة</span><strong>${state.certificate?'جاهزة':'بعد الامتحان'}</strong><small>${state.certificate?`نتيجتك ${state.certificate.score}٪`:'النجاح من '+course.passPercent+'٪'}</small></article>
+          <article class="stat-card"><span>الكورسات المتاحة</span><strong>${courses.length}</strong><small>كورسات مسجلة داخل البوابة</small></article>
+          <article class="stat-card"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong><small>من اختبارات الدروس في كل الكورسات</small></article>
+          <article class="stat-card"><span>تقدمك الحالي</span><strong>${overallPercent}٪</strong><small>من دروس الكورسات المتاحة</small></article>
+          <article class="stat-card"><span>الشهادات</span><strong dir="ltr">${certificates} / ${courses.length}</strong><small>${certificates?'شهادات جاهزة للتنزيل داخل كورساتها':'تُفتح بعد اجتياز الامتحان النهائي لكل كورس'}</small></article>
         </div>
         <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
-        <div class="course-cards">
+        ${summaries.length?`<div class="course-cards">${summaries.map(({course:c,state:st,progress:p,status})=>`
           <article class="course-card">
-            <div class="course-card-top"><span class="course-badge">Content Writing</span><span class="pill">${esc(status)}</span></div>
-            <h3>${esc(course.titleAr)}</h3>
-            <p class="muted">${esc(course.description)}</p>
-            <div class="course-meta"><span>${p.total} دروس</span><span>حوالي ${totalMinutes} دقيقة</span><span>امتحان وشهادة</span></div>
-            <div class="rc-progress" aria-label="تقدم الكورس ${p.percent}٪"><div style="width:${p.percent}%"></div></div>
-            <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مجتازة باختباراتها</strong>
-            <button class="btn" type="button" id="rc-open-course">${p.done?'متابعة الكورس':'فتح الكورس'}</button></div>
-          </article>
-        </div>
+            <div class="course-card-top"><span class="course-badge">${esc(c.title)}</span><span class="pill">${esc(status)}</span></div>
+            <h3>${esc(c.titleAr)}</h3>
+            <p class="muted">${esc(c.description)}</p>
+            <div class="course-meta"><span>${p.total} دروس</span><span>${durationLabel(c)}</span><span>امتحان وشهادة</span></div>
+            <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم كورس ${esc(c.titleAr)} ${p.percent}٪"><div style="width:${p.percent}%"></div></div>
+            <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مجتازة باختباراتها · ${p.percent}٪</strong>
+            <button class="btn" type="button" data-open-course="${esc(c.id)}">${st.certificate?'فتح الكورس والشهادة':p.done||status==='قيد التقدم'?'متابعة الكورس':'فتح الكورس'}</button></div>
+          </article>`).join('')}</div>`
+        :'<p class="status">لا توجد كورسات مسجلة متاحة حاليًا.</p>'}
       </section>`;
-    document.getElementById('rc-open-course').onclick=()=>{view='course';render();mount.scrollIntoView({behavior:'smooth'})};
+    mount.querySelectorAll('[data-open-course]').forEach(b=>b.onclick=()=>{
+      const c=courses.find(x=>x.id===b.dataset.openCourse);
+      if(c) openCourse(c);
+    });
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
   }
   function renderCourse(){
@@ -86,7 +133,7 @@
           ${state.certificate?certificateHtml():''}
         </section>
       </section>`;
-    document.getElementById('rc-back').onclick=()=>{view='dashboard';render();mount.scrollIntoView({behavior:'smooth'})};
+    document.getElementById('rc-back').onclick=backToDashboard;
     mount.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>play(course.lessons.find(l=>l.id===b.dataset.lesson)));
     mount.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>renderLessonQuiz(course.lessons.find(l=>l.id===b.dataset.quiz)));
     const start=document.getElementById('rc-start-exam'); if(start) start.onclick=renderExam;
@@ -199,7 +246,7 @@
   document.addEventListener('ngd:profile-status', e=>{
     profileComplete=Boolean(e.detail?.complete);
     profileName=e.detail?.profile?.full_name||profileName;
-    if(user && state) render();
+    if(user) render();
   });
   (async()=>{
     const {data}=await db.auth.getSession(); user=data?.session?.user; if(!user)return;
@@ -208,6 +255,6 @@
     profileComplete=typeof window.NGD_PROFILE_COMPLETE==='boolean'
       ? window.NGD_PROFILE_COMPLETE
       : requiredProfileFields.every(f=>String(profile?.[f]||'').trim());
-    state=load(); render();
+    render();
   })();
 })();
