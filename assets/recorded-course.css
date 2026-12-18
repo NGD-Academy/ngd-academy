@@ -25,3 +25,7 @@
 .course-page{margin:6px 0 34px}.back-btn{margin-bottom:8px}
 @media(max-width:900px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dashboard-stats{grid-template-columns:1fr}.profile-gate{flex-direction:column}.course-card{padding:20px}.course-card-foot .btn{width:100%}.rc-lesson{align-items:stretch;flex-direction:column}.rc-lesson .btn{width:100%}}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rc-lesson.locked{opacity:.62;background:#faf8f2}
+.lesson-quiz{margin:18px 0;padding:20px;border:1px solid #ead7ad;border-radius:18px;background:#fffaf0}
+@media(max-width:560px){.lesson-actions{justify-content:stretch}.lesson-actions .btn{flex:1}}

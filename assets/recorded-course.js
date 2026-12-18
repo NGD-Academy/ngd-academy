@@ -11,9 +11,12 @@
   const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
   async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   function lessonState(id){state.lessons ||= {}; state.lessons[id] ||= {max:0,completed:false}; return state.lessons[id]}
-  function allDone(){return course.lessons.every(l=>lessonState(l.id).completed)}
+  function watched(l){const s=lessonState(l.id);return Boolean(s.completed||s.watched)}
+  function quizPassed(l){return Boolean(lessonState(l.id).quizPassed)}
+  function allDone(){return course.lessons.every(l=>quizPassed(l))}
+  function lessonUnlocked(i){return i===0||quizPassed(course.lessons[i-1])}
   function courseProgress(){
-    const done=course.lessons.filter(l=>lessonState(l.id).completed).length;
+    const done=course.lessons.filter(l=>quizPassed(l)).length;
     return {done,total:course.lessons.length,percent:Math.round(done/course.lessons.length*100)};
   }
   function stopPlayer(){
@@ -29,7 +32,7 @@
     stopPlayer();
     const p=courseProgress();
     const totalMinutes=Math.round(course.lessons.reduce((a,l)=>a+l.durationSeconds,0)/60);
-    const status=state.certificate?'الشهادة جاهزة':p.done===p.total?'جاهز للامتحان':p.done?'قيد التقدم':'لم يبدأ بعد';
+    const status=state.certificate?'الشهادة جاهزة':p.done===p.total?'جاهز للامتحان النهائي':p.done?'قيد التقدم':'لم يبدأ بعد';
     mount.innerHTML=`
       <section class="student-dashboard" aria-label="لوحة الطالب">
         <div class="dashboard-head">
@@ -39,7 +42,7 @@
         </div>
         <div class="dashboard-stats">
           <article class="stat-card"><span>الكورسات المتاحة</span><strong>1</strong><small>كورس مسجل داخل البوابة</small></article>
-          <article class="stat-card"><span>دروس مكتملة</span><strong>${p.done} / ${p.total}</strong><small>في كورس كتابة المحتوى</small></article>
+          <article class="stat-card"><span>دروس مجتازة</span><strong>${p.done} / ${p.total}</strong><small>في كورس كتابة المحتوى</small></article>
           <article class="stat-card"><span>تقدمك الحالي</span><strong>${p.percent}%</strong><small>${esc(status)}</small></article>
           <article class="stat-card"><span>الشهادة</span><strong>${state.certificate?'جاهزة':'بعد الامتحان'}</strong><small>${state.certificate?`نتيجتك ${state.certificate.score}%`:'النجاح من '+course.passPercent+'%'}</small></article>
         </div>
@@ -51,7 +54,7 @@
             <p class="muted">${esc(course.description)}</p>
             <div class="course-meta"><span>${p.total} دروس</span><span>حوالي ${totalMinutes} دقيقة</span><span>امتحان وشهادة</span></div>
             <div class="rc-progress" aria-label="تقدم الكورس ${p.percent}%"><div style="width:${p.percent}%"></div></div>
-            <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مكتملة</strong>
+            <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مجتازة باختباراتها</strong>
             <button class="btn" type="button" id="rc-open-course">${p.done?'أكمل الكورس':'افتح الكورس'}</button></div>
           </article>
         </div>
@@ -69,8 +72,9 @@
           <p>${esc(course.description)}</p>
           <p class="muted small">تقدمك محفوظ على هذا الجهاز في نسخة التجربة. اكتمال الدرس عند مشاهدة 90% على الأقل.</p>
           <div class="rc-progress"><div style="width:${p.percent}%"></div></div>
-          <p><strong>${p.done} من ${p.total} دروس مكتملة · ${p.percent}%</strong></p>
-          <div class="rc-lessons">${course.lessons.map((l,i)=>{const s=lessonState(l.id);const watched=Math.min(100,Math.round((s.max||0)/l.durationSeconds*100));return `<div class="rc-lesson ${s.completed?'done':''}"><div><strong>${i+1}. ${esc(l.title)}</strong><div class="muted small">${fmt(l.durationSeconds)} · شاهدت ${watched}% · ${s.completed?'مكتمل':watched?'قيد المشاهدة':'لم يبدأ'}</div></div><button class="btn ${s.completed?'secondary':''}" data-lesson="${l.id}">${s.completed?'إعادة المشاهدة':watched?'أكمل الدرس':'تشغيل الدرس'}</button></div>`}).join('')}</div>
+          <p><strong>${p.done} من ${p.total} دروس مجتازة · ${p.percent}%</strong></p><p class="muted small">كل درس: شاهد 90% على الأقل، ثم اجتز اختباره القصير (5 أسئلة، النجاح من 60%، والإعادة متاحة) لفتح الدرس التالي.</p>
+          <div class="rc-lessons">${course.lessons.map((l,i)=>{const s=lessonState(l.id);const watchedPct=Math.min(100,Math.round((s.max||0)/l.durationSeconds*100));const unlocked=lessonUnlocked(i);const status=quizPassed(l)?'اجتزت اختبار الدرس':watched(l)?'شاهدت الدرس — اختبار الدرس مفتوح':watchedPct?'قيد المشاهدة':unlocked?'لم يبدأ':'مقفل حتى اجتياز الدرس السابق';return `<div class="rc-lesson ${quizPassed(l)?'done':''} ${unlocked?'':'locked'}"><div><strong>${i+1}. ${esc(l.title)}</strong><div class="muted small">${fmt(l.durationSeconds)} · شاهدت ${watchedPct}% · ${status}${s.quizScore!=null?` · آخر نتيجة اختبار: ${s.quizScore}%`:''}</div></div><div class="lesson-actions">${unlocked?`<button class="btn ${watched(l)?'secondary':''}" data-lesson="${l.id}">${watched(l)?'إعادة المشاهدة':watchedPct?'أكمل الدرس':'تشغيل الدرس'}</button>`:`<button class="btn secondary" disabled>مقفل</button>`}${watched(l)&&!quizPassed(l)?`<button class="btn" data-quiz="${l.id}">اختبار الدرس (5 أسئلة)</button>`:''}${quizPassed(l)?`<button class="btn secondary" data-quiz="${l.id}">إعادة اختبار الدرس</button>`:''}</div></div>`}).join('')}</div>
+          <div id="rc-quiz-area"></div>
           <div id="rc-player-wrap"></div>
           <hr>
           <h3>${esc(course.exam.title)}</h3>
@@ -81,13 +85,14 @@
       </section>`;
     document.getElementById('rc-back').onclick=()=>{view='dashboard';render();mount.scrollIntoView({behavior:'smooth'})};
     mount.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>play(course.lessons.find(l=>l.id===b.dataset.lesson)));
+    mount.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>renderLessonQuiz(course.lessons.find(l=>l.id===b.dataset.quiz)));
     const start=document.getElementById('rc-start-exam'); if(start) start.onclick=renderExam;
     const print=document.getElementById('rc-print-cert'); if(print) print.onclick=()=>window.print();
     if(state.certificate) drawQr();
   }
   function examArea(){
     if(state.certificate) return `<p class="status success">نجحت في الامتحان (${state.certificate.score}%). شهادتك جاهزة بالأسفل.</p>`;
-    if(!allDone()) return `<button class="btn" disabled>أكمل الدروس لفتح الامتحان</button>`;
+    if(!allDone()) return `<button class="btn" disabled>اجتز اختبارات الدروس لفتح الامتحان النهائي</button>`;
     const left=course.maxAttempts-(state.attempts||0);
     if(left<=0) return `<p class="status error">انتهت محاولات الامتحان في نسخة التجربة. تواصل مع إدارة الأكاديمية.</p>`;
     return `<button class="btn" id="rc-start-exam">ابدأ الامتحان</button> <span class="muted small">المحاولات المتبقية: ${left}</span>${state.lastScore!=null?`<p>آخر نتيجة: ${state.lastScore}%</p>`:''}`;
@@ -104,11 +109,27 @@
     if(!player?.getCurrentTime||!currentLesson)return;
     const pos=ended?currentLesson.durationSeconds:player.getCurrentTime();
     const s=lessonState(currentLesson.id); s.max=Math.max(s.max||0,pos);
-    if(s.max/currentLesson.durationSeconds>=.9)s.completed=true;
+    const wasWatched=Boolean(s.completed||s.watched); if(s.max/currentLesson.durationSeconds>=.9){s.completed=true;s.watched=true}
     save();
     const el=document.getElementById('rc-watch-status');
-    if(el)el.textContent=s.completed?'اكتمل هذا الدرس. أحسنت!':`شاهدت ${Math.round(s.max/currentLesson.durationSeconds*100)}% — الاكتمال عند 90%.`;
-    if(s.completed && allDone() && view==='course') render();
+    if(el)el.textContent=(s.completed||s.watched)?'اكتملت المشاهدة. افتح اختبار الدرس بالأسفل.':`شاهدت ${Math.round(s.max/currentLesson.durationSeconds*100)}% — فتح الاختبار عند 90%.`;
+    if(!wasWatched && s.watched && view==='course') render();
+  }
+  function renderLessonQuiz(lesson){
+    const quiz=lesson.quiz; if(!quiz)return;
+    const area=document.getElementById('rc-quiz-area');
+    area.innerHTML=`<section class="lesson-quiz"><h3>اختبار ${esc(lesson.title)}</h3><p class="muted small">5 أسئلة من محتوى الدرس. النجاح من ${quiz.passPercent}% (3 من 5)، ويمكنك إعادة المحاولة دون حد أقصى.</p><form id="rc-lesson-quiz-form">${quiz.questions.map((q,i)=>`<fieldset class="rc-exam-q"><legend><strong>${i+1}. ${esc(q.text)}</strong></legend>${q.options.map((o,j)=>`<label><input type="radio" name="${q.id}" value="${j}" required> ${esc(o)}</label>`).join('')}</fieldset>`).join('')}<button class="btn">تسليم اختبار الدرس</button></form><div id="rc-lesson-quiz-result"></div></section>`;
+    area.scrollIntoView({behavior:'smooth'});
+    document.getElementById('rc-lesson-quiz-form').onsubmit=async e=>{
+      e.preventDefault(); const fd=new FormData(e.target); let correct=0;
+      for(const q of quiz.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
+      const score=Math.round(correct/quiz.questions.length*100);
+      const s=lessonState(lesson.id); s.quizAttempts=(s.quizAttempts||0)+1; s.quizScore=score;
+      if(score>=quiz.passPercent)s.quizPassed=true;
+      save();
+      if(s.quizPassed){render();}
+      else document.getElementById('rc-lesson-quiz-result').innerHTML=`<p class="status error">نتيجتك ${score}% (${correct} من 5). راجع الدرس وحاول مرة أخرى — الإعادة متاحة.</p>`;
+    };
   }
   function shuffled(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
   function renderExam(){
