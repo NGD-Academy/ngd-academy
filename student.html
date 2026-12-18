@@ -16,7 +16,7 @@
   <script src="assets/portal-common.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow"></head>
 
-<body>
+<body class="student-page">
 <header class="portal-header">
   <a class="brand" href="index.html">
     <span class="brand-mark">NGD</span>
@@ -42,13 +42,13 @@
     <div class="eyebrow">STUDENT SPACE</div>
     <h1 id="welcome">أهلًا بك في بوابة الطالب</h1>
     <p class="muted">
-      اكتشف الكورسات، أضف ما يناسبك إلى قائمتك، وتابع تعلّمك من مكان واحد.
+      تابع كورساتك المسجلة واختباراتك، واحصل على شهادة إتمامك من مكان واحد.
     </p>
   </section>
 
 
   <section class="card profile-gate hidden" id="profile-gate-message" aria-live="polite">
-    <div class="gate-icon" aria-hidden="true">✓</div>
+    <div class="gate-icon" aria-hidden="true">!</div>
     <div>
       <h2>خطوة أخيرة قبل فتح كورساتك</h2>
       <p class="muted">أكمل الحقول الإلزامية في ملفك الشخصي واحفظها، وبعدها ستفتح لك صفحة الطالب والكورسات المتاحة مباشرة. لن تظهر المحاضرات أو الامتحان أو الشهادة قبل إكمال بياناتك.</p>
@@ -60,7 +60,7 @@
   <section class="card hidden" id="profile-form-section">
     <div class="section-title"><h2 id="profile-form-title">أكمل بياناتك</h2><span id="profile-completion" class="pill">اكتمال الملف: —</span></div>
     <p class="muted small">بياناتك تساعد فريق NGD Academy على التواصل معك وترشيح الكورسات أو فرص التطوع المناسبة. الحقول المعلّمة بـ * إلزامية، وباقي الحقول اختيارية ويمكنك تعديلها في أي وقت.</p>
-    <div style="height:10px;background:#eee6d9;border-radius:99px;overflow:hidden;margin:12px 0"><div id="profile-progress" style="height:100%;width:0;background:#B48F4C;transition:width .3s"></div></div>
+    <div class="profile-progress-track" role="progressbar" aria-label="نسبة اكتمال الملف الشخصي"><div id="profile-progress" class="profile-progress-fill"></div></div>
     <form id="profile-form" class="portal-form">
       <h3>البيانات الأساسية</h3>
       <div class="two-col">
@@ -91,15 +91,17 @@
         <label>المجالات المهتم بها<input name="interest_areas" maxlength="500" placeholder="مثال: البرمجة، التسويق، HR"></label>
         <label>اللجنة المفضلة لو متطوع<select name="preferred_committee"><option value="">اختر</option><option value="hr">Human Resources (HR)</option><option value="graphics">Graphics</option><option value="media">Media</option><option value="marketing">Marketing</option><option value="content-writing">Content Writing</option><option value="organizing">Organizing</option><option value="monitoring-evaluation">Monitoring &amp; Evaluation</option><option value="training-development">Training &amp; Development</option></select></label>
         <label>مستوى الخبرة<select name="experience_level"><option value="">اختر</option><option value="beginner">مبتدئ</option><option value="intermediate">متوسط</option><option value="advanced">متقدم</option></select></label>
-        <label>عرفت الأكاديمية منين؟<input name="referral_source" maxlength="160" placeholder="فيسبوك، صديق، الجامعة..."></label>
+        <label>كيف عرفت الأكاديمية؟<input name="referral_source" maxlength="160" placeholder="فيسبوك، صديق، الجامعة..."></label>
       </div>
       <h3>بيانات إضافية</h3>
       <label>مهاراتك الحالية<textarea name="skills" rows="2" maxlength="1000"></textarea></label>
       <label>اللغات ومستواك فيها<textarea name="languages" rows="2" maxlength="1000" placeholder="مثال: العربية ممتاز، الإنجليزية متوسط"></textarea></label>
       <label>ملاحظات أو احتياجات خاصة بالتعلم<textarea name="learning_notes" rows="2" maxlength="1000"></textarea></label>
       <label class="check-row"><input name="contact_consent" type="checkbox"> أوافق على تواصل NGD Academy معي عبر واتساب والبريد بخصوص الكورسات وفرص التطوع.</label>
-      <button type="submit" class="btn">حفظ بياناتي</button>
-      <span id="profile-form-status" class="muted small" role="status"></span>
+      <div class="profile-actions">
+        <button type="submit" class="btn">حفظ بياناتي</button>
+        <span id="profile-form-status" class="muted small" role="status"></span>
+      </div>
     </form>
   </section>
 
@@ -125,7 +127,7 @@
   </div>
 
   <p class="muted small">
-    الكورسات دي مصدرها كتالوج الأكاديمية العام. إضافة كورس إلى قائمتك
+    هذه الكورسات مصدرها كتالوج الأكاديمية العام. إضافة كورس إلى قائمتك
     لا تعني بالضرورة أن دروسه متاحة داخل البوابة.
   </p>
 
@@ -397,7 +399,7 @@
   document.getElementById("profile-email").value=user.email||"";
   let savedProfile={};
   function profileCompletion(data){const filled=profileFields.filter(f=>String(data?.[f]||"").trim()).length+(data?.contact_consent?1:0);return Math.round(filled/(profileFields.length+1)*100)}
-  function renderProfileCompletion(data){const pct=profileCompletion(data);document.getElementById("profile-completion").textContent="اكتمال الملف: "+pct+"%";document.getElementById("profile-progress").style.width=pct+"%";const complete=requiredProfileFields.every(f=>String(data?.[f]||"").trim());document.getElementById("profile-form-title").textContent=complete?"بياناتي الشخصية":"أكمل بياناتك أولًا";return complete}
+  function renderProfileCompletion(data){const pct=profileCompletion(data);document.getElementById("profile-completion").textContent="اكتمال الملف: "+pct+"٪";document.getElementById("profile-progress").style.width=pct+"%";const complete=requiredProfileFields.every(f=>String(data?.[f]||"").trim());document.getElementById("profile-form-title").textContent=complete?"بياناتي الشخصية":"أكمل بياناتك أولًا";return complete}
   let profileEditOpen=false;
   function isProfileComplete(data){return requiredProfileFields.every(f=>String(data?.[f]||"").trim())}
   function applyProfileGate(){
@@ -594,7 +596,7 @@
             </article>`
           ).join("")
         : `<div class="empty">
-             لسه ماضفتش كورسات. اختار أي كورس من القائمة فوق واضغط «أضف إلى كورساتي».
+             لم تضف أي كورس بعد. اختر كورسًا من القائمة السابقة واضغط «أضف إلى كورساتي».
            </div>`;
 
     // Refresh saved state on catalog cards.
@@ -904,6 +906,7 @@
 </script>
 <script src="config/recorded-courses.js"></script>
 <script src="assets/qrcode.min.js"></script>
+<script src="assets/certificate.js"></script>
 <script src="assets/recorded-course.js"></script>
 </body>
 </html>

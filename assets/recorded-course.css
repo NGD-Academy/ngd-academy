@@ -1,31 +1,147 @@
-.recorded-course{margin:28px 0}.rc-lessons{display:grid;gap:10px;margin:16px 0}.rc-lesson{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.rc-lesson.done{border-color:#9fc7ae;background:#f4fbf6}.rc-player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}.rc-progress{height:10px;background:#eee6d9;border-radius:99px;overflow:hidden}.rc-progress>div{height:100%;background:#B48F4C;transition:width .3s}.rc-exam-q{padding:16px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}.rc-exam-q label{display:block;padding:8px;cursor:pointer}.certificate-wrap{overflow:auto;padding:12px;background:#f4efe4;border-radius:16px}.certificate{direction:ltr;position:relative;width:1123px;height:794px;margin:auto;background:#fff;color:#5b4514;border:3px solid #c9a227;outline:1px solid #e8d48a;outline-offset:-14px;text-align:center;font-family:Georgia,'Times New Roman',serif;padding:70px 90px;box-sizing:border-box;overflow:hidden}.certificate:before{content:'NGD';position:absolute;inset:0;display:grid;place-items:center;font-size:330px;font-weight:700;color:rgba(180,143,76,.10);letter-spacing:-30px}.certificate>*{position:relative}.certificate h2{font-family:Arial,sans-serif;font-size:58px;letter-spacing:2px;margin:0;color:#5b4514}.certificate h3{font-size:34px;letter-spacing:5px;margin:8px 0 34px;color:#a67c1b}.certificate .presented{font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px;color:#a67c1b}.certificate .cert-name{font-size:46px;margin:42px 0 18px;color:#5b4514;border-bottom:2px solid #c9a227;padding-bottom:18px}.certificate .cert-body{font-size:25px;line-height:1.5;color:#8a6a1f;max-width:780px;margin:auto}.certificate .cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:62px;text-align:center}.certificate .signature{font-family:'Brush Script MT',cursive;font-size:42px;color:#222}.certificate .cert-line{border-top:2px solid #a67c1b;padding-top:8px;min-width:260px}.certificate .seal{width:150px;height:150px;border:3px double #555;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:700;color:#333;background:rgba(255,255,255,.85)}.certificate .cert-qr{position:absolute;inset-inline-end:42px;bottom:36px;background:#fff;padding:6px}.certificate .serial{position:absolute;inset-inline-start:42px;bottom:34px;font-family:Arial,sans-serif;font-size:13px;color:#777}
-@media print{body>*{display:none!important}#certificate-print-area{display:block!important}.certificate-wrap{overflow:visible;padding:0;background:#fff}.certificate{transform:scale(.68);transform-origin:top left}@page{size:A4 landscape;margin:8mm}}
+/* Student portal: profile gate, dashboard, recorded courses, exams, certificate.
+   Loaded last on student.html only; refines site.css/portal.css for the
+   student page without touching the public site or the admin panel. */
+.student-page{overflow-x:hidden}
+.student-page .wrap{width:min(1180px,calc(100% - 40px))}
+.student-page h1,.student-page h2,.student-page h3{line-height:1.45}
+.student-page p{overflow-wrap:break-word}
+.student-page .hero h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+.student-page .hero p{max-width:680px;line-height:1.9}
+.student-page .btn{min-height:46px;padding:11px 20px;border-radius:11px;line-height:1.5;text-align:center}
+.student-page .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.student-page .pill{margin-bottom:0;white-space:normal;text-align:center}
+.student-page .section-title{margin:30px 0 14px}
+.student-page .section-title h2{font-size:1.45rem}
+.student-page .grid{gap:18px}
+.student-page .card>p:first-child{margin-top:0}
+.student-page .card>p:last-child{margin-bottom:0}
 
-/* Profile gate + organized student dashboard */
+/* Profile gate + form */
 .profile-gate{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px;border-color:#ead7ad;background:linear-gradient(135deg,#fffaf0,#fff)}
-.profile-gate h2{margin:0 0 6px}.profile-gate p{margin:0}
-.gate-icon{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f2eee5;color:#735a2d;font-size:1.35rem;font-weight:700}
-.student-dashboard{margin:6px 0 34px}
-.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:20px}
-.dashboard-head h2{margin:8px 0 4px;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.35}
-.dashboard-head p{margin:0;max-width:720px}
+.profile-gate h2{margin:0 0 6px;font-size:1.35rem}
+.profile-gate p{margin:0;max-width:760px;line-height:1.9}
+.gate-icon{flex:0 0 50px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#f6ecd4;color:#8a6a1f;font-size:1.4rem;font-weight:700}
+.student-page .portal-form{max-width:none;gap:6px}
+.student-page .portal-form h3{margin:26px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:1.12rem}
+.student-page .portal-form h3:first-child{margin-top:8px}
+.student-page .portal-form label{font-size:.95rem;line-height:1.7}
+.student-page .portal-form input,.student-page .portal-form select,.student-page .portal-form textarea{min-height:48px;padding:11px 14px;border-radius:11px;font-size:1rem;background:#fff}
+.student-page .portal-form textarea{min-height:84px;line-height:1.8}
+.student-page .portal-form input[type="checkbox"],.student-page .portal-form input[type="radio"]{width:20px;height:20px;min-height:0;padding:0;accent-color:#9c7b3e;flex:0 0 auto}
+.student-page .two-col{gap:16px 20px}
+.student-page .check-row{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbf9f3;cursor:pointer;font-weight:600}
+.student-page .check-row input{margin-top:4px}
+.student-page .profile-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.student-page .profile-progress-track{height:10px;background:#eee6d9;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.student-page .profile-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#c9a227,#b48f4c);border-radius:99px;transition:width .35s ease}
+
+/* Dashboard */
+.student-dashboard{margin:6px 0 36px}
+.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.dashboard-head h2{margin:10px 0 4px;font-size:clamp(1.6rem,3.6vw,2.3rem)}
+.dashboard-head p{margin:0;max-width:700px;line-height:1.9}
 .dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stat-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(9,35,66,.06)}
-.stat-card span,.stat-card small{display:block;color:var(--muted)}
-.stat-card strong{display:block;font-size:1.8rem;line-height:1.35;margin:6px 0 2px}
-.dashboard-title{margin-top:34px}
-.course-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 12px 30px rgba(9,35,66,.06)}
+.stat-card span,.stat-card small{display:block;color:var(--muted);line-height:1.7}
+.stat-card span{font-weight:600}
+.stat-card strong{display:block;font-size:1.75rem;line-height:1.4;margin:6px 0 2px}
+.dashboard-title{margin-top:36px}
+.course-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
 .course-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 16px 38px rgba(9,35,66,.08)}
 .course-card h3{font-size:1.45rem;margin:14px 0 6px}
+.course-card p{line-height:1.9}
 .course-card-top,.course-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.course-badge{display:inline-flex;padding:5px 12px;border-radius:999px;background:#092342;color:#e5c98d;font-weight:700;font-size:.85rem}
+.course-badge{display:inline-flex;padding:5px 14px;border-radius:999px;background:#092342;color:#e5c98d;font-weight:700;font-size:.88rem;direction:ltr}
 .course-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.course-meta span{padding:5px 11px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.88rem}
-.course-card-foot{margin-top:18px}
-.course-page{margin:6px 0 34px}.back-btn{margin-bottom:8px}
+.course-meta span{padding:5px 12px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.9rem}
+.course-card-foot{margin-top:18px;gap:14px}
+
+/* Course page + lessons */
+.course-page{margin:6px 0 36px}
+.back-btn{margin-bottom:14px}
+.course-head h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.course-head .course-en{display:block;margin-top:2px;color:var(--muted);font-size:1rem;font-weight:600}
+.recorded-course{margin:0}
+.recorded-course>p{line-height:1.9}
+.rc-progress{height:11px;background:#eee6d9;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.rc-progress>div{height:100%;background:linear-gradient(90deg,#c9a227,#b48f4c);border-radius:99px;transition:width .35s ease}
+.rc-progress-label{margin:0 0 6px;font-weight:700}
+.rc-lessons{display:grid;gap:12px;margin:18px 0 8px}
+.rc-lesson{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.rc-lesson.done{border-color:#a9cdb5;background:#f4fbf6}
+.rc-lesson.locked{background:#faf8f2}
+.rc-lesson.locked .rc-lesson-main{opacity:.62}
+.rc-lesson-main{min-width:0}
+.rc-lesson-main strong{display:block;font-size:1.05rem;line-height:1.6}
+.rc-lesson-meta{color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:2px}
+.rc-lesson-status{display:inline-block;margin-top:6px;padding:2px 11px;border-radius:999px;background:#f2eee5;color:#735a2d;font-size:.82rem;font-weight:700}
+.rc-lesson.done .rc-lesson-status{background:#e2f2e7;color:#1e6b41}
+.rc-lesson.locked .rc-lesson-status{background:#efece4;color:#7a7466}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+.rc-player-wrap{margin-top:22px}
+.rc-player-wrap h3{margin:0 0 12px}
+.rc-player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000;display:block}
+.rc-watch-status{margin:10px 0 0}
+
+/* Quizzes + final exam */
+.lesson-quiz{margin:22px 0;padding:22px;border:1px solid #ead7ad;border-radius:18px;background:#fffaf0}
+.lesson-quiz h3{margin:0 0 6px}
+.exam-section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.exam-section h3{margin:0 0 6px;font-size:1.3rem}
+.rc-exam-intro{line-height:1.9}
+.rc-exam-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.rc-exam-meta span{padding:4px 12px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.88rem;font-weight:600}
+.rc-exam-q{margin:0 0 16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}
+.rc-exam-q legend{float:right;width:100%;padding:0;margin-bottom:12px;font-weight:700;font-size:1.04rem;line-height:1.85}
+.rc-exam-q legend+.rc-option{clear:both}
+.rc-option{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;margin-top:9px;border:1px solid #e8e2d4;border-radius:12px;background:#fffdf8;cursor:pointer;line-height:1.85;font-size:1rem;font-weight:400;transition:border-color .15s ease,background .15s ease}
+.rc-option:hover{border-color:#d9c48f;background:#fffaf0}
+.rc-option input[type="radio"]{width:20px;height:20px;min-height:0;margin:5px 0 0;padding:0;accent-color:#9c7b3e;flex:0 0 auto;cursor:pointer}
+.rc-option:has(input:checked){border-color:#b48f4c;background:#fdf3dc;box-shadow:inset 0 0 0 1px #b48f4c}
+.rc-exam-submit{margin-top:6px}
+.rc-notice{margin:0 0 18px}
+
+/* Certificate */
+.certificate-section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.certificate-section h3{margin:0 0 6px;font-size:1.3rem}
+.certificate-wrap{margin:16px 0;padding:14px;background:#f4efe4;border:1px solid #eadfc6;border-radius:18px}
+.certificate-preview{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 34px rgba(74,52,16,.18);background:#fff}
+.certificate-loading{margin:0;padding:34px 16px;text-align:center;color:var(--muted)}
+.certificate-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.certificate-note{line-height:1.9}
+
 @media(max-width:900px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.dashboard-stats{grid-template-columns:1fr}.profile-gate{flex-direction:column}.course-card{padding:20px}.course-card-foot .btn{width:100%}.rc-lesson{align-items:stretch;flex-direction:column}.rc-lesson .btn{width:100%}}
-.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.rc-lesson.locked{opacity:.62;background:#faf8f2}
-.lesson-quiz{margin:18px 0;padding:20px;border:1px solid #ead7ad;border-radius:18px;background:#fffaf0}
-@media(max-width:560px){.lesson-actions{justify-content:stretch}.lesson-actions .btn{flex:1}}
+@media(max-width:640px){
+  .student-page .wrap{width:calc(100% - 32px);margin-top:22px}
+  .student-page .hero{padding:24px 20px}
+  .student-page .card{padding:20px 18px}
+  .student-page .portal-header{padding:12px 16px}
+  .student-page .portal-nav{gap:8px}
+  .student-page .portal-nav a,.student-page .portal-nav button{padding:8px 11px;font-size:.92rem}
+  .profile-gate{flex-direction:column;gap:12px}
+  .dashboard-head{flex-direction:column}
+  .dashboard-head .btn{width:100%}
+  .dashboard-stats{grid-template-columns:1fr 1fr;gap:12px}
+  .stat-card{padding:16px}
+  .stat-card strong{font-size:1.45rem}
+  .course-card{padding:20px 18px}
+  .course-card-foot{flex-direction:column;align-items:stretch}
+  .course-card-foot .btn{width:100%}
+  .rc-lesson{flex-direction:column;align-items:stretch;padding:16px}
+  .lesson-actions{justify-content:stretch}
+  .lesson-actions .btn{flex:1 1 100%}
+  .lesson-quiz{padding:18px 14px}
+  .rc-exam-q{padding:16px 14px}
+  .rc-exam-submit{width:100%}
+  .certificate-wrap{padding:8px;border-radius:14px}
+  .certificate-actions .btn{flex:1 1 100%}
+  .student-page .profile-actions .btn{width:100%}
+}
+@media(max-width:420px){.dashboard-stats{grid-template-columns:1fr}}
+
+.student-page .portal-form input[type="url"],
+.student-page .portal-form input[type="email"],
+.student-page .portal-form input[type="date"],
+.student-page .portal-form input[name="phone"],
+.student-page .portal-form input[name="alt_phone"]{direction:ltr;text-align:left}
+.student-page .hero p{max-width:760px}
