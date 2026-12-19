@@ -12,7 +12,7 @@
   });
   let user, profileName = '', player, currentLesson = null, timer = null, profileComplete = false, view = 'dashboard', notice = '';
   let course = null, state = null;
-  let dashFilter = 'all', dashSearch = '', portalSummary = window.NGD_PORTAL_SUMMARY || null;
+  let dashFilter = 'all', dashSearch = '';
   const states = new Map();
   const requiredProfileFields = ['full_name','phone','country','governorate','city','education_level','current_status','interest_type'];
   const keyFor = c => `ngd-recorded-${user.id}-${c.id}`;
@@ -56,13 +56,6 @@
     try{localStorage.setItem(`ngd-recorded-last-${user.id}`, c.id)}catch(_){}
     render(); mount.scrollIntoView({behavior:'smooth'});
   }
-  // Let the public/saved course cards below open a recorded course here.
-  window.NGD_OPEN_COURSE = id => {
-    const c = courses.find(x => x.id === id);
-    if (!c || !user || !profileComplete) return false;
-    openCourse(c);
-    return true;
-  };
   function backToDashboard(){
     stopPlayer(); view='dashboard'; course=null; state=null; notice='';
     render(); mount.scrollIntoView({behavior:'smooth'});
@@ -125,7 +118,6 @@
             <button type="button" class="stat-card" data-stat-filter="not-started"><span>لم تبدأ بعد</span><strong>${counts['not-started']}</strong><small>كورسات بانتظار أول درس — اضغط لعرضها</small></button>
           </div>
         </div>
-        ${portalSummary?`<p class="dashboard-extra-stats"><span>الكورسات العامة في قائمتي: <strong>${portalSummary.savedPublicCourses}</strong></span><span>تسجيلاتي الداخلية: <strong>${portalSummary.internalEnrollments}</strong></span></p>`:''}
         <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
         <div class="dashboard-tools">
           <div class="dashboard-filters" role="group" aria-label="تصفية الكورسات حسب الحالة">
@@ -314,10 +306,6 @@
       if(loading)loading.textContent='تعذرت معاينة الشهادة هنا، لكن يمكنك تنزيلها من الأزرار التالية.';
     }
   }
-  document.addEventListener('ngd:portal-summary', e=>{
-    portalSummary=e.detail||null;
-    if(user && profileComplete && view==='dashboard') render();
-  });
   document.addEventListener('ngd:profile-status', e=>{
     profileComplete=Boolean(e.detail?.complete);
     profileName=e.detail?.profile?.full_name||profileName;
