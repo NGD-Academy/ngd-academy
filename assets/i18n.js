@@ -112,27 +112,57 @@
     walk(document.body);
     var btn = document.getElementById('ngd-lang-toggle');
     if (btn) {
-      btn.textContent = lang === 'en' ? 'العربية' : 'English';
+      var label = btn.querySelector('.ngd-lang-label');
+      if (label) label.textContent = lang === 'en' ? 'العربية' : 'English';
+      else btn.textContent = lang === 'en' ? 'العربية' : 'English';
       btn.setAttribute('aria-label', lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
+      btn.setAttribute('title', lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
     }
   }
   function addToggle() {
     if (document.getElementById('ngd-lang-toggle')) return;
+    if (!document.getElementById('ngd-lang-style')) {
+      var style = document.createElement('style');
+      style.id = 'ngd-lang-style';
+      style.textContent =
+        '#ngd-lang-toggle{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;flex:0 0 auto;' +
+        'border:1px solid rgba(180,143,76,.65);border-radius:999px;background:rgba(255,255,255,.04);color:#fff;' +
+        'font:inherit;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;' +
+        'transition:border-color .2s,background .2s,color .2s}' +
+        '#ngd-lang-toggle:hover{border-color:#B48F4C;background:rgba(180,143,76,.16);color:#F3E3B3}' +
+        '#ngd-lang-toggle:focus-visible{outline:2px solid #B48F4C;outline-offset:2px}' +
+        '#ngd-lang-toggle svg{width:16px;height:16px;flex:0 0 auto}' +
+        '@media(max-width:1100px){#ngd-lang-toggle.ngd-lang-end{margin-inline-start:auto}}' +
+        '#ngd-lang-toggle + #mobile-toggle,#ngd-lang-toggle + .menu-toggle{margin-inline-start:10px}' +
+        '@media(max-width:640px){#ngd-lang-toggle{height:38px;padding:0 12px;font-size:12.5px}}';
+      document.head.appendChild(style);
+    }
     var btn = document.createElement('button');
     btn.id = 'ngd-lang-toggle';
     btn.type = 'button';
     btn.setAttribute('data-no-i18n', '');
-    btn.style.cssText = 'background:#B48F4C;color:#092342;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px rgba(9,35,66,.25)';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>' +
+      '<span class="ngd-lang-label">English</span>';
     btn.addEventListener('click', function () { setLang(lang === 'en' ? 'ar' : 'en', true); });
-    var header = document.querySelector('header');
-    if (header) {
-      btn.style.marginInlineStart = '12px';
-      header.appendChild(btn);
+    /* Place inside the header bar, beside its actions — never appended
+       to <header> itself, which drops it below the bar. */
+    var portalNav = document.querySelector('.portal-header .portal-nav');
+    var menuBtn = document.querySelector('header #mobile-toggle, header .menu-toggle');
+    var actions = document.querySelector('header .header-actions');
+    if (portalNav) {
+      portalNav.appendChild(btn);
+    } else if (menuBtn && menuBtn.parentNode) {
+      btn.classList.add('ngd-lang-end');
+      menuBtn.parentNode.insertBefore(btn, menuBtn);
+    } else if (actions) {
+      actions.appendChild(btn);
     } else {
       btn.style.position = 'fixed';
       btn.style.top = '14px';
       btn.style.insetInlineEnd = '14px';
       btn.style.zIndex = '10000';
+      btn.style.background = '#092342';
       document.body.appendChild(btn);
     }
   }
