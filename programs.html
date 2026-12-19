@@ -22,7 +22,7 @@
     <div class="eyebrow">NGD ACADEMY</div>
     <h1 id="page-title">الكورسات والبرامج</h1>
     <p id="page-description">
-      استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وارجع إلى تسجيلات الكورسات السابقة المتاحة.
+      استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وافتح الكورسات السابقة من بوابة الطلاب بعد تسجيل الدخول.
     </p>
   </section>
 
@@ -188,7 +188,7 @@
     if (selectedTrack) {
       pageTitle.textContent = selectedTrack.name;
       pageDescription.textContent =
-        "تعرّف على الكورسات الحالية والسابقة في هذا المسار، وشاهد التسجيلات المتاحة.";
+        "تعرّف على الكورسات الحالية والسابقة في هذا المسار، وافتح الكورسات السابقة من بوابة الطلاب بعد تسجيل الدخول.";
     }
 
     function escapeHTML(value) {
@@ -264,12 +264,6 @@
       const registrationURL = safeURL(
         course.registration_url || course.registration_link || course.url
       );
-      let archiveURL = safeURL(
-        course.archive_url || course.recordings_url || course.telegram_url
-      );
-      if (archiveURL === "https://t.me/+8KWL8SsmsV9kZGI0") {
-        archiveURL = "https://t.me/+rf80S9usU20yNGE0";
-      }
 
       const image = imageURL
         ? `<img class="course-image" src="${escapeHTML(imageURL)}"
@@ -290,12 +284,9 @@
       let actionButton = "";
 
       if (archived) {
-        actionButton = archiveURL
-          ? `<a class="btn" href="${escapeHTML(archiveURL)}"
-                target="_blank" rel="noopener noreferrer">
-                شاهد التسجيلات
-             </a>`
-          : `<span class="pill">رابط التسجيلات غير مضاف بعد</span>`;
+        actionButton = `<a class="btn" href="student.html">
+                افتح الكورس في بوابة الطلاب
+             </a>`;
       } else if (status === "Open" && registrationURL) {
         actionButton = `<a class="btn" href="${escapeHTML(registrationURL)}"
                           target="_blank" rel="noopener noreferrer">
@@ -373,8 +364,8 @@
     function updatePageHeading() {
       pageTitle.textContent = selectedTrack ? selectedTrack.name : "الكورسات والبرامج";
       pageDescription.textContent = selectedTrack
-        ? "تعرّف على الكورسات الحالية والسابقة في هذا المسار، وشاهد التسجيلات المتاحة."
-        : "استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وارجع إلى تسجيلات الكورسات السابقة المتاحة.";
+        ? "تعرّف على الكورسات الحالية والسابقة في هذا المسار، وافتح الكورسات السابقة من بوابة الطلاب بعد تسجيل الدخول."
+        : "استكشف مسارات التعلم الثمانية، وتابع الكورسات الحالية والقادمة، وافتح الكورسات السابقة من بوابة الطلاب بعد تسجيل الدخول.";
     }
 
     function renderFilteredCourses() {
