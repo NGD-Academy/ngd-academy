@@ -94,6 +94,18 @@
       || inProgress.slice().sort((a,b)=>b.progress.percent-a.progress.percent)[0] || null;
     const displayName=profileName||user.user_metadata?.full_name||user.user_metadata?.name||'';
     const ringC=2*Math.PI*34;
+    // Useful panels from real local progress only.
+    const nearest=summaries.filter(x=>!x.state.certificate)
+      .slice().sort((a,b)=>b.progress.percent-a.progress.percent
+        || (a.progress.total-a.progress.done)-(b.progress.total-b.progress.done))[0] || null;
+    const nearestRemaining=nearest?nearest.progress.total-nearest.progress.done:0;
+    const ranked=summaries.filter(x=>x.progress.percent>0||x.state.certificate)
+      .slice().sort((a,b)=>b.progress.percent-a.progress.percent);
+    const quizScores=summaries.flatMap(x=>x.course.lessons
+      .map(l=>x.state.lessons?.[l.id]?.quizScore)
+      .filter(v=>typeof v==='number'));
+    const quizAverage=quizScores.length
+      ? Math.round(quizScores.reduce((a,v)=>a+v,0)/quizScores.length) : null;
     const filters=[['all','الكل'],['progress','قيد التقدم'],['done','مكتملة بشهادة'],['not-started','لم تبدأ بعد']];
     mount.innerHTML=`
       <section class="student-dashboard" aria-label="لوحة الطالب">
@@ -117,6 +129,41 @@
             <button type="button" class="stat-card" data-stat-filter="done"><span>الشهادات</span><strong dir="ltr">${certificates} / ${courses.length}</strong><small>${certificates?'شهادات جاهزة — اضغط لعرض المكتملة':'تُفتح بعد اجتياز الامتحان النهائي لكل كورس'}</small></button>
             <button type="button" class="stat-card" data-stat-filter="not-started"><span>لم تبدأ بعد</span><strong>${counts['not-started']}</strong><small>كورسات بانتظار أول درس — اضغط لعرضها</small></button>
           </div>
+        </div>
+        <div class="dashboard-panels">
+          <section class="dash-panel" aria-label="أقرب شهادة">
+            <h3>أقرب شهادة</h3>
+            ${nearest&&nearest.progress.percent>0?`
+              <p class="dash-panel-main">${esc(nearest.course.titleAr)}</p>
+              <p class="muted">${nearestRemaining===0
+                ? 'أنجزت كل دروسه — باقي الامتحان النهائي فقط.'
+                : `باقي لك ${nearestRemaining} ${nearestRemaining===1?'درس':'دروس'} ثم الامتحان النهائي.`} تقدمك فيه ${nearest.progress.percent}٪.</p>
+              <button class="btn" type="button" data-open-course="${esc(nearest.course.id)}">${nearestRemaining===0?'افتح الامتحان النهائي':'أكمل هذا الكورس'}</button>`
+            : certificates===courses.length&&courses.length
+              ? '<p class="muted">أنجزت شهادات كل الكورسات المتاحة. أحسنت!</p>'
+              : '<p class="muted">ابدأ أول درس في أي كورس، وسيظهر هنا أقرب كورس لشهادتك الأولى.</p>'}
+          </section>
+          <section class="dash-panel" aria-label="تقدمي في كل كورس">
+            <h3>تقدمي في كل كورس</h3>
+            ${ranked.length?`<div class="dash-ranked">${ranked.map(x=>`
+              <button type="button" class="dash-ranked-row" data-open-course="${esc(x.course.id)}">
+                <span class="dash-ranked-name">${esc(x.course.titleAr)}${x.state.certificate?' ✓':''}</span>
+                <span class="rc-progress"><span style="width:${x.progress.percent}%"></span></span>
+                <strong>${x.progress.percent}٪</strong>
+              </button>`).join('')}</div>`
+            : '<p class="muted">لم تبدأ أي كورس بعد؛ أشرطة تقدمك ستظهر هنا مرتبة من الأعلى.</p>'}
+          </section>
+          <section class="dash-panel" aria-label="اختبارات الدروس">
+            <h3>اختبارات الدروس</h3>
+            <div class="dash-quiz-stats">
+              <div><strong>${totalDone}</strong><span>اختبار مجتاز</span></div>
+              <div><strong>${totalLessons-totalDone}</strong><span>اختبار متبقٍ</span></div>
+              <div><strong>${quizAverage==null?'—':quizAverage+'٪'}</strong><span>متوسط آخر نتائجك</span></div>
+            </div>
+            <p class="muted">${quizAverage==null
+              ? 'اجتز أول اختبار درس وسيظهر متوسط نتائجك هنا.'
+              : `متوسط آخر نتيجة في ${quizScores.length} ${quizScores.length===1?'اختبار':'اختبارات'} أجبت عنها.`}</p>
+          </section>
         </div>
         <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
         <div class="dashboard-tools">
