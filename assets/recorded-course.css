@@ -145,3 +145,34 @@
 .student-page .portal-form input[name="phone"],
 .student-page .portal-form input[name="alt_phone"]{direction:ltr;text-align:left}
 .student-page .hero p{max-width:760px}
+
+/* Interactive dashboard (2026-12-19): identity, progress ring, filters, search */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dashboard-identity{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:2px 0 6px;color:var(--muted)}
+.dashboard-identity strong{color:inherit;font-size:1.05rem}
+.dashboard-head-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dashboard-overview{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:stretch;margin-bottom:14px}
+.progress-ring{position:relative;display:grid;place-items:center;align-content:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 22px;box-shadow:0 12px 30px rgba(9,35,66,.06);min-width:150px;text-align:center}
+.progress-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.progress-ring .ring-track{stroke:#eee6d9}
+.progress-ring .ring-fill{stroke:#b48f4c;transition:stroke-dashoffset 1s ease}
+.progress-ring strong{position:absolute;top:52px;font-size:1.35rem}
+.progress-ring small{color:var(--muted);margin-top:4px}
+.dashboard-overview .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+button.stat-card{font:inherit;text-align:start;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
+.dashboard-extra-stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 2px 4px;color:var(--muted);font-size:.95rem}
+.dashboard-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.dashboard-filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chip{font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.filter-chip:hover{border-color:#d9c48f}
+.filter-chip.active{background:#092342;color:#e5c98d;border-color:#092342}
+.filter-count{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.82rem;text-align:center}
+.filter-chip.active .filter-count{background:rgba(229,201,141,.22);color:#e5c98d}
+.dashboard-search{flex:1 1 220px;max-width:340px}
+.dashboard-search input{width:100%;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.course-card.hidden{display:none}
+@media(max-width:900px){.dashboard-overview{grid-template-columns:1fr}.progress-ring{justify-items:center}.dashboard-overview .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dashboard-head-actions{flex-direction:column}.dashboard-head-actions .btn{width:100%}.dashboard-search{max-width:none;flex-basis:100%}.dashboard-overview .dashboard-stats{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:420px){.dashboard-overview .dashboard-stats{grid-template-columns:1fr 1fr;gap:10px}.dashboard-overview .stat-card{padding:14px}}

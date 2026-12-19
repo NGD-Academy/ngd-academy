@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/portal.css">
-  <link rel="stylesheet" href="assets/recorded-course.css?v=20261218-multi">
+  <link rel="stylesheet" href="assets/recorded-course.css?v=20261219-dashboard">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="config/supabase-config.js"></script>
@@ -106,20 +106,6 @@
   </section>
 
   <div id="portal-rest" class="hidden">
-  <div class="grid" id="portal-content-start">
-    <section class="card">
-      <h2>ملفي الشخصي</h2>
-      <div id="profile" class="muted">جارٍ تحميل بياناتك…</div>
-    </section>
-
-    <section class="card">
-      <h2>ملخص التعلّم</h2>
-      <div id="summary" class="list">
-        <div class="empty">جارٍ تحميل البيانات…</div>
-      </div>
-    </section>
-  </div>
-
   <!-- Public courses from Google Sheets -->
   <div class="section-title">
     <h2>الكورسات المتاحة</h2>
@@ -375,23 +361,6 @@
 
   document.getElementById("welcome").textContent = "أهلًا، " + name;
 
-  document.getElementById("profile").innerHTML = `
-    <div class="userline">
-      ${safeUrl(user.user_metadata?.avatar_url)
-        ? `<img class="avatar"
-                src="${esc(safeUrl(user.user_metadata.avatar_url))}"
-                alt="">`
-        : ""}
-      <div>
-        <strong>${esc(name)}</strong>
-        <div class="muted small">${esc(user.email || "")}</div>
-        <div class="muted small">
-          معرّف الحساب: ${esc(user.id.slice(0, 8))}…
-        </div>
-      </div>
-    </div>`;
-
-
   // Full student profile
   const profileFields=["full_name","phone","country","alt_phone","governorate","city","birth_date","gender","education_level","institution","faculty_specialization","study_year_or_graduation_year","current_status","current_job","linkedin_url","github_url","portfolio_url","interest_type","interest_areas","preferred_committee","experience_level","referral_source","skills","languages","learning_notes"];
   const requiredProfileFields=["full_name","phone","country","governorate","city","education_level","current_status","interest_type"];
@@ -507,6 +476,17 @@
     savedCourses.map(course => String(course.course_id))
   );
 
+  function publishPortalSummary() {
+    const detail = {
+      internalEnrollments: internalEnrollments.length,
+      savedPublicCourses: savedCourses.length,
+      completedLessons: progress.filter(item => item.completed).length,
+      progressRecords: progress.length
+    };
+    window.NGD_PORTAL_SUMMARY = detail;
+    document.dispatchEvent(new CustomEvent("ngd:portal-summary", { detail }));
+  }
+
   // Public Google Sheets catalog
   let publicCourses = [];
 
@@ -551,6 +531,7 @@
   }
 
   function renderSavedCourses() {
+    publishPortalSummary();
     document.getElementById("my-course-count").textContent =
       savedCourses.length + " كورس";
 
@@ -882,31 +863,14 @@
         ).join("")
       : `<div class="empty">لا توجد إعلانات منشورة حاليًا.</div>`;
 
-  // Learning summary
-  const completed = progress.filter(item => item.completed).length;
-
-  document.getElementById("summary").innerHTML = `
-    <div class="item">
-      <span class="muted small">الكورسات الداخلية المسجل فيها</span>
-      <h3>${internalEnrollments.length}</h3>
-    </div>
-    <div class="item">
-      <span class="muted small">الكورسات العامة في قائمتي</span>
-      <h3>${savedCourses.length}</h3>
-    </div>
-    <div class="item">
-      <span class="muted small">الدروس المكتملة المسجلة</span>
-      <h3>${completed}</h3>
-    </div>
-    <div class="item">
-      <span class="muted small">إجمالي سجلات التقدم</span>
-      <h3>${progress.length}</h3>
-    </div>`;
+  // Learning summary counts now live in the top dashboard
+  // (assets/recorded-course.js); publish them via an event.
+  publishPortalSummary();
 })();
 </script>
 <script src="config/recorded-courses.js"></script>
 <script src="assets/qrcode.min.js"></script>
 <script src="assets/certificate.js"></script>
-<script src="assets/recorded-course.js?v=20261218-multi"></script>
+<script src="assets/recorded-course.js?v=20261219-dashboard"></script>
 </body>
 </html>

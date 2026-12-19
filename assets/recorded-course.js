@@ -12,6 +12,7 @@
   });
   let user, profileName = '', player, currentLesson = null, timer = null, profileComplete = false, view = 'dashboard', notice = '';
   let course = null, state = null;
+  let dashFilter = 'all', dashSearch = '', portalSummary = window.NGD_PORTAL_SUMMARY || null;
   const states = new Map();
   const requiredProfileFields = ['full_name','phone','country','governorate','city','education_level','current_status','interest_type'];
   const keyFor = c => `ngd-recorded-${user.id}-${c.id}`;
@@ -52,6 +53,7 @@
   }
   function openCourse(c){
     course=c; state=stateFor(c); view='course'; notice='';
+    try{localStorage.setItem(`ngd-recorded-last-${user.id}`, c.id)}catch(_){}
     render(); mount.scrollIntoView({behavior:'smooth'});
   }
   function backToDashboard(){
@@ -67,32 +69,65 @@
     if(!profileComplete){stopPlayer(); mount.innerHTML=''; return;}
     if(view==='course' && course && state) renderCourse(); else renderDashboard();
   }
+  function categoryFor(x){
+    if(x.state.certificate) return 'done';
+    return x.status==='لم يبدأ بعد' ? 'not-started' : 'progress';
+  }
   function renderDashboard(){
     stopPlayer();
     const summaries=courses.map(c=>{
       const st=stateFor(c), p=progressFor(c,st);
-      return {course:c,state:st,progress:p,status:statusFor(c,st,p)};
+      const x={course:c,state:st,progress:p,status:statusFor(c,st,p)};
+      x.category=categoryFor(x); return x;
     });
     const totalLessons=summaries.reduce((a,x)=>a+x.progress.total,0);
     const totalDone=summaries.reduce((a,x)=>a+x.progress.done,0);
     const overallPercent=totalLessons?Math.round(totalDone/totalLessons*100):0;
     const certificates=summaries.filter(x=>x.state.certificate).length;
+    const counts={all:summaries.length,
+      progress:summaries.filter(x=>x.category==='progress').length,
+      done:summaries.filter(x=>x.category==='done').length,
+      'not-started':summaries.filter(x=>x.category==='not-started').length};
+    let lastId=''; try{lastId=localStorage.getItem(`ngd-recorded-last-${user.id}`)||''}catch(_){}
+    const inProgress=summaries.filter(x=>x.category==='progress');
+    const continueWith=inProgress.find(x=>x.course.id===lastId)
+      || inProgress.slice().sort((a,b)=>b.progress.percent-a.progress.percent)[0] || null;
+    const displayName=profileName||user.user_metadata?.full_name||user.user_metadata?.name||'';
+    const ringC=2*Math.PI*34;
+    const filters=[['all','الكل'],['progress','قيد التقدم'],['done','مكتملة بشهادة'],['not-started','لم تبدأ بعد']];
     mount.innerHTML=`
       <section class="student-dashboard" aria-label="لوحة الطالب">
         <div class="dashboard-head">
           <div><span class="eyebrow">لوحة الطالب</span><h2>مساحتك التعليمية</h2>
-          <p class="muted">هذه مساحتك التعليمية في الأكاديمية. اختر كورسًا من البطاقات التالية لفتح دروسه ومتابعة تقدمك.</p></div>
-          <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
+          ${displayName||user.email?`<p class="dashboard-identity">${displayName?`<strong>${esc(displayName)}</strong>`:''}${user.email?`<span dir="ltr">${esc(user.email)}</span>`:''}</p>`:''}
+          <p class="muted">اختر كورسًا من البطاقات التالية لفتح دروسه ومتابعة تقدمك، أو صفِّ الكورسات وابحث فيها من هنا.</p></div>
+          <div class="dashboard-head-actions">
+            ${continueWith?`<button class="btn" type="button" id="rc-continue">تابع من حيث وقفت: ${esc(continueWith.course.titleAr)}</button>`:''}
+            <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
+          </div>
         </div>
-        <div class="dashboard-stats">
-          <article class="stat-card"><span>الكورسات المتاحة</span><strong>${courses.length}</strong><small>كورسات مسجلة داخل البوابة</small></article>
-          <article class="stat-card"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong><small>من اختبارات الدروس في كل الكورسات</small></article>
-          <article class="stat-card"><span>تقدمك الحالي</span><strong>${overallPercent}٪</strong><small>من دروس الكورسات المتاحة</small></article>
-          <article class="stat-card"><span>الشهادات</span><strong dir="ltr">${certificates} / ${courses.length}</strong><small>${certificates?'شهادات جاهزة للتنزيل داخل كورساتها':'تُفتح بعد اجتياز الامتحان النهائي لكل كورس'}</small></article>
+        <div class="dashboard-overview">
+          <div class="progress-ring" role="img" aria-label="تقدمك الإجمالي ${overallPercent}٪">
+            <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="ring-track" cx="42" cy="42" r="34"></circle><circle class="ring-fill" cx="42" cy="42" r="34" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringC.toFixed(1)}" data-ring-target="${(ringC*(1-overallPercent/100)).toFixed(1)}"></circle></svg>
+            <strong>${overallPercent}٪</strong><small>تقدمك الإجمالي</small>
+          </div>
+          <div class="dashboard-stats">
+            <button type="button" class="stat-card" data-stat-filter="all"><span>الكورسات المتاحة</span><strong>${courses.length}</strong><small>كورسات مسجلة داخل البوابة — اضغط لعرض الكل</small></button>
+            <button type="button" class="stat-card" data-stat-filter="progress"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong><small>من اختبارات الدروس — اضغط لعرض قيد التقدم</small></button>
+            <button type="button" class="stat-card" data-stat-filter="done"><span>الشهادات</span><strong dir="ltr">${certificates} / ${courses.length}</strong><small>${certificates?'شهادات جاهزة — اضغط لعرض المكتملة':'تُفتح بعد اجتياز الامتحان النهائي لكل كورس'}</small></button>
+            <button type="button" class="stat-card" data-stat-filter="not-started"><span>لم تبدأ بعد</span><strong>${counts['not-started']}</strong><small>كورسات بانتظار أول درس — اضغط لعرضها</small></button>
+          </div>
         </div>
+        ${portalSummary?`<p class="dashboard-extra-stats"><span>الكورسات العامة في قائمتي: <strong>${portalSummary.savedPublicCourses}</strong></span><span>تسجيلاتي الداخلية: <strong>${portalSummary.internalEnrollments}</strong></span></p>`:''}
         <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
-        ${summaries.length?`<div class="course-cards">${summaries.map(({course:c,state:st,progress:p,status})=>`
-          <article class="course-card">
+        <div class="dashboard-tools">
+          <div class="dashboard-filters" role="group" aria-label="تصفية الكورسات حسب الحالة">
+            ${filters.map(([key,label])=>`<button type="button" class="filter-chip${dashFilter===key?' active':''}" data-dash-filter="${key}" aria-pressed="${dashFilter===key}">${label} <span class="filter-count">${counts[key]}</span></button>`).join('')}
+          </div>
+          <label class="dashboard-search"><span class="sr-only">ابحث باسم الكورس</span><input type="search" id="rc-course-search" placeholder="ابحث باسم الكورس…" value="${esc(dashSearch)}" autocomplete="off"></label>
+        </div>
+        ${summaries.length?`<div class="course-cards">${summaries.map(({course:c,state:st,progress:p,status,category})=>`
+          <article class="course-card" data-category="${category}" data-search="${esc((c.titleAr+' '+c.title).toLowerCase())}">
             <div class="course-card-top"><span class="course-badge">${esc(c.title)}</span><span class="pill">${esc(status)}</span></div>
             <h3>${esc(c.titleAr)}</h3>
             <p class="muted">${esc(c.description)}</p>
@@ -100,14 +135,43 @@
             <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم كورس ${esc(c.titleAr)} ${p.percent}٪"><div style="width:${p.percent}%"></div></div>
             <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مجتازة باختباراتها · ${p.percent}٪</strong>
             <button class="btn" type="button" data-open-course="${esc(c.id)}">${st.certificate?'فتح الكورس والشهادة':p.done||status==='قيد التقدم'?'متابعة الكورس':'فتح الكورس'}</button></div>
-          </article>`).join('')}</div>`
+          </article>`).join('')}</div>
+          <p class="status hidden" id="rc-no-results">لا توجد كورسات مطابقة للفلتر أو البحث الحالي.</p>`
         :'<p class="status">لا توجد كورسات مسجلة متاحة حاليًا.</p>'}
       </section>`;
+    const applyDashFilter=()=>{
+      let visible=0;
+      mount.querySelectorAll('.course-card').forEach(card=>{
+        const show=(dashFilter==='all'||card.dataset.category===dashFilter)
+          && (!dashSearch || card.dataset.search.includes(dashSearch.trim().toLowerCase()));
+        card.classList.toggle('hidden',!show); if(show)visible++;
+      });
+      const empty=document.getElementById('rc-no-results');
+      if(empty)empty.classList.toggle('hidden',visible>0);
+      mount.querySelectorAll('[data-dash-filter]').forEach(b=>{
+        const active=b.dataset.dashFilter===dashFilter;
+        b.classList.toggle('active',active); b.setAttribute('aria-pressed',String(active));
+      });
+    };
     mount.querySelectorAll('[data-open-course]').forEach(b=>b.onclick=()=>{
       const c=courses.find(x=>x.id===b.dataset.openCourse);
       if(c) openCourse(c);
     });
+    mount.querySelectorAll('[data-dash-filter]').forEach(b=>b.onclick=()=>{dashFilter=b.dataset.dashFilter;applyDashFilter()});
+    mount.querySelectorAll('[data-stat-filter]').forEach(b=>b.onclick=()=>{
+      dashFilter=b.dataset.statFilter; applyDashFilter();
+      mount.querySelector('.dashboard-tools')?.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    const search=document.getElementById('rc-course-search');
+    if(search)search.oninput=()=>{dashSearch=search.value;applyDashFilter()};
+    const cont=document.getElementById('rc-continue');
+    if(cont&&continueWith)cont.onclick=()=>openCourse(continueWith.course);
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
+    applyDashFilter();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const ring=mount.querySelector('.ring-fill');
+      if(ring)ring.style.strokeDashoffset=ring.dataset.ringTarget;
+    }));
   }
   function renderCourse(){
     const p=courseProgress();
@@ -243,6 +307,10 @@
       if(loading)loading.textContent='تعذرت معاينة الشهادة هنا، لكن يمكنك تنزيلها من الأزرار التالية.';
     }
   }
+  document.addEventListener('ngd:portal-summary', e=>{
+    portalSummary=e.detail||null;
+    if(user && profileComplete && view==='dashboard') render();
+  });
   document.addEventListener('ngd:profile-status', e=>{
     profileComplete=Boolean(e.detail?.complete);
     profileName=e.detail?.profile?.full_name||profileName;
