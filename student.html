@@ -294,18 +294,76 @@
       </a>`;
   }
 
+  // Recordings open inside the platform, never via Telegram: a completed
+  // public/saved course that matches a recorded portal course opens that
+  // course in the dashboard above; otherwise it shows a "coming soon" badge.
+  function normalizeCourseTitle(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[ً-ٰٟ]/g, "")
+      .replace(/ـ/g, "")
+      .replace(/[إأآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[^a-z0-9؀-ۿ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const recordedCourseAliases = {
+    "content-writing": ["Content Writing", "كتابة المحتوى", "كورس كتابة المحتوى"],
+    "ai-design": ["AI Design", "التصميم باستخدام الذكاء الاصطناعي", "التصميم بالذكاء الاصطناعي"],
+    "hr-session": ["HR Session", "الموارد البشرية", "سيشن الموارد البشرية"],
+    "linkedin-session": ["LinkedIn Session", "لينكدإن", "سيشن لينكدإن"],
+    "stress-management": ["Stress Management", "Stress Management Session", "إدارة الضغوط النفسية", "سيشن إدارة الضغوط النفسية"],
+    "ai-video-creation": ["Ai Video Creation", "Ai Video Creation Course", "صناعة الفيديو بالذكاء الاصطناعي"],
+    "programming": ["Programming", "Programming Course", "البرمجة", "كورس البرمجة"],
+    "cv-workshop": ["CV Workshop", "كتابة السيرة الذاتية", "السيرة الذاتية"],
+    "soft-skills": ["Soft Skills", "Soft skills Course", "المهارات الشخصية", "كورس المهارات الشخصية"]
+  };
+
+  function recordedCourseIdFor(title) {
+    const wanted = normalizeCourseTitle(title);
+    if (!wanted) return "";
+    const recorded = window.NGD_RECORDED_COURSES?.courses || [];
+    for (const course of recorded) {
+      const names = [course.title, course.titleAr, ...(recordedCourseAliases[course.id] || [])]
+        .map(normalizeCourseTitle)
+        .filter(Boolean);
+      if (names.some(name =>
+        name === wanted ||
+        (name.length >= 4 && wanted.includes(name)) ||
+        (wanted.length >= 4 && name.includes(wanted))
+      )) {
+        return course.id;
+      }
+    }
+    return "";
+  }
+
   function archiveButton(course) {
-    if (!course.archiveUrl || course.status !== "Completed") {
+    if (course.status !== "Completed") {
+      return "";
+    }
+
+    const recordedId = recordedCourseIdFor(course.title);
+    if (recordedId) {
+      return `
+        <button class="btn secondary" type="button"
+                data-open-recorded="${esc(recordedId)}">
+          افتح الكورس في المنصة
+        </button>`;
+    }
+
+    if (!course.archiveUrl) {
       return "";
     }
 
     return `
-      <a class="btn secondary"
-         href="${esc(course.archiveUrl)}"
-         target="_blank"
-         rel="noopener noreferrer">
-        شاهد التسجيلات
-      </a>`;
+      <button class="btn secondary" type="button" disabled
+              aria-disabled="true">
+        التسجيلات قريبًا داخل المنصة
+      </button>`;
   }
 
   function publicCourseCard(course, savedIds) {
@@ -558,15 +616,11 @@
                        التسجيل في الكورس
                      </a>`
                   : ""}
-                ${course.archive_url &&
-                  course.course_status === "Completed"
-                  ? `<a class="btn secondary"
-                        href="${esc(safeUrl(course.archive_url))}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                       شاهد التسجيلات
-                     </a>`
-                  : ""}
+                ${archiveButton({
+                  title: course.course_title,
+                  status: course.course_status,
+                  archiveUrl: safeUrl(course.archive_url)
+                })}
                 <button class="btn secondary"
                         type="button"
                         data-action="remove"
@@ -590,6 +644,13 @@
   }
 
   renderSavedCourses();
+
+  // Open a matched recorded course inside the dashboard above.
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-open-recorded]");
+    if (!button) return;
+    window.NGD_OPEN_COURSE?.(button.dataset.openRecorded);
+  });
 
   // Add/remove actions
   document.addEventListener("click", async event => {
@@ -871,6 +932,6 @@
 <script src="config/recorded-courses.js"></script>
 <script src="assets/qrcode.min.js"></script>
 <script src="assets/certificate.js"></script>
-<script src="assets/recorded-course.js?v=20261219-dashboard"></script>
+<script src="assets/recorded-course.js?v=20261219-platform-recordings"></script>
 </body>
 </html>

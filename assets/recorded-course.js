@@ -56,6 +56,13 @@
     try{localStorage.setItem(`ngd-recorded-last-${user.id}`, c.id)}catch(_){}
     render(); mount.scrollIntoView({behavior:'smooth'});
   }
+  // Let the public/saved course cards below open a recorded course here.
+  window.NGD_OPEN_COURSE = id => {
+    const c = courses.find(x => x.id === id);
+    if (!c || !user || !profileComplete) return false;
+    openCourse(c);
+    return true;
+  };
   function backToDashboard(){
     stopPlayer(); view='dashboard'; course=null; state=null; notice='';
     render(); mount.scrollIntoView({behavior:'smooth'});
