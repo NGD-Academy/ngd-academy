@@ -13,12 +13,14 @@
       hist: "المحادثات السابقة", back: "رجوع", del: "حذف هذه المحادثة", noHist: "لا توجد محادثات سابقة بعد", untitled: "محادثة بدون عنوان",
       hello: "أهلًا بيك في NGD Academy 👋 اسألني عن المسارات والكورسات وبوابة الطالب والتطوع، أو ساعدني أختار لك مسارًا مناسبًا.",
       off: "المساعد لم يُفعَّل بعد، هيشتغل قريبًا إن شاء الله. لحد وقتها تقدر تتواصل معانا من صفحة «تواصل معنا».",
-      err: "حصلت مشكلة في الاتصال بالمساعد، جرّب تاني.", typing: "بيكتب…" },
+      err: "حصلت مشكلة في الاتصال بالمساعد، جرّب تاني.", typing: "بيكتب…", copy: "نسخ", copied: "اتنسخت ✓", good: "إجابة مفيدة", bad: "إجابة غير مفيدة", thanks: "شكرًا لتقييمك",
+      chips: ["ايه الكورسات المتاحة؟", "ازاي اتطوع؟", "ازاي اخد الشهادة؟", "اختار مسار ازاي؟"] },
     en: { title: "Abqarino", btn: "Ask Abqarino", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Ask Abqarino", close: "Close", clear: "New chat",
       hist: "Previous chats", back: "Back", del: "Delete this chat", noHist: "No previous chats yet", untitled: "Untitled chat",
       hello: "Welcome to NGD Academy 👋 Ask me about tracks, courses, the student portal and volunteering, or let me help you pick a track.",
       off: "The assistant is not activated yet; it will be live soon. Meanwhile, reach us via the Contact page.",
-      err: "Could not reach the assistant. Please try again.", typing: "Typing…" }
+      err: "Could not reach the assistant. Please try again.", typing: "Typing…", copy: "Copy", copied: "Copied ✓", good: "Helpful answer", bad: "Not helpful", thanks: "Thanks for rating",
+      chips: ["What courses are available?", "How do I volunteer?", "How do I get the certificate?", "How do I choose a track?"] }
   };
   /* حفظ محادثات متعددة في متصفح الزائر فقط، حتى لا تضيع عند إغلاق اللوحة أو التنقل بين الصفحات،
      وبدء محادثة جديدة لا يمسح القديمة — يمكن الرجوع لها من «المحادثات السابقة» */
@@ -136,6 +138,15 @@
     "#ngd-ai-input:focus{outline:2px solid #B48F4C;outline-offset:1px}",
     "#ngd-ai-send{background:#B48F4C;color:#092342;border:0;border-radius:12px;padding:10px 16px;font:700 14px inherit;cursor:pointer}",
     "#ngd-ai-send:disabled{opacity:.55;cursor:wait}",
+    "#ngd-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#F9F7F1}",
+    "#ngd-ai-chips:empty{display:none}",
+    ".ngd-ai-chip{background:#fff;border:1px solid #B48F4C;color:#092342;border-radius:999px;padding:6px 12px;font:600 12.5px inherit;cursor:pointer}",
+    ".ngd-ai-chip:hover{background:#FBF6E9}",
+    ".ngd-ai-actions-row{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(9,35,66,.08)}",
+    ".ngd-ai-act{background:none;border:1px solid rgba(9,35,66,.18);border-radius:999px;padding:3px 10px;font:600 11.5px inherit;color:#092342;cursor:pointer;line-height:1.6}",
+    ".ngd-ai-act:hover{border-color:#B48F4C}",
+    ".ngd-ai-act.on{background:#092342;color:#fff;border-color:#092342}",
+    ".ngd-ai-rate-thanks{font-size:11.5px;color:#7a6a45}",
     "@media(max-width:640px){#ngd-ai-panel{inset-inline:16px;width:auto;bottom:80px}#ngd-ai-btn{bottom:16px;inset-inline-start:16px}}"
   ].join("");
   document.head.appendChild(css);
@@ -153,6 +164,7 @@
     '<button id="ngd-ai-close" type="button">×</button></div></div>' +
     '<div id="ngd-ai-history"></div>' +
     '<div id="ngd-ai-msgs" aria-live="polite"></div>' +
+    '<div id="ngd-ai-chips"></div>' +
     '<form id="ngd-ai-form"><input id="ngd-ai-input" type="text" maxlength="1000" autocomplete="off">' +
     '<button id="ngd-ai-send" type="submit"></button></form>';
   document.body.appendChild(btn);
@@ -163,6 +175,7 @@
   var form = panel.querySelector("#ngd-ai-form");
   var input = panel.querySelector("#ngd-ai-input");
   var sendBtn = panel.querySelector("#ngd-ai-send");
+  var chipsBox = panel.querySelector("#ngd-ai-chips");
   var greeted = false;
 
   function applyLang() {
@@ -177,6 +190,7 @@
     input.placeholder = t.ph;
     sendBtn.textContent = t.send;
     if (histBox.classList.contains("open")) renderHistory();
+    renderChips();
   }
   /* عرض آمن لجزء من Markdown في ردود المساعد: نهرب HTML أولًا لأن مخرجات النموذج غير موثوقة،
      ثم نحوّل **عريض** و*مائل* و`كود` وروابط http(s) وقوائم - أو * أو 1. وعناوين # */
@@ -224,25 +238,94 @@
     flushPara(); closeList();
     return html || "<p></p>";
   }
-  function addMsg(text, who) {
+  function addMsg(text, who, withActions) {
     var d = document.createElement("div");
     d.className = "ngd-ai-msg " + (who === "user" ? "ngd-ai-user" : "ngd-ai-bot");
     if (who === "user") d.textContent = text; else d.innerHTML = renderMd(text);
+    if (withActions) addActions(d, text);
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
+  }
+  /* تقييم الإجابات: يُحفظ على الجهاز، ويُرسل عدّاد مجهول لقاعدة البيانات إن توفرت الإعدادات */
+  var RATE_KEY = "ngd-ai-ratings";
+  function ratings() { try { return JSON.parse(localStorage.getItem(RATE_KEY) || "{}"); } catch (_) { return {}; } }
+  function answerId(text) {
+    var h = 0; for (var i = 0; i < text.length; i++) h = ((h << 5) - h + text.charCodeAt(i)) | 0;
+    return "a" + (h >>> 0).toString(36) + "-" + text.length;
+  }
+  function sendRating(rating) {
+    var cfg = window.NGD_SUPABASE_CONFIG;
+    if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) return;
+    try {
+      fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/ai_answer_ratings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.supabaseKey,
+                   Authorization: "Bearer " + cfg.supabaseKey, Prefer: "return=minimal" },
+        body: JSON.stringify({ rating: rating, lang: lang() })
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  function addActions(div, text) {
+    var t = T[lang()], id = answerId(text), saved = ratings()[id];
+    var row = document.createElement("div"); row.className = "ngd-ai-actions-row";
+    var copy = document.createElement("button");
+    copy.type = "button"; copy.className = "ngd-ai-act"; copy.textContent = "⧉ " + t.copy;
+    copy.addEventListener("click", function () {
+      var done = function () { copy.textContent = t.copied; setTimeout(function () { copy.textContent = "⧉ " + t.copy; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+      else {
+        var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); done();
+      }
+    });
+    row.appendChild(copy);
+    [["up", "👍", t.good], ["down", "👎", t.bad]].forEach(function (spec) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ngd-ai-act" + (saved === spec[0] ? " on" : "");
+      b.textContent = spec[1]; b.title = spec[2]; b.setAttribute("aria-label", spec[2]);
+      b.addEventListener("click", function () {
+        var all = ratings(); all[id] = spec[0];
+        try { localStorage.setItem(RATE_KEY, JSON.stringify(all)); } catch (_) {}
+        row.querySelectorAll(".ngd-ai-act").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        if (!row.querySelector(".ngd-ai-rate-thanks")) {
+          var th = document.createElement("span"); th.className = "ngd-ai-rate-thanks";
+          th.textContent = T[lang()].thanks; row.appendChild(th);
+        }
+        sendRating(spec[0]);
+      });
+      row.appendChild(b);
+    });
+    div.appendChild(row);
+  }
+  function renderChips() {
+    chipsBox.innerHTML = "";
+    var c = current();
+    if (!endpoint || (c && c.messages.length)) return;
+    T[lang()].chips.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ngd-ai-chip"; b.textContent = q;
+      b.addEventListener("click", function () {
+        input.value = q;
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+      });
+      chipsBox.appendChild(b);
+    });
   }
   function renderChat() {
     msgs.innerHTML = "";
     var c = current();
     greeted = !!(c && c.messages.length);
-    if (greeted) c.messages.forEach(function (m) { addMsg(m.content, m.role === "user" ? "user" : "bot"); });
+    if (greeted) c.messages.forEach(function (m) { addMsg(m.content, m.role === "user" ? "user" : "bot", m.role !== "user"); });
     else addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot");
+    renderChips();
     msgs.scrollTop = msgs.scrollHeight;
   }
   function showChat() {
     histBox.classList.remove("open");
-    msgs.style.display = ""; form.style.display = "";
+    msgs.style.display = ""; form.style.display = ""; chipsBox.style.display = "";
+    renderChips();
   }
   function fmtDate(ts) {
     try {
@@ -313,7 +396,7 @@
     if (histBox.classList.contains("open")) { showChat(); input.focus(); return; }
     renderHistory();
     histBox.classList.add("open");
-    msgs.style.display = "none"; form.style.display = "none";
+    msgs.style.display = "none"; form.style.display = "none"; chipsBox.style.display = "none";
   });
   panel.querySelector("#ngd-ai-clear").addEventListener("click", function () {
     /* محادثة جديدة من غير مسح القديمة: تفضل محفوظة في «المحادثات السابقة» */
@@ -336,6 +419,7 @@
     if (!text) return;
     input.value = "";
     addMsg(text, "user");
+    chipsBox.innerHTML = "";
     if (!endpoint) { addMsg(T[lang()].off, "bot"); return; }
     var chat = current();
     if (!chat) { chat = makeChat([]); store.chats.push(chat); store.activeId = chat.id; }
@@ -353,6 +437,7 @@
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
       typing.innerHTML = renderMd(answer);
+      if (data && data.answer && !data.error) addActions(typing, answer);
       if (data && data.answer && !data.error) {
         chat.messages.push({ role: "assistant", content: answer });
         chat.messages = chat.messages.slice(-MSG_MAX);

@@ -191,3 +191,18 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .dash-quiz-stats strong{display:block;font-size:1.5rem}
 .dash-quiz-stats span{color:var(--muted);font-size:.88rem;line-height:1.6}
 @media(max-width:900px){.dashboard-panels{grid-template-columns:1fr}}
+
+/* شهاداتي + لوحة الأوائل + احتفال الشهادة (2026-12-20) */
+.dashboard-panels-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.dashboard-panels-2{grid-template-columns:1fr}}
+.leaderboard-picker{display:block;margin:10px 0}
+.leaderboard-picker select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:8px 12px;font:inherit;background:#fff}
+.leaderboard-list{margin:6px 0;padding-inline-start:22px;line-height:2}
+.leaderboard-list li{display:flex;justify-content:space-between;gap:12px}
+.rc-lesson-highlight{outline:2px solid #B48F4C;outline-offset:2px}
+.rc-celebrate{position:fixed;inset:0;z-index:90;background:rgba(9,35,66,.55);display:grid;place-items:center;padding:18px}
+.rc-celebrate-card{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 24px 60px rgba(9,35,66,.35)}
+.rc-celebrate-icon{font-size:3rem;line-height:1.2}
+.rc-celebrate-card h3{margin:10px 0 6px;font-size:1.3rem;line-height:1.6}
+.rc-celebrate-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.rc-celebrate-actions .btn{width:100%}

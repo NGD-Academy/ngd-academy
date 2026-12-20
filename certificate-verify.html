@@ -1,6 +1,32 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من شهادة | NGD Academy</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/portal.css"><link rel="icon" href="assets/favicon.svg"></head>
 <body><header class="portal-header"><a class="brand" href="index.html"><span class="brand-mark">NGD</span><span>NGD ACADEMY</span></a></header>
-<main class="wrap"><section class="card"><h1>التحقق من شهادة إتمام</h1><div id="result" class="list"></div>
-<p class="muted small">هذه صفحة تحقق تجريبية تعرض بيانات الشهادة المضمّنة في الرابط. التحقق الخادمي الكامل من قاعدة البيانات خطوة لاحقة، والشهادة لا تعني اعتمادًا رسميًا من جهة خارجية.</p></section></main>
-<script>const p=new URLSearchParams(location.search),e=s=>String(s||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('result').innerHTML=[['الاسم',p.get('name')],['الكورس',p.get('course')],['التاريخ',p.get('date')],['النتيجة',p.get('score')?p.get('score')+'%':''],['الرقم التسلسلي',p.get('serial')]].map(([k,v])=>`<div class="item"><strong>${k}:</strong> ${e(v)}</div>`).join('');</script></body></html>
+<main class="wrap"><section class="card"><h1>التحقق من شهادة إتمام</h1><div id="result" class="list"><p class="muted">جارٍ التحقق…</p></div>
+<p class="muted small" id="verify-note">شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.</p></section></main>
+<script src="config/supabase-config.js"></script>
+<script>
+const p=new URLSearchParams(location.search),
+e=s=>String(s||'—').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+show=(rows,note)=>{document.getElementById('result').innerHTML=rows.map(([k,v])=>`<div class="item"><strong>${k}:</strong> ${e(v)}</div>`).join('');
+ if(note)document.getElementById('verify-note').textContent=note;};
+const fromLink=()=>[['الاسم',p.get('name')],['الكورس',p.get('course')],['التاريخ',p.get('date')],['النتيجة',p.get('score')?p.get('score')+'%':''],['الرقم التسلسلي',p.get('serial')]];
+(async()=>{
+  const serial=p.get('serial'),cfg=window.NGD_SUPABASE_CONFIG;
+  if(serial&&cfg&&cfg.supabaseUrl&&cfg.supabaseKey){
+    try{
+      const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/verify_certificate',{
+        method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey},
+        body:JSON.stringify({p_serial:serial})});
+      const d=await r.json();
+      if(r.ok&&d&&d.found){
+        show([['الحالة','شهادة موثقة في قاعدة بيانات الأكاديمية ✓'],['الاسم',d.name],['الكورس',d.course],['التاريخ',d.date],['النتيجة',d.score+'%'],['الرقم التسلسلي',d.serial]]);
+        return;
+      }
+      if(r.ok&&(!d||!d.found)){
+        show(fromLink(),'لم نجد هذا الرقم التسلسلي في قاعدة البيانات بعد؛ المعروض بيانات الرابط فقط. شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.');
+        return;
+      }
+    }catch(_){}
+  }
+  show(fromLink(),'هذه صفحة تحقق تعرض بيانات الشهادة المضمّنة في الرابط، ويُستكمل التحقق من قاعدة البيانات بعد تفعيله. الشهادة لا تعني اعتمادًا رسميًا من جهة خارجية.');
+})();
+</script></body></html>

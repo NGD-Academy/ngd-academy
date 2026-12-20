@@ -486,6 +486,12 @@
             <p class="text-sm leading-7 text-[#707A84]">
               ادخل إلى حسابك لمتابعة الكورسات والدروس والإعلانات التعليمية المتاحة لك. أما روابط الفصول والمواد الخارجية، فستجدها من خلال القنوات الرسمية للأكاديمية.
             </p>
+            <label class="block mt-5">
+              <span class="sr-only">ابحث في الكورسات والدروس</span>
+              <input id="ngd-course-search" type="search" autocomplete="off" placeholder="ابحث في الكورسات والدروس…"
+                class="w-full rounded-xl border border-[#092342]/20 px-4 py-3 text-sm focus:outline-none focus:border-[#B48F4C]">
+            </label>
+            <div id="ngd-course-search-results" class="hidden" aria-live="polite"></div>
           </div>
           <div class="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto">
             <a href="login.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#B48F4C] text-[#092342] rounded-lg text-sm font-bold hover:bg-[#9C7B3E] transition">
@@ -506,12 +512,16 @@
       <h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">الأسئلة الشائعة</h2>
     </div>
     <div class="grid md:grid-cols-2 gap-5">
+      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">ما هي NGD Academy؟</summary><p class="mt-4 text-[#707A84] leading-8">أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي يعمل عبر الإنترنت في مصر والوطن العربي منذ عام 2023، لبناء المهارات التقنية والإدارية والشخصية والاستعداد لسوق العمل. قدمنا أكثر من 30 برنامجًا وكورسًا وأكثر من 700 ساعة تدريبية، ومجتمعنا يضم أكثر من 5,000 عضو ومتابع عبر المنصات.</p></details>
       <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">هل برامج NGD Academy مجانية؟</summary><p class="mt-4 text-[#707A84] leading-8">نعم، الأكاديمية تعليمية تطوعية وتقدم برامجها مجانًا عبر الإنترنت.</p></details>
       <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">أين تقام الكورسات والفعاليات؟</summary><p class="mt-4 text-[#707A84] leading-8">نعمل عبر الإنترنت في مصر والوطن العربي، وليس لدينا مقر ثابت. تُعلن روابط الحضور أو التسجيل مع كل برنامج.</p></details>
       <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">كيف أعرف أن التسجيل في كورس جديد قد فُتح؟</summary><p class="mt-4 text-[#707A84] leading-8">تابع صفحة البرامج وقنواتنا الرسمية، خصوصًا Telegram وWhatsApp وفيسبوك. عندما يفتح التسجيل يظهر رابط التسجيل بجوار الكورس.</p></details>
       <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">هل توجد تسجيلات للكورسات السابقة؟</summary><p class="mt-4 text-[#707A84] leading-8">بعض الكورسات السابقة لها تسجيلات متاحة من صفحة البرامج. الأرشيف المعروض هناك هو ما تتوفر له روابط حاليًا، وليس قائمة بكل ما قدمته الأكاديمية.</p></details>
       <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">هل الشهادات معتمدة رسميًا؟</summary><p class="mt-4 text-[#707A84] leading-8">لا ندّعي اعتمادًا رسميًا غير موجود. قد تصدر الأكاديمية شهادات حضور أو إتمام برنامج أو تقدير وخبرة للمتطوعين بحسب طبيعة كل نشاط وشروطه.</p></details>
-      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">كيف أنضم كمتطوع أو مدرب أو شريك؟</summary><p class="mt-4 text-[#707A84] leading-8">للتطوع املأ استمارة التطوع الرسمية. وللتدريب أو الشراكات أو التعاون مع الجامعات والمؤسسات، تواصل معنا عبر البريد الرسمي واذكر نوع التعاون المقترح.</p></details>
+      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">كيف أحصل على شهادة كورس مسجل؟</summary><p class="mt-4 text-[#707A84] leading-8">سجّل دخولك إلى بوابة الطلاب وأكمل بياناتك، ثم ادرس الكورس درسًا درسًا: شاهد 90٪ على الأقل من كل محاضرة واجتز اختبارها القصير، وبعد اجتياز اختبارات جميع الدروس ادخل الامتحان النهائي، والنجاح فيه من 70٪. عندها تصدر شهادة الإتمام باسمك برقم تسلسلي ورمز تحقق، وتنزّلها ملف PDF أو صورة.</p></details>
+      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">ما مسارات التعلم في الأكاديمية؟</summary><p class="mt-4 text-[#707A84] leading-8">ننظم برامجنا في ثمانية مسارات تعلم تشمل المجالات التقنية والإدارية والأعمال والإبداع وصناعة المحتوى والمهارات الشخصية والمهنية وغيرها. تجد تفاصيل كل مسار وكورساته في قسم البرامج، ويمكنك سؤال مساعدنا «عبقرينو» في أسفل الصفحة ليرشح لك مسارًا مناسبًا.</p></details>
+      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">كيف أنضم كمتطوع أو مدرب أو شريك؟</summary><p class="mt-4 text-[#707A84] leading-8">للتطوع املأ استمارة التطوع الرسمية. وللتدريب أو الشراكات أو التعاون مع الجامعات والمؤسسات، تواصل معنا عبر نموذج التواصل الرسمي في صفحة «تواصل معنا» واذكر نوع التعاون المقترح.</p></details>
+      <details class="rounded-3xl bg-[#F9F7F1] border border-[#092342]/10 p-7"><summary class="cursor-pointer font-bold text-lg">كيف أتواصل مع الأكاديمية؟</summary><p class="mt-4 text-[#707A84] leading-8">عبر نموذج التواصل الرسمي في صفحة «تواصل معنا»، وهو الطريق الأساسي لاستقبال الرسائل والاستفسارات، أو عبر قنواتنا الرسمية في قسم روابط التواصل بالأسفل.</p></details>
     </div>
   </div>
 </section>
@@ -568,6 +578,7 @@
           <li><a href="#committees" class="hover:text-white transition">اللجان وأقسامها</a></li>
           <li><a href="#volunteer" class="hover:text-white transition">طلب التطوع</a></li>
           <li><a href="login.html" class="hover:text-white transition">بوابة الطلاب</a></li>
+          <li><a href="#faq" class="hover:text-white transition">الأسئلة الشائعة</a></li>
           <li><a href="#contact-links" class="hover:text-white transition">روابط التواصل</a></li>
         </ul>
       </div>
@@ -634,5 +645,5 @@
       });
     });
   </script>
-<a id="back-to-top" href="#main-content" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n.js?v=20261219-langbtn" defer></script><script src="assets/pwa.js" defer></script><script src="config/site-config.js"></script><script src="assets/ai-assistant.js?v=20261220-multichat" defer></script></body>
+<a id="back-to-top" href="#main-content" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n.js?v=20261220-faq-search" defer></script><script src="assets/pwa.js" defer></script><script src="config/site-config.js"></script><script src="config/supabase-config.js"></script><script src="assets/course-search-index.js?v=20261220-search" defer></script><script src="assets/course-search.js?v=20261220-search" defer></script><script src="assets/ai-assistant.js?v=20261220-chips-rate" defer></script></body>
 </html>

@@ -27,6 +27,17 @@
   const save = () => { if(course && state) localStorage.setItem(keyFor(course), JSON.stringify(state)); };
   const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
   async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  // التصحيح الخادمي (بند 11): إن فُعّلت دوال قاعدة البيانات تُصحَّح الإجابات هناك
+  // ولا يمكن تزوير النتيجة أو الرقم التسلسلي من المتصفح؛ وإن لم تُفعَّل بعد
+  // نرجع للتصحيح المحلي التجريبي حتى لا يتعطل الطالب.
+  async function serverGrade(fn, args){
+    try{
+      const {data,error}=await db.rpc(fn,args);
+      if(error||!data) return null;
+      return Array.isArray(data)?data[0]:data;
+    }catch(_){ return null; }
+  }
+  const answersOf=(form,questions)=>{const fd=new FormData(form);const o={};questions.forEach(q=>{o[q.id]=Number(fd.get(q.id))});return o};
   function lessonState(id){state.lessons ||= {}; state.lessons[id] ||= {max:0,completed:false}; return state.lessons[id]}
   function watched(l){const s=lessonState(l.id);return Boolean(s.completed||s.watched)}
   function quizPassed(l){return Boolean(lessonState(l.id).quizPassed)}
@@ -165,6 +176,26 @@
               : `متوسط آخر نتيجة في ${quizScores.length} ${quizScores.length===1?'اختبار':'اختبارات'} أجبت عنها.`}</p>
           </section>
         </div>
+        <div class="dashboard-panels dashboard-panels-2">
+          <section class="dash-panel" aria-label="شهاداتي">
+            <h3>شهاداتي</h3>
+            ${summaries.filter(x=>x.state.certificate).length?`<div class="dash-ranked">${summaries.filter(x=>x.state.certificate).map(x=>`
+              <button type="button" class="dash-ranked-row" data-open-course="${esc(x.course.id)}">
+                <span class="dash-ranked-name">🎓 ${esc(x.course.titleAr)}</span>
+                <strong>${x.state.certificate.score}٪</strong>
+              </button>`).join('')}</div>
+              <p class="muted">اضغط أي شهادة لفتح كورسها وتنزيلها أو مشاركتها.</p>`
+            : '<p class="muted">لا شهادات بعد؛ أكمل كورسًا واجتز امتحانه النهائي لتظهر شهادتك هنا.</p>'}
+          </section>
+          <section class="dash-panel" aria-label="لوحة الأوائل">
+            <h3>لوحة الأوائل</h3>
+            <p class="muted">أوائل كل كورس بنتيجة الامتحان النهائي. تظهر الأسماء الأولى فقط.</p>
+            <label class="leaderboard-picker"><span class="sr-only">اختر الكورس</span>
+              <select id="rc-leaderboard-course">${courses.map(c=>`<option value="${esc(c.id)}">${esc(c.titleAr)}</option>`).join('')}</select>
+            </label>
+            <div id="rc-leaderboard"><p class="muted">جارٍ تحميل لوحة الأوائل…</p></div>
+          </section>
+        </div>
         <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
         <div class="dashboard-tools">
           <div class="dashboard-filters" role="group" aria-label="تصفية الكورسات حسب الحالة">
@@ -214,10 +245,31 @@
     if(cont&&continueWith)cont.onclick=()=>openCourse(continueWith.course);
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
     applyDashFilter();
+    loadLeaderboard();
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       const ring=mount.querySelector('.ring-fill');
       if(ring)ring.style.strokeDashoffset=ring.dataset.ringTarget;
     }));
+  }
+  async function loadLeaderboard(){
+    const box=document.getElementById('rc-leaderboard');
+    const sel=document.getElementById('rc-leaderboard-course');
+    if(!box||!sel)return;
+    const show=async()=>{
+      box.innerHTML='<p class="muted">جارٍ تحميل لوحة الأوائل…</p>';
+      try{
+        const {data,error}=await db.from('ngd_leaderboard')
+          .select('display_name,score').eq('course_id',sel.value)
+          .order('score',{ascending:false}).limit(5);
+        if(error)throw error;
+        box.innerHTML=data&&data.length
+          ? `<ol class="leaderboard-list">${data.map((r,i)=>`<li><span>${i+1}. ${esc(r.display_name||'طالب')}</span><strong>${r.score}٪</strong></li>`).join('')}</ol>`
+          : '<p class="muted">لا نتائج مسجلة في هذا الكورس بعد.</p>';
+      }catch(_){
+        box.innerHTML='<p class="muted">ستظهر لوحة الأوائل بعد تفعيل حفظ النتائج في قاعدة البيانات وإصدار أول الشهادات.</p>';
+      }
+    };
+    sel.onchange=show; show();
   }
   function renderCourse(){
     const p=courseProgress();
@@ -280,9 +332,15 @@
     area.innerHTML=`<section class="lesson-quiz"><h3>اختبار ${esc(lesson.title)}</h3><p class="muted">خمسة أسئلة من محتوى الدرس، والنجاح من ${quiz.passPercent}٪ (3 إجابات صحيحة من 5). يمكنك إعادة المحاولة دون حد أقصى.</p><form id="rc-lesson-quiz-form">${quiz.questions.map((q,i)=>questionHtml(q,i)).join('')}<button class="btn rc-exam-submit">تسليم اختبار الدرس</button></form><div id="rc-lesson-quiz-result"></div></section>`;
     area.scrollIntoView({behavior:'smooth'});
     document.getElementById('rc-lesson-quiz-form').onsubmit=async e=>{
-      e.preventDefault(); const fd=new FormData(e.target); let correct=0;
-      for(const q of quiz.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
-      const score=Math.round(correct/quiz.questions.length*100);
+      e.preventDefault();
+      const server=await serverGrade('grade_lesson_quiz',{p_course_id:course.id,p_lesson_id:lesson.id,p_answers:answersOf(e.target,quiz.questions)});
+      let correct, score;
+      if(server&&typeof server.score==='number'){ score=server.score; correct=Math.round(score/100*quiz.questions.length); }
+      else{
+        const fd=new FormData(e.target); correct=0;
+        for(const q of quiz.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
+        score=Math.round(correct/quiz.questions.length*100);
+      }
       const s=lessonState(lesson.id); s.quizAttempts=(s.quizAttempts||0)+1; s.quizScore=score;
       if(score>=quiz.passPercent)s.quizPassed=true;
       save();
@@ -295,23 +353,60 @@
     const qs=shuffled(course.exam.questions);
     document.getElementById('rc-exam-area').innerHTML=`<p class="muted">أجب عن جميع الأسئلة ثم اضغط «تسليم الامتحان». ترتيب الأسئلة عشوائي في كل محاولة.</p><form id="rc-exam-form">${qs.map((q,i)=>questionHtml(q,i)).join('')}<button class="btn rc-exam-submit">تسليم الامتحان</button></form>`;
     document.getElementById('rc-exam-form').onsubmit=async e=>{
-      e.preventDefault(); const fd=new FormData(e.target); let correct=0;
-      for(const q of course.exam.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
-      const score=Math.round(correct/course.exam.questions.length*100);
+      e.preventDefault();
+      const server=await serverGrade('grade_final_exam',{p_course_id:course.id,p_answers:{...answersOf(e.target,course.exam.questions),_course_title:course.title}});
+      let score;
+      if(server&&typeof server.score==='number'){ score=server.score; }
+      else{
+        const fd=new FormData(e.target); let correct=0;
+        for(const q of course.exam.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
+        score=Math.round(correct/course.exam.questions.length*100);
+      }
       state.attempts=(state.attempts||0)+1; state.lastScore=score;
+      const newlyEarned=score>=course.passPercent&&!state.certificate;
       if(score>=course.passPercent){
-        const date=new Date().toISOString().slice(0,10);
-        const serial='NGD-'+(await sha(`${user.id}:${course.id}:${date}:${score}`)).slice(0,10).toUpperCase();
+        const date=(server&&server.issued_at)?String(server.issued_at).slice(0,10):new Date().toISOString().slice(0,10);
+        const serial=(server&&server.serial)||('NGD-'+(await sha(`${user.id}:${course.id}:${date}:${score}`)).slice(0,10).toUpperCase());
         state.certificate={name:profileName||user.email,course:course.title,date,score,serial};
       }
       notice=state.certificate?`مبارك، اجتزت الامتحان النهائي بنتيجة ${score}٪. شهادتك جاهزة للتنزيل بالأسفل.`:`نتيجتك في هذه المحاولة ${score}٪، وهي أقل من حد النجاح ${course.passPercent}٪. راجع الدروس ثم حاول مرة أخرى.`;
       save(); render();
+      if(newlyEarned) celebrateCertificate();
     };
   }
   function questionHtml(q,i){
     return `<fieldset class="rc-exam-q"><legend>السؤال ${i+1}: ${esc(q.text)}</legend>${q.options.map((o,j)=>`<label class="rc-option"><input type="radio" name="${q.id}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
   }
   function verifyUrl(c){const u=new URL('certificate-verify.html',location.href);Object.entries(c).forEach(([k,v])=>u.searchParams.set(k,v));return u.href}
+  function celebrateCertificate(){
+    const c=state.certificate; if(!c)return;
+    document.getElementById('rc-celebrate')?.remove();
+    const wrap=document.createElement('div');
+    wrap.id='rc-celebrate'; wrap.className='rc-celebrate'; wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true');
+    wrap.innerHTML=`<div class="rc-celebrate-card">
+      <div class="rc-celebrate-icon" aria-hidden="true">🎓</div>
+      <h3>مبارك! أكملت الكورس وحصلت على الشهادة 🎉</h3>
+      <p>${esc(course.titleAr)} — نتيجتك ${c.score}٪</p>
+      <div class="rc-celebrate-actions">
+        <button class="btn" type="button" id="rc-celebrate-view">عرض الشهادة وتنزيلها</button>
+        <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="${linkedinShareUrl(c)}">مشاركة الشهادة على LinkedIn</a>
+        <button class="btn secondary" type="button" id="rc-celebrate-close">إغلاق</button>
+      </div></div>`;
+    document.body.appendChild(wrap);
+    const close=()=>wrap.remove();
+    wrap.querySelector('#rc-celebrate-close').onclick=close;
+    wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
+    wrap.querySelector('#rc-celebrate-view').onclick=()=>{
+      close();
+      document.querySelector('.certificate-section')?.scrollIntoView({behavior:'smooth'});
+    };
+  }
+  function linkedinShareUrl(c){
+    const text=`أكملت كورس ${course?course.titleAr:c.course} في NGD Academy وحصلت على شهادة الإتمام بنتيجة ${c.score}٪ 🎓`;
+    return 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(verifyUrl(c))
+      +'&title='+encodeURIComponent('شهادة إتمام — NGD Academy')
+      +'&summary='+encodeURIComponent(text);
+  }
   function certificateHtml(){
     const c=state.certificate;
     return `<section class="certificate-section" aria-label="شهادة إتمام الكورس">
@@ -321,6 +416,8 @@
       <div class="certificate-actions">
         <button class="btn" type="button" id="rc-download-pdf">تنزيل الشهادة PDF</button>
         <button class="btn secondary" type="button" id="rc-download-png">تنزيل الشهادة صورة PNG</button>
+        <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="${linkedinShareUrl(c)}">مشاركة الشهادة على LinkedIn</a>
+        <button class="btn secondary" type="button" id="rc-copy-verify">نسخ رابط التحقق</button>
         <span class="muted small" id="rc-cert-status" role="status"></span>
       </div>
       <p class="muted small certificate-note">هذه شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية. رمز QR في الشهادة يفتح صفحة التحقق التجريبية.</p>
@@ -340,6 +437,11 @@
     };
     const pdfBtn=document.getElementById('rc-download-pdf');
     const pngBtn=document.getElementById('rc-download-png');
+    const copyBtn=document.getElementById('rc-copy-verify');
+    if(copyBtn)copyBtn.onclick=async()=>{
+      try{await navigator.clipboard.writeText(verifyUrl(state.certificate));copyBtn.textContent='تم نسخ رابط التحقق ✓';}
+      catch(_){copyBtn.textContent=verifyUrl(state.certificate);}
+    };
     if(pdfBtn)pdfBtn.onclick=()=>download('pdf');
     if(pngBtn)pngBtn.onclick=()=>download('png');
     try{
@@ -366,5 +468,19 @@
       ? window.NGD_PROFILE_COMPLETE
       : requiredProfileFields.every(f=>String(profile?.[f]||'').trim());
     render();
+    // رابط مباشر من بحث الرئيسية: student.html?course=<id>&lesson=<id>
+    try{
+      const params=new URLSearchParams(location.search);
+      const wanted=courses.find(c=>c.id===params.get('course'));
+      if(wanted&&profileComplete){
+        openCourse(wanted);
+        const lessonId=params.get('lesson');
+        if(lessonId){
+          const idx=wanted.lessons.findIndex(l=>l.id===lessonId);
+          const rows=mount.querySelectorAll('.rc-lesson');
+          if(idx>=0&&rows[idx]){rows[idx].classList.add('rc-lesson-highlight');rows[idx].scrollIntoView({behavior:'smooth',block:'center'});}
+        }
+      }
+    }catch(_){}
   })();
 })();
