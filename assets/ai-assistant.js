@@ -10,27 +10,86 @@
   var lang = function () { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; };
   var T = {
     ar: { title: "عبقرينو", btn: "اسأل عبقرينو", sub: "اسأل عن الأكاديمية والكورسات والتعلم", ph: "اكتب سؤالك…", send: "إرسال", open: "اسأل عبقرينو", close: "إغلاق", clear: "محادثة جديدة",
+      hist: "المحادثات السابقة", back: "رجوع", del: "حذف هذه المحادثة", noHist: "لا توجد محادثات سابقة بعد", untitled: "محادثة بدون عنوان",
       hello: "أهلًا بيك في NGD Academy 👋 اسألني عن المسارات والكورسات وبوابة الطالب والتطوع، أو ساعدني أختار لك مسارًا مناسبًا.",
       off: "المساعد لم يُفعَّل بعد، هيشتغل قريبًا إن شاء الله. لحد وقتها تقدر تتواصل معانا من صفحة «تواصل معنا».",
       err: "حصلت مشكلة في الاتصال بالمساعد، جرّب تاني.", typing: "بيكتب…" },
     en: { title: "Abqarino", btn: "Ask Abqarino", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Ask Abqarino", close: "Close", clear: "New chat",
+      hist: "Previous chats", back: "Back", del: "Delete this chat", noHist: "No previous chats yet", untitled: "Untitled chat",
       hello: "Welcome to NGD Academy 👋 Ask me about tracks, courses, the student portal and volunteering, or let me help you pick a track.",
       off: "The assistant is not activated yet; it will be live soon. Meanwhile, reach us via the Contact page.",
       err: "Could not reach the assistant. Please try again.", typing: "Typing…" }
   };
-  var history = [];
-  /* حفظ المحادثة في متصفح الزائر فقط، حتى لا تضيع عند إغلاق اللوحة أو التنقل بين الصفحات */
-  var STORE_KEY = "ngd-ai-history", STORE_MAX = 50;
-  function saveHistory() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-STORE_MAX))); } catch (_) {}
+  /* حفظ محادثات متعددة في متصفح الزائر فقط، حتى لا تضيع عند إغلاق اللوحة أو التنقل بين الصفحات،
+     وبدء محادثة جديدة لا يمسح القديمة — يمكن الرجوع لها من «المحادثات السابقة» */
+  var STORE_KEY = "ngd-ai-chats", OLD_KEY = "ngd-ai-history";
+  var MSG_MAX = 50, CHAT_MAX = 20;
+  var store = { v: 2, activeId: null, chats: [] };
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function cleanMsgs(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (m) {
+      return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string";
+    }).slice(-MSG_MAX);
   }
-  function loadHistory() {
+  function titleFrom(msgs) {
+    for (var i = 0; i < msgs.length; i++) {
+      if (msgs[i].role === "user") {
+        var t = msgs[i].content.replace(/\s+/g, " ").trim();
+        return t.length > 42 ? t.slice(0, 42) + "…" : t;
+      }
+    }
+    return "";
+  }
+  function makeChat(msgs) {
+    var now = Date.now();
+    return { id: uid(), title: titleFrom(msgs), created: now, updated: now, messages: msgs };
+  }
+  function current() {
+    for (var i = 0; i < store.chats.length; i++) if (store.chats[i].id === store.activeId) return store.chats[i];
+    return null;
+  }
+  function saveStore() {
+    /* سقف عدد المحادثات: نحذف الفارغة الأقدم أولًا، ثم الأقدم غير الحالية */
+    while (store.chats.length > CHAT_MAX) {
+      var sorted = store.chats.slice().sort(function (a, b) { return a.updated - b.updated; });
+      var victim = null, i;
+      for (i = 0; i < sorted.length; i++) if (!sorted[i].messages.length && sorted[i].id !== store.activeId) { victim = sorted[i]; break; }
+      if (!victim) for (i = 0; i < sorted.length; i++) if (sorted[i].id !== store.activeId) { victim = sorted[i]; break; }
+      if (!victim) break;
+      store.chats = store.chats.filter(function (c) { return c.id !== victim.id; });
+    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+  function loadStore() {
     try {
-      var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
-      if (Array.isArray(raw)) history = raw.filter(function (m) {
-        return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string";
-      }).slice(-STORE_MAX);
-    } catch (_) { history = []; }
+      var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (raw && Array.isArray(raw.chats)) {
+        store.chats = raw.chats.filter(function (c) { return c && c.id; }).map(function (c) {
+          var msgs = cleanMsgs(c.messages);
+          return { id: String(c.id), title: typeof c.title === "string" && c.title ? c.title : titleFrom(msgs),
+                   created: +c.created || Date.now(), updated: +c.updated || +c.created || Date.now(), messages: msgs };
+        });
+        store.activeId = raw.activeId;
+      }
+    } catch (_) { store = { v: 2, activeId: null, chats: [] }; }
+    if (!store.chats.length) {
+      /* ترحيل المحادثة الواحدة القديمة حتى لا تضيع محادثة الزائر الحالية */
+      try {
+        var old = cleanMsgs(JSON.parse(localStorage.getItem(OLD_KEY) || "[]"));
+        if (old.length) store.chats.push(makeChat(old));
+        localStorage.removeItem(OLD_KEY);
+      } catch (_) {}
+    }
+    if (!current()) {
+      var sorted = store.chats.slice().sort(function (a, b) { return b.updated - a.updated; });
+      store.activeId = sorted.length ? sorted[0].id : null;
+    }
+    if (!store.chats.length) {
+      var c = makeChat([]);
+      store.chats.push(c); store.activeId = c.id;
+    }
+    saveStore();
   }
 
   var css = document.createElement("style");
@@ -43,11 +102,25 @@
     "height:min(540px,calc(100dvh - 120px));display:none;flex-direction:column;background:#fff;color:#092342;",
     "border:1px solid rgba(9,35,66,.14);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(9,35,66,.30)}",
     "#ngd-ai-panel.open{display:flex}",
-    "#ngd-ai-head{background:#092342;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}",
+    "#ngd-ai-head{background:#092342;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
     "#ngd-ai-head b{font-size:16px}#ngd-ai-head small{display:block;color:#d8c9a3;font-size:12px;margin-top:2px}",
-    "#ngd-ai-close{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}",
-    "#ngd-ai-clear{margin-inline-start:auto;background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:4px 10px;font:600 11px inherit;cursor:pointer;white-space:nowrap}",
-    "#ngd-ai-clear:hover{background:rgba(255,255,255,.12)}",
+    "#ngd-ai-actions{margin-inline-start:auto;display:flex;align-items:center;gap:6px}",
+    "#ngd-ai-close{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:2px 4px}",
+    ".ngd-ai-pill{background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:4px 10px;font:600 11px inherit;cursor:pointer;white-space:nowrap}",
+    ".ngd-ai-pill:hover{background:rgba(255,255,255,.12)}",
+    "#ngd-ai-history{flex:1;overflow-y:auto;padding:12px;display:none;flex-direction:column;gap:8px;background:#F9F7F1}",
+    "#ngd-ai-history.open{display:flex}",
+    "#ngd-ai-history h4{margin:2px 2px 4px;font-size:14px}",
+    ".ngd-ai-hist-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(9,35,66,.10);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:start;width:100%;font:inherit;color:#092342}",
+    ".ngd-ai-hist-item:hover{border-color:#B48F4C}",
+    ".ngd-ai-hist-item.active{border-color:#B48F4C;background:#FBF6E9}",
+    ".ngd-ai-hist-main{flex:1;min-width:0}",
+    ".ngd-ai-hist-title{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".ngd-ai-hist-date{display:block;font-size:11.5px;color:#7a6a45;margin-top:2px}",
+    ".ngd-ai-hist-del{background:none;border:0;color:#a33;font-size:16px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:8px}",
+    ".ngd-ai-hist-del:hover{background:rgba(170,51,51,.08)}",
+    "#ngd-ai-history .ngd-ai-hist-empty{color:#5a6a80;font-size:13.5px;text-align:center;padding:24px 8px}",
+    "#ngd-ai-back{align-self:flex-start;background:#092342;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:600 12px inherit;cursor:pointer}",
     "#ngd-ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F9F7F1}",
     ".ngd-ai-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}",
     ".ngd-ai-bot{background:#fff;border:1px solid rgba(9,35,66,.10);align-self:flex-start;border-start-start-radius:4px;white-space:normal}",
@@ -74,8 +147,11 @@
   panel.id = "ngd-ai-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
   panel.innerHTML =
     '<div id="ngd-ai-head"><div><b id="ngd-ai-title"></b><small id="ngd-ai-sub"></small></div>' +
-    '<button id="ngd-ai-clear" type="button"></button>' +
-    '<button id="ngd-ai-close" type="button">×</button></div>' +
+    '<div id="ngd-ai-actions">' +
+    '<button id="ngd-ai-hist-btn" class="ngd-ai-pill" type="button"></button>' +
+    '<button id="ngd-ai-clear" class="ngd-ai-pill" type="button"></button>' +
+    '<button id="ngd-ai-close" type="button">×</button></div></div>' +
+    '<div id="ngd-ai-history"></div>' +
     '<div id="ngd-ai-msgs" aria-live="polite"></div>' +
     '<form id="ngd-ai-form"><input id="ngd-ai-input" type="text" maxlength="1000" autocomplete="off">' +
     '<button id="ngd-ai-send" type="submit"></button></form>';
@@ -83,6 +159,8 @@
   document.body.appendChild(panel);
 
   var msgs = panel.querySelector("#ngd-ai-msgs");
+  var histBox = panel.querySelector("#ngd-ai-history");
+  var form = panel.querySelector("#ngd-ai-form");
   var input = panel.querySelector("#ngd-ai-input");
   var sendBtn = panel.querySelector("#ngd-ai-send");
   var greeted = false;
@@ -95,8 +173,10 @@
     btn.setAttribute("aria-label", t.open);
     panel.querySelector("#ngd-ai-close").setAttribute("aria-label", t.close);
     panel.querySelector("#ngd-ai-clear").textContent = t.clear;
+    panel.querySelector("#ngd-ai-hist-btn").textContent = t.hist;
     input.placeholder = t.ph;
     sendBtn.textContent = t.send;
+    if (histBox.classList.contains("open")) renderHistory();
   }
   /* عرض آمن لجزء من Markdown في ردود المساعد: نهرب HTML أولًا لأن مخرجات النموذج غير موثوقة،
      ثم نحوّل **عريض** و*مائل* و`كود` وروابط http(s) وقوائم - أو * أو 1. وعناوين # */
@@ -152,27 +232,98 @@
     msgs.scrollTop = msgs.scrollHeight;
     return d;
   }
-  loadHistory();
-  if (history.length) {
-    greeted = true;
-    history.forEach(function (m) { addMsg(m.content, m.role === "user" ? "user" : "bot"); });
+  function renderChat() {
+    msgs.innerHTML = "";
+    var c = current();
+    greeted = !!(c && c.messages.length);
+    if (greeted) c.messages.forEach(function (m) { addMsg(m.content, m.role === "user" ? "user" : "bot"); });
+    else addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot");
+    msgs.scrollTop = msgs.scrollHeight;
   }
+  function showChat() {
+    histBox.classList.remove("open");
+    msgs.style.display = ""; form.style.display = "";
+  }
+  function fmtDate(ts) {
+    try {
+      return new Date(ts).toLocaleString(lang() === "en" ? "en-GB" : "ar-EG",
+        { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+    } catch (_) { return ""; }
+  }
+  function renderHistory() {
+    var t = T[lang()];
+    histBox.innerHTML = "";
+    var back = document.createElement("button");
+    back.id = "ngd-ai-back"; back.type = "button"; back.textContent = "‹ " + t.back;
+    back.addEventListener("click", function () { showChat(); input.focus(); });
+    histBox.appendChild(back);
+    var h = document.createElement("h4"); h.textContent = t.hist; histBox.appendChild(h);
+    var list = store.chats.filter(function (c) { return c.messages.length; })
+      .sort(function (a, b) { return b.updated - a.updated; });
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.className = "ngd-ai-hist-empty"; empty.textContent = t.noHist;
+      histBox.appendChild(empty); return;
+    }
+    list.forEach(function (c) {
+      var item = document.createElement("div");
+      item.className = "ngd-ai-hist-item" + (c.id === store.activeId ? " active" : "");
+      item.setAttribute("role", "button"); item.tabIndex = 0;
+      var main = document.createElement("span"); main.className = "ngd-ai-hist-main";
+      var title = document.createElement("span"); title.className = "ngd-ai-hist-title";
+      title.textContent = c.title || t.untitled;
+      var date = document.createElement("span"); date.className = "ngd-ai-hist-date";
+      date.textContent = fmtDate(c.updated);
+      main.appendChild(title); main.appendChild(date);
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "ngd-ai-hist-del"; del.textContent = "🗑";
+      del.setAttribute("aria-label", t.del); del.title = t.del;
+      del.addEventListener("click", function (e) {
+        e.stopPropagation();
+        store.chats = store.chats.filter(function (x) { return x.id !== c.id; });
+        if (!current()) {
+          var sorted = store.chats.slice().sort(function (a, b) { return b.updated - a.updated; });
+          if (sorted.length) store.activeId = sorted[0].id;
+          else { var nc = makeChat([]); store.chats.push(nc); store.activeId = nc.id; }
+          renderChat();
+        }
+        saveStore(); renderHistory();
+      });
+      function open() {
+        store.activeId = c.id; saveStore();
+        showChat(); renderChat(); input.focus();
+      }
+      item.addEventListener("click", open);
+      item.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      item.appendChild(main); item.appendChild(del);
+      histBox.appendChild(item);
+    });
+  }
+  loadStore();
+  renderChat();
   btn.addEventListener("click", function () {
     applyLang();
     panel.classList.toggle("open");
     if (panel.classList.contains("open")) {
-      if (!greeted) { greeted = true; addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot"); }
       msgs.scrollTop = msgs.scrollHeight;
       input.focus();
     }
   });
+  panel.querySelector("#ngd-ai-hist-btn").addEventListener("click", function () {
+    if (histBox.classList.contains("open")) { showChat(); input.focus(); return; }
+    renderHistory();
+    histBox.classList.add("open");
+    msgs.style.display = "none"; form.style.display = "none";
+  });
   panel.querySelector("#ngd-ai-clear").addEventListener("click", function () {
-    history = [];
-    try { localStorage.removeItem(STORE_KEY); } catch (_) {}
-    msgs.innerHTML = "";
-    greeted = true;
-    addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot");
-    input.focus();
+    /* محادثة جديدة من غير مسح القديمة: تفضل محفوظة في «المحادثات السابقة» */
+    var c = current();
+    if (!c || c.messages.length) {
+      var nc = makeChat([]);
+      store.chats.push(nc); store.activeId = nc.id;
+      saveStore();
+    }
+    showChat(); renderChat(); input.focus();
   });
   panel.querySelector("#ngd-ai-close").addEventListener("click", function () { panel.classList.remove("open"); btn.focus(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.classList.remove("open"); });
@@ -186,18 +337,28 @@
     input.value = "";
     addMsg(text, "user");
     if (!endpoint) { addMsg(T[lang()].off, "bot"); return; }
-    history.push({ role: "user", content: text });
-    saveHistory();
+    var chat = current();
+    if (!chat) { chat = makeChat([]); store.chats.push(chat); store.activeId = chat.id; }
+    chat.messages.push({ role: "user", content: text });
+    chat.messages = chat.messages.slice(-MSG_MAX);
+    if (!chat.title) chat.title = titleFrom(chat.messages);
+    chat.updated = Date.now();
+    saveStore();
     var typing = addMsg(T[lang()].typing, "bot");
     sendBtn.disabled = true;
     fetch(endpoint.replace(/\/$/, "") + "/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lang: lang(), messages: history.slice(-8) })
+      body: JSON.stringify({ lang: lang(), messages: chat.messages.slice(-8) })
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
       typing.innerHTML = renderMd(answer);
-      if (data && data.answer && !data.error) { history.push({ role: "assistant", content: answer }); saveHistory(); }
+      if (data && data.answer && !data.error) {
+        chat.messages.push({ role: "assistant", content: answer });
+        chat.messages = chat.messages.slice(-MSG_MAX);
+        chat.updated = Date.now();
+        saveStore();
+      }
       msgs.scrollTop = msgs.scrollHeight;
     }).catch(function () {
       typing.textContent = T[lang()].err;
