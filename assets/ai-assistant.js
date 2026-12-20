@@ -9,11 +9,11 @@
   var endpoint = (window.NGD_CONFIG && window.NGD_CONFIG.aiAssistantEndpoint) || "";
   var lang = function () { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; };
   var T = {
-    ar: { title: "مساعد NGD", sub: "اسأل عن الأكاديمية والكورسات والتعلم", ph: "اكتب سؤالك…", send: "إرسال", open: "افتح مساعد NGD", close: "إغلاق",
+    ar: { title: "عبقرينو", btn: "اسأل عبقرينو", sub: "اسأل عن الأكاديمية والكورسات والتعلم", ph: "اكتب سؤالك…", send: "إرسال", open: "اسأل عبقرينو", close: "إغلاق",
       hello: "أهلًا بيك في NGD Academy 👋 اسألني عن المسارات والكورسات وبوابة الطالب والتطوع، أو ساعدني أختار لك مسارًا مناسبًا.",
       off: "المساعد لم يُفعَّل بعد، هيشتغل قريبًا إن شاء الله. لحد وقتها تقدر تتواصل معانا من صفحة «تواصل معنا».",
       err: "حصلت مشكلة في الاتصال بالمساعد، جرّب تاني.", typing: "بيكتب…" },
-    en: { title: "NGD Assistant", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Open NGD Assistant", close: "Close",
+    en: { title: "Abqarino", btn: "Ask Abqarino", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Ask Abqarino", close: "Close",
       hello: "Welcome to NGD Academy 👋 Ask me about tracks, courses, the student portal and volunteering, or let me help you pick a track.",
       off: "The assistant is not activated yet; it will be live soon. Meanwhile, reach us via the Contact page.",
       err: "Could not reach the assistant. Please try again.", typing: "Typing…" }
@@ -69,7 +69,7 @@
     var t = T[lang()];
     panel.querySelector("#ngd-ai-title").textContent = t.title;
     panel.querySelector("#ngd-ai-sub").textContent = t.sub;
-    panel.querySelector("#ngd-ai-btn-label").textContent = t.title;
+    btn.querySelector("#ngd-ai-btn-label").textContent = t.btn;
     btn.setAttribute("aria-label", t.open);
     panel.querySelector("#ngd-ai-close").setAttribute("aria-label", t.close);
     input.placeholder = t.ph;
