@@ -9,16 +9,29 @@
   var endpoint = (window.NGD_CONFIG && window.NGD_CONFIG.aiAssistantEndpoint) || "";
   var lang = function () { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; };
   var T = {
-    ar: { title: "عبقرينو", btn: "اسأل عبقرينو", sub: "اسأل عن الأكاديمية والكورسات والتعلم", ph: "اكتب سؤالك…", send: "إرسال", open: "اسأل عبقرينو", close: "إغلاق",
+    ar: { title: "عبقرينو", btn: "اسأل عبقرينو", sub: "اسأل عن الأكاديمية والكورسات والتعلم", ph: "اكتب سؤالك…", send: "إرسال", open: "اسأل عبقرينو", close: "إغلاق", clear: "محادثة جديدة",
       hello: "أهلًا بيك في NGD Academy 👋 اسألني عن المسارات والكورسات وبوابة الطالب والتطوع، أو ساعدني أختار لك مسارًا مناسبًا.",
       off: "المساعد لم يُفعَّل بعد، هيشتغل قريبًا إن شاء الله. لحد وقتها تقدر تتواصل معانا من صفحة «تواصل معنا».",
       err: "حصلت مشكلة في الاتصال بالمساعد، جرّب تاني.", typing: "بيكتب…" },
-    en: { title: "Abqarino", btn: "Ask Abqarino", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Ask Abqarino", close: "Close",
+    en: { title: "Abqarino", btn: "Ask Abqarino", sub: "Ask about the academy, courses and learning", ph: "Type your question…", send: "Send", open: "Ask Abqarino", close: "Close", clear: "New chat",
       hello: "Welcome to NGD Academy 👋 Ask me about tracks, courses, the student portal and volunteering, or let me help you pick a track.",
       off: "The assistant is not activated yet; it will be live soon. Meanwhile, reach us via the Contact page.",
       err: "Could not reach the assistant. Please try again.", typing: "Typing…" }
   };
   var history = [];
+  /* حفظ المحادثة في متصفح الزائر فقط، حتى لا تضيع عند إغلاق اللوحة أو التنقل بين الصفحات */
+  var STORE_KEY = "ngd-ai-history", STORE_MAX = 50;
+  function saveHistory() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-STORE_MAX))); } catch (_) {}
+  }
+  function loadHistory() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      if (Array.isArray(raw)) history = raw.filter(function (m) {
+        return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string";
+      }).slice(-STORE_MAX);
+    } catch (_) { history = []; }
+  }
 
   var css = document.createElement("style");
   css.textContent = [
@@ -32,7 +45,9 @@
     "#ngd-ai-panel.open{display:flex}",
     "#ngd-ai-head{background:#092342;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}",
     "#ngd-ai-head b{font-size:16px}#ngd-ai-head small{display:block;color:#d8c9a3;font-size:12px;margin-top:2px}",
-    "#ngd-ai-close{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}",
+    "#ngd-ai-close{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}",
+    "#ngd-ai-clear{margin-inline-start:auto;background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:4px 10px;font:600 11px inherit;cursor:pointer;white-space:nowrap}",
+    "#ngd-ai-clear:hover{background:rgba(255,255,255,.12)}",
     "#ngd-ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F9F7F1}",
     ".ngd-ai-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}",
     ".ngd-ai-bot{background:#fff;border:1px solid rgba(9,35,66,.10);align-self:flex-start;border-start-start-radius:4px;white-space:normal}",
@@ -59,6 +74,7 @@
   panel.id = "ngd-ai-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
   panel.innerHTML =
     '<div id="ngd-ai-head"><div><b id="ngd-ai-title"></b><small id="ngd-ai-sub"></small></div>' +
+    '<button id="ngd-ai-clear" type="button"></button>' +
     '<button id="ngd-ai-close" type="button">×</button></div>' +
     '<div id="ngd-ai-msgs" aria-live="polite"></div>' +
     '<form id="ngd-ai-form"><input id="ngd-ai-input" type="text" maxlength="1000" autocomplete="off">' +
@@ -78,6 +94,7 @@
     btn.querySelector("#ngd-ai-btn-label").textContent = t.btn;
     btn.setAttribute("aria-label", t.open);
     panel.querySelector("#ngd-ai-close").setAttribute("aria-label", t.close);
+    panel.querySelector("#ngd-ai-clear").textContent = t.clear;
     input.placeholder = t.ph;
     sendBtn.textContent = t.send;
   }
@@ -135,13 +152,27 @@
     msgs.scrollTop = msgs.scrollHeight;
     return d;
   }
+  loadHistory();
+  if (history.length) {
+    greeted = true;
+    history.forEach(function (m) { addMsg(m.content, m.role === "user" ? "user" : "bot"); });
+  }
   btn.addEventListener("click", function () {
     applyLang();
     panel.classList.toggle("open");
     if (panel.classList.contains("open")) {
       if (!greeted) { greeted = true; addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot"); }
+      msgs.scrollTop = msgs.scrollHeight;
       input.focus();
     }
+  });
+  panel.querySelector("#ngd-ai-clear").addEventListener("click", function () {
+    history = [];
+    try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+    msgs.innerHTML = "";
+    greeted = true;
+    addMsg(endpoint ? T[lang()].hello : T[lang()].off, "bot");
+    input.focus();
   });
   panel.querySelector("#ngd-ai-close").addEventListener("click", function () { panel.classList.remove("open"); btn.focus(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.classList.remove("open"); });
@@ -156,6 +187,7 @@
     addMsg(text, "user");
     if (!endpoint) { addMsg(T[lang()].off, "bot"); return; }
     history.push({ role: "user", content: text });
+    saveHistory();
     var typing = addMsg(T[lang()].typing, "bot");
     sendBtn.disabled = true;
     fetch(endpoint.replace(/\/$/, "") + "/chat", {
@@ -165,7 +197,7 @@
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
       typing.innerHTML = renderMd(answer);
-      if (data && data.answer && !data.error) history.push({ role: "assistant", content: answer });
+      if (data && data.answer && !data.error) { history.push({ role: "assistant", content: answer }); saveHistory(); }
       msgs.scrollTop = msgs.scrollHeight;
     }).catch(function () {
       typing.textContent = T[lang()].err;
