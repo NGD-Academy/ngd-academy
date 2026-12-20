@@ -35,7 +35,13 @@
     "#ngd-ai-close{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}",
     "#ngd-ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F9F7F1}",
     ".ngd-ai-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}",
-    ".ngd-ai-bot{background:#fff;border:1px solid rgba(9,35,66,.10);align-self:flex-start;border-start-start-radius:4px}",
+    ".ngd-ai-bot{background:#fff;border:1px solid rgba(9,35,66,.10);align-self:flex-start;border-start-start-radius:4px;white-space:normal}",
+    ".ngd-ai-bot p{margin:0 0 8px}.ngd-ai-bot p:last-child{margin-bottom:0}",
+    ".ngd-ai-bot ul,.ngd-ai-bot ol{margin:4px 0 8px;padding-inline-start:20px}.ngd-ai-bot ul:last-child,.ngd-ai-bot ol:last-child{margin-bottom:0}",
+    ".ngd-ai-bot li{margin:2px 0}.ngd-ai-bot strong{font-weight:700}",
+    ".ngd-ai-bot h4{margin:10px 0 4px;font-size:14px}.ngd-ai-bot h4:first-child{margin-top:0}",
+    ".ngd-ai-bot code{background:rgba(9,35,66,.07);border-radius:4px;padding:0 4px;font-size:13px}",
+    ".ngd-ai-bot a{color:#8a6d2f;text-decoration:underline}",
     ".ngd-ai-user{background:#092342;color:#fff;align-self:flex-end;border-start-end-radius:4px}",
     "#ngd-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(9,35,66,.10);background:#fff}",
     "#ngd-ai-input{flex:1;border:1px solid rgba(9,35,66,.2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;min-width:0}",
@@ -75,10 +81,56 @@
     input.placeholder = t.ph;
     sendBtn.textContent = t.send;
   }
+  /* عرض آمن لجزء من Markdown في ردود المساعد: نهرب HTML أولًا لأن مخرجات النموذج غير موثوقة،
+     ثم نحوّل **عريض** و*مائل* و`كود` وروابط http(s) وقوائم - أو * أو 1. وعناوين # */
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+    s = s.replace(/\*\*/g, ""); /* أي نجوم عريضة متبقية بلا إغلاق */
+    return s;
+  }
+  function renderMd(text) {
+    var lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+    var html = "", list = null, para = [];
+    function flushPara() {
+      if (para.length) { html += "<p>" + para.map(inline).join("<br>") + "</p>"; para = []; }
+    }
+    function closeList() { if (list) { html += "</" + list + ">"; list = null; } }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      var m;
+      if (!line) { flushPara(); closeList(); return; }
+      if ((m = line.match(/^#{1,6}\s+(.*)$/))) {
+        flushPara(); closeList(); html += "<h4>" + inline(m[1]) + "</h4>"; return;
+      }
+      if ((m = line.match(/^[-*•]\s+(.*)$/))) {
+        flushPara();
+        if (list !== "ul") { closeList(); html += "<ul>"; list = "ul"; }
+        html += "<li>" + inline(m[1]) + "</li>"; return;
+      }
+      if ((m = line.match(/^\d{1,2}[.)]\s+(.*)$/))) {
+        flushPara();
+        if (list !== "ol") { closeList(); html += "<ol>"; list = "ol"; }
+        html += "<li>" + inline(m[1]) + "</li>"; return;
+      }
+      closeList(); para.push(line);
+    });
+    flushPara(); closeList();
+    return html || "<p></p>";
+  }
   function addMsg(text, who) {
     var d = document.createElement("div");
     d.className = "ngd-ai-msg " + (who === "user" ? "ngd-ai-user" : "ngd-ai-bot");
-    d.textContent = text;
+    if (who === "user") d.textContent = text; else d.innerHTML = renderMd(text);
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
@@ -112,7 +164,7 @@
       body: JSON.stringify({ lang: lang(), messages: history.slice(-8) })
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
-      typing.textContent = answer;
+      typing.innerHTML = renderMd(answer);
       if (data && data.answer && !data.error) history.push({ role: "assistant", content: answer });
       msgs.scrollTop = msgs.scrollHeight;
     }).catch(function () {
