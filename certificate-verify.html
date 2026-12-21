@@ -1,32 +1,64 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من شهادة | NGD Academy</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/portal.css"><link rel="icon" href="assets/favicon.svg"></head>
 <body><header class="portal-header"><a class="brand" href="index.html"><span class="brand-mark">NGD</span><span>NGD ACADEMY</span></a></header>
-<main class="wrap"><section class="card"><h1>التحقق من شهادة إتمام</h1><div id="result" class="list"><p class="muted">جارٍ التحقق…</p></div>
+<main class="wrap"><section class="card"><h1 id="verify-title">التحقق من شهادة إتمام</h1>
+<form id="verify-form" class="list" autocomplete="off">
+<label for="serial-input" id="serial-label">الرقم التسلسلي للشهادة</label>
+<input id="serial-input" name="serial" dir="ltr" placeholder="NGD-XXXXXXXXXX" required>
+<button class="btn" type="submit" id="verify-btn">تحقق</button>
+</form>
+<div id="result" class="list" role="status"></div>
 <p class="muted small" id="verify-note">شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.</p></section></main>
 <script src="config/supabase-config.js"></script>
 <script>
-const p=new URLSearchParams(location.search),
-e=s=>String(s||'—').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
-show=(rows,note)=>{document.getElementById('result').innerHTML=rows.map(([k,v])=>`<div class="item"><strong>${k}:</strong> ${e(v)}</div>`).join('');
- if(note)document.getElementById('verify-note').textContent=note;};
-const fromLink=()=>[['الاسم',p.get('name')],['الكورس',p.get('course')],['التاريخ',p.get('date')],['النتيجة',p.get('score')?p.get('score')+'%':''],['الرقم التسلسلي',p.get('serial')]];
-(async()=>{
-  const serial=p.get('serial'),cfg=window.NGD_SUPABASE_CONFIG;
-  if(serial&&cfg&&cfg.supabaseUrl&&cfg.supabaseKey){
-    try{
-      const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/verify_certificate',{
-        method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey},
-        body:JSON.stringify({p_serial:serial})});
-      const d=await r.json();
-      if(r.ok&&d&&d.found){
-        show([['الحالة','شهادة موثقة في قاعدة بيانات الأكاديمية ✓'],['الاسم',d.name],['الكورس',d.course],['التاريخ',d.date],['النتيجة',d.score+'%'],['الرقم التسلسلي',d.serial]]);
-        return;
-      }
-      if(r.ok&&(!d||!d.found)){
-        show(fromLink(),'لم نجد هذا الرقم التسلسلي في قاعدة البيانات بعد؛ المعروض بيانات الرابط فقط. شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.');
-        return;
-      }
-    }catch(_){}
-  }
-  show(fromLink(),'هذه صفحة تحقق تعرض بيانات الشهادة المضمّنة في الرابط، ويُستكمل التحقق من قاعدة البيانات بعد تفعيله. الشهادة لا تعني اعتمادًا رسميًا من جهة خارجية.');
-})();
+// التحقق من قاعدة البيانات فقط: لا نعرض أي اسم أو نتيجة أو كورس من الرابط.
+const lang=(localStorage.getItem('ngd-lang')==='en')?'en':'ar';
+const T={
+ ar:{title:'التحقق من شهادة إتمام',label:'الرقم التسلسلي للشهادة',btn:'تحقق',
+  note:'شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.',
+  checking:'جارٍ التحقق…',found:'شهادة موثقة في قاعدة بيانات الأكاديمية ✓',
+  notFound:'لم نجد هذا الرقم التسلسلي في قاعدة بيانات الأكاديمية. تأكد من الرقم وحاول تاني.',
+  error:'تعذر التحقق الآن. حاول تاني بعد قليل.',
+  status:'الحالة',name:'الاسم',course:'الكورس',date:'التاريخ',score:'النتيجة',serial:'الرقم التسلسلي'},
+ en:{title:'Verify a certificate of completion',label:'Certificate serial number',btn:'Verify',
+  note:'A certificate of completion from NGD Academy; it does not imply official accreditation by an external body.',
+  checking:'Verifying…',found:'Certificate verified in the academy database ✓',
+  notFound:'We could not find this serial number in the academy database. Check the number and try again.',
+  error:'Verification is unavailable right now. Please try again in a little while.',
+  status:'Status',name:'Name',course:'Course',date:'Date',score:'Score',serial:'Serial number'}
+}[lang];
+if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Verify a certificate | NGD Academy';}
+document.getElementById('verify-title').textContent=T.title;
+document.getElementById('serial-label').textContent=T.label;
+document.getElementById('verify-btn').textContent=T.btn;
+document.getElementById('verify-note').textContent=T.note;
+const result=document.getElementById('result'),input=document.getElementById('serial-input');
+const e=s=>String(s??'—').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const show=rows=>{result.innerHTML=rows.map(([k,v])=>`<div class="item"><strong>${e(k)}:</strong> ${e(v)}</div>`).join('');};
+async function verify(serial){
+  serial=String(serial||'').trim();
+  if(!serial)return;
+  result.innerHTML=`<p class="muted">${e(T.checking)}</p>`;
+  const cfg=window.NGD_SUPABASE_CONFIG;
+  if(!cfg||!cfg.supabaseUrl||!cfg.supabaseKey){show([[T.status,T.error]]);return;}
+  try{
+    const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/verify_certificate',{
+      method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey},
+      body:JSON.stringify({p_serial:serial})});
+    if(!r.ok)throw new Error('verify failed');
+    const d=await r.json();
+    if(d&&d.found){
+      show([[T.status,T.found],[T.name,d.name],[T.course,d.course],[T.date,d.date],[T.score,d.score+'%'],[T.serial,d.serial]]);
+    }else{
+      show([[T.status,T.notFound],[T.serial,serial]]);
+    }
+  }catch(_){show([[T.status,T.error]]);}
+}
+document.getElementById('verify-form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const serial=input.value.trim();
+  history.replaceState(null,'','certificate-verify.html?serial='+encodeURIComponent(serial));
+  verify(serial);
+});
+const initial=new URLSearchParams(location.search).get('serial');
+if(initial){input.value=initial;verify(initial);}
 </script></body></html>

@@ -26,10 +26,9 @@
   }
   const save = () => { if(course && state) localStorage.setItem(keyFor(course), JSON.stringify(state)); };
   const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-  async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-  // التصحيح الخادمي (بند 11): إن فُعّلت دوال قاعدة البيانات تُصحَّح الإجابات هناك
-  // ولا يمكن تزوير النتيجة أو الرقم التسلسلي من المتصفح؛ وإن لم تُفعَّل بعد
-  // نرجع للتصحيح المحلي التجريبي حتى لا يتعطل الطالب.
+  // التصحيح خادمي فقط: لا تصحيح محلي ولا شهادة من المتصفح. أي خطأ من
+  // الخادم يعني «حاول تاني» دون تسجيل نتيجة أو تجاوز لحد المحاولات.
+  const SERVER_ERROR='تعذر تصحيح إجاباتك الآن. حاول تاني بعد قليل.';
   async function serverGrade(fn, args){
     try{
       const {data,error}=await db.rpc(fn,args);
@@ -333,14 +332,16 @@
     area.scrollIntoView({behavior:'smooth'});
     document.getElementById('rc-lesson-quiz-form').onsubmit=async e=>{
       e.preventDefault();
+      const btn=e.target.querySelector('button[type="submit"],button:not([type])');
+      if(btn)btn.disabled=true;
       const server=await serverGrade('grade_lesson_quiz',{p_course_id:course.id,p_lesson_id:lesson.id,p_answers:answersOf(e.target,quiz.questions)});
-      let correct, score;
-      if(server&&typeof server.score==='number'){ score=server.score; correct=Math.round(score/100*quiz.questions.length); }
-      else{
-        const fd=new FormData(e.target); correct=0;
-        for(const q of quiz.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
-        score=Math.round(correct/quiz.questions.length*100);
+      if(btn)btn.disabled=false;
+      if(!server||typeof server.score!=='number'){
+        document.getElementById('rc-lesson-quiz-result').innerHTML=`<p class="status error" role="alert">${SERVER_ERROR}</p>`;
+        return;
       }
+      const score=server.score;
+      const correct=typeof server.correct==='number'?server.correct:Math.round(score/100*quiz.questions.length);
       const s=lessonState(lesson.id); s.quizAttempts=(s.quizAttempts||0)+1; s.quizScore=score;
       if(score>=quiz.passPercent)s.quizPassed=true;
       save();
@@ -351,23 +352,24 @@
   function shuffled(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
   function renderExam(){
     const qs=shuffled(course.exam.questions);
-    document.getElementById('rc-exam-area').innerHTML=`<p class="muted">أجب عن جميع الأسئلة ثم اضغط «تسليم الامتحان». ترتيب الأسئلة عشوائي في كل محاولة.</p><form id="rc-exam-form">${qs.map((q,i)=>questionHtml(q,i)).join('')}<button class="btn rc-exam-submit">تسليم الامتحان</button></form>`;
+    document.getElementById('rc-exam-area').innerHTML=`<p class="muted">أجب عن جميع الأسئلة ثم اضغط «تسليم الامتحان». ترتيب الأسئلة عشوائي في كل محاولة.</p><form id="rc-exam-form">${qs.map((q,i)=>questionHtml(q,i)).join('')}<button class="btn rc-exam-submit">تسليم الامتحان</button></form><div id="rc-exam-result"></div>`;
     document.getElementById('rc-exam-form').onsubmit=async e=>{
       e.preventDefault();
+      const btn=e.target.querySelector('button[type="submit"],button:not([type])');
+      if(btn)btn.disabled=true;
       const server=await serverGrade('grade_final_exam',{p_course_id:course.id,p_answers:{...answersOf(e.target,course.exam.questions),_course_title:course.title}});
-      let score;
-      if(server&&typeof server.score==='number'){ score=server.score; }
-      else{
-        const fd=new FormData(e.target); let correct=0;
-        for(const q of course.exam.questions){const h=await sha(`${NGD_RECORDED_COURSES.examSalt}:${q.id}:${fd.get(q.id)}`); if(h===q.answerHash)correct++}
-        score=Math.round(correct/course.exam.questions.length*100);
+      if(btn)btn.disabled=false;
+      const passed=server&&typeof server.score==='number'&&server.score>=course.passPercent;
+      if(!server||typeof server.score!=='number'||(passed&&!server.serial)){
+        document.getElementById('rc-exam-result').innerHTML=`<p class="status error" role="alert">${SERVER_ERROR}</p>`;
+        return;
       }
+      const score=server.score;
       state.attempts=(state.attempts||0)+1; state.lastScore=score;
-      const newlyEarned=score>=course.passPercent&&!state.certificate;
-      if(score>=course.passPercent){
-        const date=(server&&server.issued_at)?String(server.issued_at).slice(0,10):new Date().toISOString().slice(0,10);
-        const serial=(server&&server.serial)||('NGD-'+(await sha(`${user.id}:${course.id}:${date}:${score}`)).slice(0,10).toUpperCase());
-        state.certificate={name:profileName||user.email,course:course.title,date,score,serial};
+      const newlyEarned=passed&&!state.certificate;
+      if(passed){
+        const date=server.issued_at?String(server.issued_at).slice(0,10):new Date().toISOString().slice(0,10);
+        state.certificate={name:profileName||user.email,course:course.title,date,score,serial:server.serial};
       }
       notice=state.certificate?`مبارك، اجتزت الامتحان النهائي بنتيجة ${score}٪. شهادتك جاهزة للتنزيل بالأسفل.`:`نتيجتك في هذه المحاولة ${score}٪، وهي أقل من حد النجاح ${course.passPercent}٪. راجع الدروس ثم حاول مرة أخرى.`;
       save(); render();
@@ -377,7 +379,7 @@
   function questionHtml(q,i){
     return `<fieldset class="rc-exam-q"><legend>السؤال ${i+1}: ${esc(q.text)}</legend>${q.options.map((o,j)=>`<label class="rc-option"><input type="radio" name="${q.id}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
   }
-  function verifyUrl(c){const u=new URL('certificate-verify.html',location.href);Object.entries(c).forEach(([k,v])=>u.searchParams.set(k,v));return u.href}
+  function verifyUrl(c){const u=new URL('certificate-verify.html',location.href);u.searchParams.set('serial',c.serial);return u.href}
   function celebrateCertificate(){
     const c=state.certificate; if(!c)return;
     document.getElementById('rc-celebrate')?.remove();
