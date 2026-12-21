@@ -4,8 +4,8 @@ window.NGD_RECORDED_COURSES = {
   "courses": [
     {
       "id": "content-writing",
-      "title": "Content Writing",
-      "titleAr": "كورس كتابة المحتوى",
+      "title": "Content Writing for Social Media",
+      "titleAr": "كتابة محتوى السوشيال ميديا",
       "playlistId": "PLGT16KbUEq3U",
       "description": "كورس مسجل داخل البوابة. شاهد 90٪ من كل درس ثم اجتز اختباره القصير لفتح الدرس التالي، وبعد اجتياز اختبارات الدروس يفتح الامتحان النهائي.",
       "passPercent": 70,
@@ -5635,8 +5635,8 @@ window.NGD_RECORDED_COURSES = {
     },
     {
       "id": "content-writing-course",
-      "title": "Content writing course",
-      "titleAr": "كورس كتابة المحتوى",
+      "title": "Marketing Content & Article Writing",
+      "titleAr": "كتابة المحتوى التسويقي والمقالات",
       "playlistId": "PLHBgWPSPdgKs",
       "description": "كورس مسجل داخل البوابة. شاهد 90٪ من كل درس ثم اجتز اختباره القصير لفتح الدرس التالي، وبعد اجتياز اختبارات الدروس يفتح الامتحان النهائي.",
       "passPercent": 70,
