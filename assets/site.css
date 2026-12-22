@@ -84,3 +84,24 @@ th,td{padding:13px;border-bottom:1px solid var(--line);text-align:right}th{backg
 .form-status{min-height:28px;margin:0;color:var(--muted);font-size:15px}
 
 .skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px}
+
+/* Recorded course cards (programs page) */
+.recorded-card{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:24px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.recorded-card:hover{transform:translateY(-6px);border-color:rgba(180,143,76,.6);box-shadow:0 22px 44px rgba(9,35,66,.14)}
+.recorded-banner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 24px;min-height:118px;background:radial-gradient(circle at 88% 8%,rgba(229,201,141,.5),transparent 46%),radial-gradient(circle at 8% 96%,rgba(180,143,76,.28),transparent 42%),linear-gradient(135deg,var(--navy) 0%,#14365e 58%,#284760 100%);overflow:hidden}
+.recorded-banner::after{content:"";position:absolute;inset-inline-end:-34px;bottom:-52px;width:150px;height:150px;border:1.5px solid rgba(229,201,141,.35);border-radius:50%;box-shadow:0 0 0 22px rgba(229,201,141,.07),0 0 0 46px rgba(229,201,141,.05)}
+.recorded-card[data-track="creative"] .recorded-banner{background:radial-gradient(circle at 88% 8%,rgba(229,201,141,.62),transparent 48%),linear-gradient(135deg,#0d2a4d,#3a2f18 130%)}
+.recorded-card[data-track="technology"] .recorded-banner{background:radial-gradient(circle at 88% 8%,rgba(120,180,255,.4),transparent 46%),linear-gradient(135deg,var(--navy),#123a5e 70%,#1d4d6e)}
+.recorded-card[data-track="business"] .recorded-banner{background:radial-gradient(circle at 88% 8%,rgba(229,201,141,.45),transparent 46%),linear-gradient(135deg,#0a2e35,#14424a 75%)}
+.recorded-card[data-track="professional"] .recorded-banner{background:radial-gradient(circle at 88% 8%,rgba(229,201,141,.45),transparent 46%),linear-gradient(135deg,#241a3d,#392a5e 80%)}
+.recorded-icon{position:relative;z-index:1;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#E5C98D,var(--gold));color:var(--navy);box-shadow:0 12px 26px rgba(0,0,0,.28)}
+.recorded-icon svg{width:34px;height:34px}
+.recorded-brand{position:relative;z-index:1;padding:6px 13px;border:1px solid rgba(229,201,141,.65);border-radius:999px;color:#E5C98D;font-size:13px;font-weight:700;letter-spacing:.16em}
+.recorded-body{display:flex;flex:1;flex-direction:column;gap:14px;padding:22px 24px 24px}
+.recorded-body h3{margin:0;font-size:20px;line-height:1.55;color:var(--navy)}
+.recorded-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.recorded-badges li{padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.6}
+.recorded-badges li.recorded-cert{border-color:rgba(180,143,76,.55);background:rgba(180,143,76,.12);color:#6E5527;font-weight:700}
+.recorded-open{width:100%;margin-top:auto;padding:13px 20px;border-radius:12px;background:var(--navy);color:#fff;font-size:15.5px;box-shadow:0 10px 22px rgba(9,35,66,.18)}
+.recorded-open:hover{background:var(--gold-dark);color:#fff}
+@media(max-width:760px){.recorded-banner{min-height:104px;padding:22px 20px}.recorded-icon{width:56px;height:56px;border-radius:16px}.recorded-icon svg{width:30px;height:30px}.recorded-body{padding:20px}.recorded-body h3{font-size:19px}}
