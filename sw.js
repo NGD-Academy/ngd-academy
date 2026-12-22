@@ -1,13 +1,11 @@
 // NGD Academy service worker — static assets only.
 // Pages are network-first; auth/Supabase/API requests are never cached.
-const CACHE = 'ngd-static-v1';
+const CACHE = 'ngd-static-v2';
+// Heavy files (the 1.5MB logo PNG, the translation dictionary) are NOT
+// precached: they are cached at runtime only if the visitor uses them.
 const STATIC_ASSETS = [
-  'assets/site.css',
-  'assets/portal.css',
-  'assets/recorded-course.css',
   'assets/favicon.svg',
   'assets/icons/icon.svg',
-  'assets/ngd-logo.png',
   'manifest.webmanifest'
 ];
 
@@ -37,8 +35,9 @@ self.addEventListener('fetch', (event) => {
   // Never cache auth/portal/admin pages or config/data scripts.
   if (/\/(student|admin|login|certificate-verify)\.html$/.test(url.pathname)) return;
   if (url.pathname.includes('/config/')) return;
+  if (url.pathname.endsWith('/sw.js')) return;
 
-  const isStatic = /\.(css|png|jpg|jpeg|svg|ico|webmanifest|woff2?)$/.test(url.pathname);
+  const isStatic = /\.(css|js|png|jpg|jpeg|svg|ico|webmanifest|woff2?)$/.test(url.pathname);
   if (isStatic) {
     // Cache-first for static assets, refreshed in the background.
     event.respondWith(
@@ -55,8 +54,15 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  // Network-first for pages; fall back to cache only when offline.
+  // Network-first for pages; keep a copy so a repeat visit (or a dropped
+  // connection) still opens, and fall back to it only when offline.
   event.respondWith(
-    fetch(request).catch(() => caches.match(request))
+    fetch(request).then((response) => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(request))
   );
 });
