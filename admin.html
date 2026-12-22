@@ -6,8 +6,8 @@
   <meta name="description" content="لوحة إدارة NGD Academy.">
   <meta name="theme-color" content="#092342">
   <title>لوحة الإدارة | NGD Academy</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261222-readability">
+  <link rel="stylesheet" href="assets/portal.css?v=20261222-readability">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="config/supabase-config.js"></script>
   <script src="assets/portal-common.js"></script>
@@ -26,21 +26,21 @@
     .admin-training-row { padding:0 !important; overflow:hidden; margin:10px 0; border:1px solid #e7ddcf; border-radius:12px; }
     .admin-training-row > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 17px; }
     .admin-training-row > summary::-webkit-details-marker { display:none; }
-    .admin-training-row > summary::after { content:'إدارة التدريب  ＋'; color:#092342; font-size:.86rem; white-space:nowrap; }
+    .admin-training-row > summary::after { content:'إدارة التدريب  ＋'; color:#092342; font-size:.95rem; white-space:nowrap; }
     .admin-training-row[open] > summary::after { content:'إغلاق  −'; }
     .admin-training-row > summary:hover { background:#faf8f3; }
     .admin-training-summary-main { display:flex; flex-direction:column; gap:5px; min-width:0; }
     .admin-training-summary-main strong { color:#092342; }
-    .admin-training-summary-main small { color:#707a84; font-size:.82rem; }
+    .admin-training-summary-main small { color:#4F5B66; font-size:.92rem; }
     .admin-training-body { padding:14px 17px 18px; border-top:1px solid #eee6d9; }
     .admin-training-body .vt-edit-panel { margin-top:14px; }
-    .admin-section-hint { color:#707a84; font-size:.82rem; font-weight:400; }
+    .admin-section-hint { color:#4F5B66; font-size:.92rem; font-weight:400; }
     .vt-admin-group, .vt-admin-committee-group { border:1px solid #dfd2bf; border-radius:14px; margin:16px 0; overflow:hidden; background:#fff; }
     .vt-admin-group > summary, .vt-admin-committee-group > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px; color:#092342; font-weight:800; background:#f9f7f1; }
     .vt-admin-group > summary::-webkit-details-marker, .vt-admin-committee-group > summary::-webkit-details-marker { display:none; }
     .vt-admin-group > summary::after, .vt-admin-committee-group > summary::after { content:'＋'; color:#B48F4C; font-weight:800; }
     .vt-admin-group[open] > summary::after, .vt-admin-committee-group[open] > summary::after { content:'−'; }
-    .vt-admin-group > summary small, .vt-admin-committee-group > summary small { color:#707a84; font-weight:400; margin-inline-start:auto; }
+    .vt-admin-group > summary small, .vt-admin-committee-group > summary small { color:#4F5B66; font-weight:400; margin-inline-start:auto; }
     .vt-admin-group-content, .vt-admin-committee-content { padding:8px 16px 14px; }
     .vt-admin-committee-group { margin:12px 0; border-color:#e9e1d5; }
     .vt-admin-committee-group > summary { background:#fff; }
@@ -51,7 +51,7 @@
       .admin-accordion > summary { padding:15px; }
       .admin-accordion-body { padding:4px 14px 16px; }
       .admin-training-row > summary { align-items:flex-start; }
-      .admin-training-row > summary::after { font-size:.75rem; }
+      .admin-training-row > summary::after { font-size:.88rem; }
     }
   </style>
 
@@ -60,7 +60,7 @@
   <header class="portal-header">
     <a class="brand" href="index.html" aria-label="العودة إلى الموقع الرئيسي">
       <span class="brand-mark">NGD</span>
-      <span>NGD ACADEMY<small style="display:block;color:#aeb9c5;font-size:.72rem;font-weight:400">لوحة الإدارة</small></span>
+      <span>NGD ACADEMY<small style="display:block;color:#C3CEDA;font-size:.82rem;font-weight:400">لوحة الإدارة</small></span>
     </a>
     <nav class="portal-nav" aria-label="التنقل الرئيسي">
       <a href="index.html">الموقع الرئيسي</a>
@@ -93,9 +93,9 @@
     </section>
 
     <section class="card"><h2>الكورسات المسجلة والامتحان والشهادة</h2>
-<p>كورس التجربة الحالي: <strong>Content Writing</strong> بأربعة دروس غير مدرجة وقائمة تشغيل PLGT16KbUEq3U. لا يظهر للطالب إلا بعد إكمال الحقول الإلزامية في بروفايله، ثم يراه في لوحة منظمة بكروت الكورسات. كل درس يُشاهد 90% ثم يُجتاز اختباره القصير (5 أسئلة من محتوى المحاضرة، نجاح 60% وإعادة مفتوحة) لفتح الدرس التالي، وبعدها امتحان نهائي من 20 سؤالًا، النجاح 70% وبحد أقصى 3 محاولات، وتظهر شهادة بنفس هوية شهادة Canva.</p>
-<p class="muted small">إعداد الكورس والأسئلة في <code>config/recorded-courses.js</code>. الأسئلة مبنية على تفريغ محتوى المحاضرات وتحتاج مراجعة الإدارة قبل الإطلاق العام. في نسخة التجربة يُحفظ التقدم والمحاولات على جهاز الطالب، والتصحيح داخل المتصفح مع بصمات للإجابات؛ التصحيح الخادمي والشهادات في قاعدة البيانات خطوة لاحقة موثقة في docs/recorded-course-portal.md.</p>
-<p><a class="btn secondary" href="student.html">تجربة مسار الطالب</a> <a class="btn secondary" href="certificate-verify.html">صفحة التحقق التجريبية</a></p></section>
+<p>الكورسات المسجلة الحالية 12 كورسًا بدروس غير مدرجة على يوتيوب. لا تظهر للطالب إلا بعد إكمال الحقول الإلزامية في بروفايله، ثم يراها في لوحة منظمة بكروت الكورسات. كل درس يُشاهد 90% ثم يُجتاز اختباره القصير (5 أسئلة من محتوى المحاضرة، نجاح 60% وإعادة مفتوحة) لفتح الدرس التالي، وبعدها امتحان نهائي من 20 سؤالًا، النجاح 70% وبحد أقصى 3 محاولات، وتظهر شهادة بنفس هوية شهادة Canva.</p>
+<p class="muted small">إعداد الكورس والأسئلة في <code>config/recorded-courses.js</code>. الأسئلة مبنية على تفريغ محتوى المحاضرات وتحتاج مراجعة الإدارة قبل الإطلاق العام. التقدم والمحاولات والشهادات محفوظة في قاعدة البيانات، والتصحيح خادمي، كما هو موثق في docs/recorded-course-portal.md.</p>
+<p><a class="btn secondary" href="student.html">تجربة مسار الطالب</a> <a class="btn secondary" href="certificate-verify.html">صفحة التحقق</a></p></section>
 <section class="card">
       <h2>إضافة كورس</h2>
       <form id="course-form" class="portal-form">
@@ -1137,5 +1137,5 @@
       });
     })();
   </script>
-<script src="assets/i18n.js?v=20261222-student-exp" defer></script><script src="assets/pwa.js" defer></script></body>
+<script src="assets/i18n.js?v=20261222-readability" defer></script><script src="assets/pwa.js" defer></script></body>
 </html>

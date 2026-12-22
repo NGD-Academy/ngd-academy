@@ -41,9 +41,9 @@
     "#ngd-course-search-results.hidden{display:none}" +
     ".ngd-search-hit{display:block;background:#F9F7F1;border:1px solid rgba(9,35,66,.12);border-radius:14px;padding:10px 14px;text-decoration:none;color:#092342}" +
     ".ngd-search-hit:hover{border-color:#B48F4C}" +
-    ".ngd-search-hit strong{display:block;font-size:14.5px}" +
-    ".ngd-search-hit span{display:block;font-size:12.5px;color:#707A84;margin-top:2px}" +
-    ".ngd-search-none{color:#707A84;font-size:14px;margin:0}";
+    ".ngd-search-hit strong{display:block;font-size:15.5px}" +
+    ".ngd-search-hit span{display:block;font-size:13.5px;color:#4F5B66;margin-top:2px}" +
+    ".ngd-search-none{color:#4F5B66;font-size:15px;margin:0}";
   document.head.appendChild(style);
   input.addEventListener("input", render);
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

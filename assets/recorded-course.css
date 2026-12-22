@@ -51,9 +51,9 @@
 .course-card h3{font-size:1.45rem;margin:14px 0 6px}
 .course-card p{line-height:1.9}
 .course-card-top,.course-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.course-badge{display:inline-flex;max-width:100%;padding:5px 14px;border-radius:999px;background:#092342;color:#e5c98d;font-weight:700;font-size:.88rem;direction:ltr;overflow-wrap:anywhere;text-align:center}
+.course-badge{display:inline-flex;max-width:100%;padding:5px 14px;border-radius:999px;background:#092342;color:#e5c98d;font-weight:700;font-size:.95rem;direction:ltr;overflow-wrap:anywhere;text-align:center}
 .course-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.course-meta span{padding:5px 12px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.9rem}
+.course-meta span{padding:5px 12px;border-radius:999px;background:#f5f1e8;color:#4F5B66;font-size:.95rem}
 .course-card-foot{margin-top:auto;padding-top:18px;gap:14px}
 
 /* Course page + lessons */
@@ -70,13 +70,13 @@
 .rc-lesson{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .rc-lesson.done{border-color:#a9cdb5;background:#f4fbf6}
 .rc-lesson.locked{background:#faf8f2}
-.rc-lesson.locked .rc-lesson-main{opacity:.62}
+.rc-lesson.locked .rc-lesson-main{opacity:.8}
 .rc-lesson-main{min-width:0}
 .rc-lesson-main strong{display:block;font-size:1.05rem;line-height:1.6}
-.rc-lesson-meta{color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:2px}
-.rc-lesson-status{display:inline-block;margin-top:6px;padding:2px 11px;border-radius:999px;background:#f2eee5;color:#735a2d;font-size:.82rem;font-weight:700}
+.rc-lesson-meta{color:var(--muted);font-size:.95rem;line-height:1.8;margin-top:2px}
+.rc-lesson-status{display:inline-block;margin-top:6px;padding:2px 11px;border-radius:999px;background:#f2eee5;color:#6E5527;font-size:.9rem;font-weight:700}
 .rc-lesson.done .rc-lesson-status{background:#e2f2e7;color:#1e6b41}
-.rc-lesson.locked .rc-lesson-status{background:#efece4;color:#7a7466}
+.rc-lesson.locked .rc-lesson-status{background:#efece4;color:#5F594C}
 .lesson-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
 .rc-player-wrap{margin-top:22px}
 .rc-player-wrap h3{margin:0 0 12px}
@@ -90,7 +90,7 @@
 .exam-section h3{margin:0 0 6px;font-size:1.3rem}
 .rc-exam-intro{line-height:1.9}
 .rc-exam-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-.rc-exam-meta span{padding:4px 12px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.88rem;font-weight:600}
+.rc-exam-meta span{padding:4px 12px;border-radius:999px;background:#f5f1e8;color:#4F5B66;font-size:.95rem;font-weight:600}
 .rc-exam-q{margin:0 0 16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}
 .rc-exam-q legend{float:right;width:100%;padding:0;margin-bottom:12px;font-weight:700;font-size:1.04rem;line-height:1.85}
 .rc-exam-q legend+.rc-option{clear:both}
@@ -168,7 +168,7 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .filter-chip{font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .filter-chip:hover{border-color:#d9c48f}
 .filter-chip.active{background:#092342;color:#e5c98d;border-color:#092342}
-.filter-count{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:#f5f1e8;color:#5f6b76;font-size:.82rem;text-align:center}
+.filter-count{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:#f5f1e8;color:#4F5B66;font-size:.9rem;text-align:center}
 .filter-chip.active .filter-count{background:rgba(229,201,141,.22);color:#e5c98d}
 .dashboard-search{flex:1 1 220px;max-width:340px}
 .dashboard-search input{width:100%;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
@@ -189,7 +189,7 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .dash-ranked-row .rc-progress>span{display:block;height:100%;background:#b48f4c;border-radius:999px}
 .dash-quiz-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .dash-quiz-stats strong{display:block;font-size:1.5rem}
-.dash-quiz-stats span{color:var(--muted);font-size:.88rem;line-height:1.6}
+.dash-quiz-stats span{color:var(--muted);font-size:.95rem;line-height:1.6}
 @media(max-width:900px){.dashboard-panels{grid-template-columns:1fr}}
 
 /* شهاداتي + لوحة الأوائل + احتفال الشهادة (2026-12-20) */

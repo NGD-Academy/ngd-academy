@@ -216,7 +216,7 @@
             <div id="rc-leaderboard"><p class="muted">جارٍ تحميل لوحة الأوائل…</p></div>
           </section>
         </div>
-        <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2><span class="pill">نسخة تجريبية</span></div>
+        <div class="section-title dashboard-title"><h2>الكورسات المتاحة لي</h2></div>
         <div class="dashboard-tools">
           <div class="dashboard-filters" role="group" aria-label="تصفية الكورسات حسب الحالة">
             ${filters.map(([key,label])=>`<button type="button" class="filter-chip${dashFilter===key?' active':''}" data-dash-filter="${key}" aria-pressed="${dashFilter===key}">${label} <span class="filter-count">${counts[key]}</span></button>`).join('')}
@@ -296,7 +296,7 @@
     mount.innerHTML=`
       <section class="course-page" aria-label="${esc(course.titleAr)}">
         <button class="btn secondary back-btn" type="button" id="rc-back">→ الرجوع إلى كورساتي</button>
-        <div class="section-title course-head"><h2>${esc(course.titleAr)}<span class="course-en" dir="ltr">${esc(course.title)}</span></h2><span class="pill">نسخة تجريبية</span></div>
+        <div class="section-title course-head"><h2>${esc(course.titleAr)}<span class="course-en" dir="ltr">${esc(course.title)}</span></h2></div>
         ${notice?`<p class="status success rc-notice" role="status">${esc(notice)}</p>`:''}
         <section class="card recorded-course">
           <p>${esc(course.description)}</p>
@@ -325,7 +325,7 @@
     if(state.certificate) return `<p class="status success">لقد اجتزت الامتحان النهائي بنتيجة ${state.certificate.score}٪. شهادتك جاهزة في القسم التالي.</p>`;
     if(!allDone()) return `<button class="btn" disabled aria-disabled="true">الامتحان مقفل حتى اجتياز اختبارات جميع الدروس</button>`;
     const left=course.maxAttempts-(state.attempts||0);
-    if(left<=0) return `<p class="status error">انتهت محاولات الامتحان في نسخة التجربة. تواصل مع إدارة الأكاديمية.</p>`;
+    if(left<=0) return `<p class="status error">انتهت محاولات الامتحان. تواصل مع إدارة الأكاديمية.</p>`;
     return `<button class="btn" id="rc-start-exam">بدء الامتحان النهائي</button> <span class="muted small">المحاولات المتبقية: ${left}</span>${state.lastScore!=null?`<p class="muted">آخر نتيجة حصلت عليها: ${state.lastScore}٪</p>`:''}`;
   }
   let lastPos=null,lastTickAt=null;
@@ -473,7 +473,7 @@
         <button class="btn secondary" type="button" id="rc-copy-verify">نسخ رابط التحقق</button>
         <span class="muted small" id="rc-cert-status" role="status"></span>
       </div>
-      <p class="muted small certificate-note">هذه شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية. رمز QR في الشهادة يفتح صفحة التحقق التجريبية.</p>
+      <p class="muted small certificate-note">هذه شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية. رمز QR في الشهادة يفتح صفحة التحقق.</p>
     </section>`;
   }
   async function initCertificate(){
