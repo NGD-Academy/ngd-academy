@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092342">
+<title>لا يوجد اتصال | NGD Academy</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#092342;color:#fff;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    padding:24px;line-height:1.8}
+  .card{max-width:520px;width:100%;text-align:center;background:rgba(255,255,255,.05);
+    border:1px solid rgba(180,143,76,.55);border-radius:20px;padding:36px 28px}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;
+    border:2px solid #B48F4C;border-radius:50%;color:#F3E3B3;font-weight:800;letter-spacing:.5px;margin-bottom:18px}
+  h1{font-size:26px;margin:0 0 10px}
+  p{margin:0 0 22px;color:#DCE6F2;font-size:16px}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  a,button{font:inherit;font-weight:700;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none}
+  .primary{background:#B48F4C;color:#092342;border:0}
+  .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">NGD</div>
+    <h1 id="t-title">لا يوجد اتصال بالإنترنت</h1>
+    <p id="t-body">يبدو أن الاتصال انقطع، وهذه الصفحة غير محفوظة على جهازك بعد. الصفحات العامة التي زرتها من قبل تفتح من غير اتصال، وبوابة الطلاب والكورسات تحتاج اتصالًا. تحقق من الشبكة ثم حاول مرة أخرى.</p>
+    <div class="actions">
+      <button class="primary" type="button" id="t-retry" onclick="location.reload()">حاول مرة أخرى</button>
+      <a class="ghost" id="t-home" href="index.html">الصفحة الرئيسية</a>
+    </div>
+  </main>
+<script>
+(function () {
+  var en = false;
+  try { en = localStorage.getItem('ngd-lang') === 'en'; } catch (e) {}
+  if (!en) return;
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  document.title = 'No connection | NGD Academy';
+  document.getElementById('t-title').textContent = 'No internet connection';
+  document.getElementById('t-body').textContent = 'It looks like the connection dropped, and this page is not saved on your device yet. Public pages you visited before open offline, while the student portal and courses need a connection. Check your network and try again.';
+  document.getElementById('t-retry').textContent = 'Try again';
+  document.getElementById('t-home').textContent = 'Home page';
+})();
+</script>
+</body>
+</html>

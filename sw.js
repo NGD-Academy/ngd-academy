@@ -1,18 +1,44 @@
-// NGD Academy service worker — static assets only.
-// Pages are network-first; auth/Supabase/API requests are never cached.
-const CACHE = 'ngd-static-v2';
-// Heavy files (the 1.5MB logo PNG, the translation dictionary) are NOT
-// precached: they are cached at runtime only if the visitor uses them.
-const STATIC_ASSETS = [
+// NGD Academy service worker — public pages + static assets only.
+// Student/admin/login/certificate pages, config scripts and every
+// cross-origin request (Supabase, YouTube, fonts, APIs) are never
+// intercepted or cached, so no student or admin data is stored here.
+const CACHE = 'ngd-static-v3';
+const OFFLINE_PAGE = 'offline.html';
+// Public pages and the light core files they need, precached on install
+// so they open offline even if never visited. Heavy files (the 1.5MB
+// logo PNG, the ~129KB translation dictionary, the AI assistant) are
+// NOT precached: they are cached at runtime only if actually used.
+const PRECACHE = [
+  'index.html',
+  'about.html',
+  'programs.html',
+  'events.html',
+  'volunteer.html',
+  'contact.html',
+  'privacy.html',
+  OFFLINE_PAGE,
+  'manifest.webmanifest',
+  'assets/site.css?v=20261222-readability',
+  'assets/site.js',
+  'assets/pwa.js',
+  'assets/i18n-loader.js?v=20261222-group4',
+  'assets/lazy-widgets.js?v=20261222-admin-perf',
   'assets/favicon.svg',
   'assets/icons/icon.svg',
-  'manifest.webmanifest'
+  'assets/icons/facebook.svg',
+  'assets/icons/facebook-group.svg',
+  'assets/icons/linkedin.svg',
+  'assets/icons/telegram.svg',
+  'assets/icons/whatsapp.svg',
+  'assets/icons/website.svg',
+  'assets/icons/googleforms.svg'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
+      // Cache each file on its own so one failure cannot block the rest.
+      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -26,6 +52,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isPrivatePage(pathname) {
+  return /\/(student|admin|login|certificate-verify)\.html$/.test(pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -33,9 +63,39 @@ self.addEventListener('fetch', (event) => {
   // Never intercept cross-origin (Supabase, YouTube, fonts, APIs) requests.
   if (url.origin !== self.location.origin) return;
   // Never cache auth/portal/admin pages or config/data scripts.
-  if (/\/(student|admin|login|certificate-verify)\.html$/.test(url.pathname)) return;
+  if (isPrivatePage(url.pathname)) return;
   if (url.pathname.includes('/config/')) return;
   if (url.pathname.endsWith('/sw.js')) return;
+
+  const isNavigation = request.mode === 'navigate' ||
+    (request.headers.get('accept') || '').includes('text/html');
+  if (isNavigation) {
+    // Network-first for public pages; keep a copy so the page still
+    // opens offline, and show the offline page when no copy exists.
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }).catch(async () => {
+        const cached = await caches.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        if (url.pathname.endsWith('/')) {
+          const home = await caches.match('index.html');
+          if (home) return home;
+        }
+        const offline = await caches.match(OFFLINE_PAGE);
+        if (offline) return offline;
+        return new Response('لا يوجد اتصال بالإنترنت / No internet connection', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      })
+    );
+    return;
+  }
 
   const isStatic = /\.(css|js|png|jpg|jpeg|svg|ico|webmanifest|woff2?)$/.test(url.pathname);
   if (isStatic) {
@@ -48,21 +108,9 @@ self.addEventListener('fetch', (event) => {
             caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
           return response;
-        }).catch(() => cached);
+        }).catch(() => cached || caches.match(request, { ignoreSearch: true }));
         return cached || network;
       })
     );
-    return;
   }
-  // Network-first for pages; keep a copy so a repeat visit (or a dropped
-  // connection) still opens, and fall back to it only when offline.
-  event.respondWith(
-    fetch(request).then((response) => {
-      if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(request, copy));
-      }
-      return response;
-    }).catch(() => caches.match(request))
-  );
 });
