@@ -206,3 +206,10 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .rc-celebrate-card h3{margin:10px 0 6px;font-size:1.3rem;line-height:1.6}
 .rc-celebrate-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .rc-celebrate-actions .btn{width:100%}
+
+/* مواضع الخطأ بعد اجتياز اختبار الدرس */
+.rc-mistakes{margin-top:18px;padding:16px;border:1px solid rgba(9,35,66,.14);border-radius:14px;background:#fffaf0}
+.rc-mistakes h4{margin:0 0 10px;color:#092342}
+.rc-mistake{padding:10px 0;border-top:1px solid rgba(9,35,66,.08)}
+.rc-mistake:first-of-type{border-top:0}
+.rc-mistake p{margin:4px 0}

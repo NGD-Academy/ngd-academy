@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/portal.css">
-  <link rel="stylesheet" href="assets/recorded-course.css?v=20261220-certs-leaderboard">
+  <link rel="stylesheet" href="assets/recorded-course.css?v=20261222-student-exp">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="config/supabase-config.js"></script>
@@ -64,7 +64,8 @@
     <form id="profile-form" class="portal-form">
       <h3>البيانات الأساسية</h3>
       <div class="two-col">
-        <label>الاسم رباعي *<input name="full_name" required maxlength="160" autocomplete="name"></label>
+        <label>الاسم رباعي بالعربية *<input name="full_name_ar" required maxlength="160" autocomplete="name" dir="rtl" placeholder="مثال: شهاب إبراهيم سيد أحمد"></label>
+        <label>الاسم رباعي بالإنجليزية (كما سيظهر في الشهادة) *<input name="full_name" required maxlength="160" autocomplete="name" dir="ltr" placeholder="e.g. Shehab Ibrahim Sayed Ahmed"></label>
         <label>البريد الإلكتروني<input id="profile-email" disabled></label>
         <label>رقم الهاتف الأساسي (واتساب) *<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="30" placeholder="01xxxxxxxxx"></label>
         <label>رقم هاتف بديل<input name="alt_phone" inputmode="tel" maxlength="30"></label>
@@ -169,15 +170,16 @@
   document.getElementById("welcome").textContent = "أهلًا، " + name;
 
   // Full student profile
-  const profileFields=["full_name","phone","country","alt_phone","governorate","city","birth_date","gender","education_level","institution","faculty_specialization","study_year_or_graduation_year","current_status","current_job","linkedin_url","github_url","portfolio_url","interest_type","interest_areas","preferred_committee","experience_level","referral_source","skills","languages","learning_notes"];
+  const profileFields=["full_name_ar","full_name","phone","country","alt_phone","governorate","city","birth_date","gender","education_level","institution","faculty_specialization","study_year_or_graduation_year","current_status","current_job","linkedin_url","github_url","portfolio_url","interest_type","interest_areas","preferred_committee","experience_level","referral_source","skills","languages","learning_notes"];
   const requiredProfileFields=["full_name","phone","country","governorate","city","education_level","current_status","interest_type"];
+  let arabicNameColumnKnown=false; // يُعرف بعد أول قراءة/حفظ ناجح لعمود full_name_ar
   const profileForm=document.getElementById("profile-form");
   document.getElementById("profile-email").value=user.email||"";
   let savedProfile={};
   function profileCompletion(data){const filled=profileFields.filter(f=>String(data?.[f]||"").trim()).length+(data?.contact_consent?1:0);return Math.round(filled/(profileFields.length+1)*100)}
-  function renderProfileCompletion(data){const pct=profileCompletion(data);document.getElementById("profile-completion").textContent="اكتمال الملف: "+pct+"٪";document.getElementById("profile-progress").style.width=pct+"%";const complete=requiredProfileFields.every(f=>String(data?.[f]||"").trim());document.getElementById("profile-form-title").textContent=complete?"بياناتي الشخصية":"أكمل بياناتك أولًا";return complete}
+  function renderProfileCompletion(data){const pct=profileCompletion(data);document.getElementById("profile-completion").textContent="اكتمال الملف: "+pct+"٪";document.getElementById("profile-progress").style.width=pct+"%";const complete=isProfileComplete(data);document.getElementById("profile-form-title").textContent=complete?"بياناتي الشخصية":"أكمل بياناتك أولًا";return complete}
   let profileEditOpen=false;
-  function isProfileComplete(data){return requiredProfileFields.every(f=>String(data?.[f]||"").trim())}
+  function isProfileComplete(data){return requiredProfileFields.every(f=>String(data?.[f]||"").trim())&&(!arabicNameColumnKnown||String(data?.full_name_ar||"").trim())}
   function applyProfileGate(){
     const complete=isProfileComplete(savedProfile);
     window.NGD_PROFILE_COMPLETE=complete;
@@ -190,13 +192,22 @@
     return complete;
   }
   window.NGD_TOGGLE_PROFILE_EDIT=()=>{profileEditOpen=!profileEditOpen;applyProfileGate();if(profileEditOpen)document.getElementById("profile-form-section").scrollIntoView({behavior:"smooth"})};
-  function fillProfileForm(data){savedProfile=data||{};profileFields.forEach(f=>{if(profileForm.elements[f])profileForm.elements[f].value=savedProfile[f]||""});profileForm.elements.contact_consent.checked=Boolean(savedProfile.contact_consent);[["country","country_other"],["governorate","governorate_other"],["institution","institution_other"],["faculty_specialization","faculty_other"]].forEach(([f,o])=>{const v=savedProfile[f]||"";if(v&&![...profileForm.elements[f].options].some(x=>x.value===v)){profileForm.elements[f].value="أخرى";profileForm.elements[o].value=v}});syncOtherFields();if(!profileForm.elements.full_name.value)profileForm.elements.full_name.value=name;renderProfileCompletion(savedProfile);applyProfileGate()}
+  function fillProfileForm(data){savedProfile=data||{};
+    if(data&&Object.prototype.hasOwnProperty.call(data,"full_name_ar"))arabicNameColumnKnown=true;
+    if(!savedProfile.full_name_ar){try{savedProfile.full_name_ar=localStorage.getItem("ngd-name-ar-"+user.id)||""}catch(_){}}profileFields.forEach(f=>{if(profileForm.elements[f])profileForm.elements[f].value=savedProfile[f]||""});profileForm.elements.contact_consent.checked=Boolean(savedProfile.contact_consent);[["country","country_other"],["governorate","governorate_other"],["institution","institution_other"],["faculty_specialization","faculty_other"]].forEach(([f,o])=>{const v=savedProfile[f]||"";if(v&&![...profileForm.elements[f].options].some(x=>x.value===v)){profileForm.elements[f].value="أخرى";profileForm.elements[o].value=v}});syncOtherFields();if(!profileForm.elements.full_name.value)profileForm.elements.full_name.value=name;renderProfileCompletion(savedProfile);applyProfileGate()}
   const profileRes=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
   if(profileRes.error){showMessage("تعذر تحميل بيانات ملفك الشخصي. حاول تحديث الصفحة.","error");fillProfileForm({})}else fillProfileForm(profileRes.data||{});
   function syncOtherFields(){[["country","country-other-wrap"],["governorate","governorate-other-wrap"],["institution","institution-other-wrap"],["faculty_specialization","faculty-other-wrap"]].forEach(([f,id])=>document.getElementById(id).classList.toggle("hidden",profileForm.elements[f].value!=="أخرى"))}
   profileForm.addEventListener("change",syncOtherFields);syncOtherFields();
   profileForm.addEventListener("input",()=>{const vals=Object.fromEntries(new FormData(profileForm).entries());vals.contact_consent=profileForm.elements.contact_consent.checked;renderProfileCompletion(vals)});
-  profileForm.addEventListener("submit",async event=>{event.preventDefault();const vals=Object.fromEntries(new FormData(profileForm).entries());const payload={id:user.id,contact_consent:profileForm.elements.contact_consent.checked,updated_at:new Date().toISOString()};profileFields.forEach(f=>payload[f]=String(vals[f]||"").trim()||null);[["country","country_other"],["governorate","governorate_other"],["institution","institution_other"],["faculty_specialization","faculty_other"]].forEach(([f,o])=>{if(payload[f]==="أخرى")payload[f]=String(vals[o]||"").trim()||"أخرى"});if(!/^\+?[0-9\s-]{10,18}$/.test(payload.phone||"")){document.getElementById("profile-form-status").textContent="اكتب رقم هاتف صحيحًا.";return}payload.profile_completed_at=requiredProfileFields.every(f=>payload[f])?new Date().toISOString():null;const btn=profileForm.querySelector('button[type="submit"]');btn.disabled=true;const {data,error}=await db.from("profiles").upsert(payload,{onConflict:"id"}).select("*").single();btn.disabled=false;if(error){document.getElementById("profile-form-status").textContent="تعذر حفظ البيانات. حاول مرة أخرى.";return}profileEditOpen=false;fillProfileForm(data);document.getElementById("profile-form-status").textContent="تم حفظ بياناتك بنجاح.";showMessage(isProfileComplete(data)?"اكتمل ملفك الشخصي، وفتحت لك كورساتك.":"تم حفظ بياناتك. أكمل الحقول الإلزامية لفتح الكورسات.","success");if(isProfileComplete(data))document.getElementById("recorded-course-app").scrollIntoView({behavior:"smooth"})});
+  profileForm.addEventListener("submit",async event=>{event.preventDefault();const vals=Object.fromEntries(new FormData(profileForm).entries());const payload={id:user.id,contact_consent:profileForm.elements.contact_consent.checked,updated_at:new Date().toISOString()};profileFields.forEach(f=>payload[f]=String(vals[f]||"").trim()||null);[["country","country_other"],["governorate","governorate_other"],["institution","institution_other"],["faculty_specialization","faculty_other"]].forEach(([f,o])=>{if(payload[f]==="أخرى")payload[f]=String(vals[o]||"").trim()||"أخرى"});if(!/^\+?[0-9\s-]{10,18}$/.test(payload.phone||"")){document.getElementById("profile-form-status").textContent="اكتب رقم هاتف صحيحًا.";return}payload.profile_completed_at=requiredProfileFields.every(f=>payload[f])?new Date().toISOString():null;const btn=profileForm.querySelector('button[type="submit"]');btn.disabled=true;let {data,error}=await db.from("profiles").upsert(payload,{onConflict:"id"}).select("*").single();
+    if(error&&/full_name_ar/.test(error.message||"")){ // العمود لم يُنشأ بعد: نحفظ بدونه ونحتفظ بالاسم العربي محليًا
+      try{localStorage.setItem("ngd-name-ar-"+user.id,payload.full_name_ar||"")}catch(_){}
+      const retry={...payload};delete retry.full_name_ar;
+      ({data,error}=await db.from("profiles").upsert(retry,{onConflict:"id"}).select("*").single());
+      if(!error&&data)data={...data,full_name_ar:payload.full_name_ar};
+    } else if(!error){arabicNameColumnKnown=true;try{localStorage.removeItem("ngd-name-ar-"+user.id)}catch(_){}}
+    btn.disabled=false;if(error){document.getElementById("profile-form-status").textContent="تعذر حفظ البيانات. حاول مرة أخرى.";return}profileEditOpen=false;fillProfileForm(data);document.getElementById("profile-form-status").textContent="تم حفظ بياناتك بنجاح.";showMessage(isProfileComplete(data)?"اكتمل ملفك الشخصي، وفتحت لك كورساتك.":"تم حفظ بياناتك. أكمل الحقول الإلزامية لفتح الكورسات.","success");if(isProfileComplete(data))document.getElementById("recorded-course-app").scrollIntoView({behavior:"smooth"})});
 
   document.getElementById("logout").addEventListener(
     "click",
@@ -372,6 +383,6 @@
 <script src="config/recorded-courses.js?v=20261221-security"></script>
 <script src="assets/qrcode.min.js"></script>
 <script src="assets/certificate.js"></script>
-<script src="assets/recorded-course.js?v=20261221-security"></script>
-<script src="assets/i18n.js?v=20261221-security" defer></script><script src="assets/pwa.js" defer></script><script src="config/site-config.js"></script><script src="assets/ai-assistant.js?v=20261220-nochips" defer></script></body>
+<script src="assets/recorded-course.js?v=20261222-student-exp"></script>
+<script src="assets/i18n.js?v=20261222-student-exp" defer></script><script src="assets/pwa.js" defer></script><script src="config/site-config.js"></script><script src="assets/ai-assistant.js?v=20261220-nochips" defer></script></body>
 </html>

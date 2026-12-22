@@ -37,7 +37,28 @@
     }catch(_){ return null; }
   }
   const answersOf=(form,questions)=>{const fd=new FormData(form);const o={};questions.forEach(q=>{o[q.id]=Number(fd.get(q.id))});return o};
-  function lessonState(id){state.lessons ||= {}; state.lessons[id] ||= {max:0,completed:false}; return state.lessons[id]}
+  function lessonState(id){state.lessons ||= {}; state.lessons[id] ||= {max:0,completed:false,ranges:[]}; return state.lessons[id]}
+  // قياس مشاهدة فعلي: مجموع المقاطع التي شُغّلت فعلًا (ranges مدمجة)،
+  // فالسحب للأمام أو إعادة نفس المقطع لا يحتسب مشاهدة جديدة.
+  function coveredSeconds(ls){
+    const rs=(ls.ranges||[]).filter(r=>Array.isArray(r)&&r[1]>r[0]).slice().sort((a,b)=>a[0]-b[0]);
+    let total=0,cs=null,ce=null;
+    for(const [a,b] of rs){ if(cs===null){cs=a;ce=b} else if(a<=ce+0.5){ce=Math.max(ce,b)} else {total+=ce-cs;cs=a;ce=b} }
+    if(cs!==null)total+=ce-cs;
+    return total;
+  }
+  function addRange(ls,a,b){
+    if(!(b>a))return;
+    ls.ranges=(ls.ranges||[]).concat([[a,b]]).sort((x,y)=>x[0]-y[0]);
+    const merged=[]; for(const r of ls.ranges){const last=merged[merged.length-1];
+      if(last&&r[0]<=last[1]+0.5)last[1]=Math.max(last[1],r[1]); else merged.push([r[0],r[1]]);}
+    ls.ranges=merged.slice(-400);
+  }
+  function watchedPercent(l){
+    const ls=lessonState(l.id);
+    if(ls.completed||ls.watched)return 100;
+    return Math.min(100,Math.round(coveredSeconds(ls)/l.durationSeconds*100));
+  }
   function watched(l){const s=lessonState(l.id);return Boolean(s.completed||s.watched)}
   function quizPassed(l){return Boolean(lessonState(l.id).quizPassed)}
   function allDone(){return course.lessons.every(l=>quizPassed(l))}
@@ -51,7 +72,7 @@
   function statusFor(c, st, p){
     if(st.certificate) return 'الشهادة جاهزة';
     if(p.total && p.done===p.total) return 'جاهز للامتحان النهائي';
-    const started=p.done>0 || (st.attempts||0)>0 || Object.values(st.lessons||{}).some(l=>l&&(l.max||l.watched||l.completed||l.quizAttempts));
+    const started=p.done>0 || (st.attempts||0)>0 || Object.values(st.lessons||{}).some(l=>l&&(l.max||l.watched||l.completed||l.quizAttempts||(l.ranges&&l.ranges.length)));
     return started?'قيد التقدم':'لم يبدأ بعد';
   }
   function totalDuration(c){return c.lessons.reduce((a,l)=>a+(l.durationSeconds||0),0)}
@@ -281,8 +302,8 @@
           <p>${esc(course.description)}</p>
           <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة إكمال الكورس"><div style="width:${p.percent}%"></div></div>
           <p class="rc-progress-label">أنجزت ${p.done} من ${p.total} دروس باختباراتها · ${p.percent}٪</p>
-          <p class="muted small">خطوات كل درس: شاهد 90٪ على الأقل من المحاضرة، ثم اجتز اختباره القصير (5 أسئلة، والنجاح من 60٪، والإعادة متاحة) ليُفتح الدرس التالي. تقدمك محفوظ على هذا الجهاز في النسخة التجريبية.</p>
-          <div class="rc-lessons">${course.lessons.map((l,i)=>{const s=lessonState(l.id);const watchedPct=Math.min(100,Math.round((s.max||0)/l.durationSeconds*100));const unlocked=lessonUnlocked(i);const status=quizPassed(l)?'اجتزت اختبار الدرس':watched(l)?'شاهدت الدرس — اختبار الدرس مفتوح':watchedPct?'قيد المشاهدة':unlocked?'لم يبدأ':'مقفل حتى اجتياز الدرس السابق';return `<div class="rc-lesson ${quizPassed(l)?'done':''} ${unlocked?'':'locked'}"><div class="rc-lesson-main"><strong>الدرس ${i+1}: ${esc(l.title)}</strong><div class="rc-lesson-meta">المدة ${fmt(l.durationSeconds)} · شاهدت ${watchedPct}٪${s.quizScore!=null?` · آخر نتيجة في اختبار الدرس: ${s.quizScore}٪`:''}</div><span class="rc-lesson-status">${status}</span></div><div class="lesson-actions">${unlocked?`<button class="btn ${watched(l)?'secondary':''}" data-lesson="${l.id}">${watched(l)?'إعادة المشاهدة':watchedPct?'متابعة الدرس':'تشغيل الدرس'}</button>`:`<button class="btn secondary" disabled aria-disabled="true">مقفل</button>`}${watched(l)&&!quizPassed(l)?`<button class="btn" data-quiz="${l.id}">بدء اختبار الدرس</button>`:''}${quizPassed(l)?`<button class="btn secondary" data-quiz="${l.id}">إعادة اختبار الدرس</button>`:''}</div></div>`}).join('')}</div>
+          <p class="muted small">خطوات كل درس: شاهد 90٪ على الأقل من المحاضرة، ثم اجتز اختباره القصير (5 أسئلة، والنجاح من 60٪، والإعادة متاحة) ليُفتح الدرس التالي. تقدمك وشهاداتك محفوظة على حسابك وتُسترجع عند دخولك من أي جهاز، والمشاهدة تُحسب بزمن التشغيل الفعلي فالسحب للأمام لا يحتسب.</p>
+          <div class="rc-lessons">${course.lessons.map((l,i)=>{const s=lessonState(l.id);const watchedPct=watchedPercent(l);const unlocked=lessonUnlocked(i);const status=quizPassed(l)?'اجتزت اختبار الدرس':watched(l)?'شاهدت الدرس — اختبار الدرس مفتوح':watchedPct?'قيد المشاهدة':unlocked?'لم يبدأ':'مقفل حتى اجتياز الدرس السابق';return `<div class="rc-lesson ${quizPassed(l)?'done':''} ${unlocked?'':'locked'}"><div class="rc-lesson-main"><strong>الدرس ${i+1}: ${esc(l.title)}</strong><div class="rc-lesson-meta">المدة ${fmt(l.durationSeconds)} · شاهدت ${watchedPct}٪${s.quizScore!=null?` · آخر نتيجة في اختبار الدرس: ${s.quizScore}٪`:''}</div><span class="rc-lesson-status">${status}</span></div><div class="lesson-actions">${unlocked?`<button class="btn ${watched(l)?'secondary':''}" data-lesson="${l.id}">${watched(l)?'إعادة المشاهدة':watchedPct?'متابعة الدرس':'تشغيل الدرس'}</button>`:`<button class="btn secondary" disabled aria-disabled="true">مقفل</button>`}${watched(l)&&!quizPassed(l)?`<button class="btn" data-quiz="${l.id}">بدء اختبار الدرس</button>`:''}${quizPassed(l)?`<button class="btn secondary" data-quiz="${l.id}">إعادة اختبار الدرس</button>`:''}</div></div>`}).join('')}</div>
           <div id="rc-quiz-area"></div>
           <div id="rc-player-wrap"></div>
           <section class="exam-section" aria-label="الامتحان النهائي">
@@ -307,22 +328,35 @@
     if(left<=0) return `<p class="status error">انتهت محاولات الامتحان في نسخة التجربة. تواصل مع إدارة الأكاديمية.</p>`;
     return `<button class="btn" id="rc-start-exam">بدء الامتحان النهائي</button> <span class="muted small">المحاولات المتبقية: ${left}</span>${state.lastScore!=null?`<p class="muted">آخر نتيجة حصلت عليها: ${state.lastScore}٪</p>`:''}`;
   }
+  let lastPos=null,lastTickAt=null;
   function play(lesson){
-    currentLesson=lesson;
+    currentLesson=lesson; lastPos=null; lastTickAt=null;
     const wrap=document.getElementById('rc-player-wrap');
     wrap.className='rc-player-wrap'; wrap.innerHTML=`<h3>${esc(lesson.title)}</h3><div id="rc-player" class="rc-player"></div><p class="muted small rc-watch-status" id="rc-watch-status">جارٍ تجهيز مشغل الفيديو…</p>`;
-    const create=()=>{player=new YT.Player('rc-player',{videoId:lesson.youtubeId,playerVars:{rel:0,modestbranding:1,start:Math.floor(lessonState(lesson.id).max||0)},events:{onReady:()=>{document.getElementById('rc-watch-status').textContent='شغّل الفيديو؛ سيُحفظ تقدمك تلقائيًا.';clearInterval(timer);timer=setInterval(track,3000)},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)track(true)}}})};
-    if(window.YT?.Player) create(); else {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);window.onYouTubeIframeAPIReady=create}
+    const create=()=>{player=new YT.Player('rc-player',{videoId:lesson.youtubeId,playerVars:{rel:0,modestbranding:1,start:Math.floor(lessonState(lesson.id).max||0)},events:{onReady:()=>{document.getElementById('rc-watch-status').textContent='شغّل الفيديو؛ تُحسب مشاهدتك بزمن التشغيل الفعلي وتُحفظ تلقائيًا.';clearInterval(timer);timer=setInterval(track,1000)},onStateChange:e=>{lastPos=null;lastTickAt=null;if(e.data===YT.PlayerState.ENDED)track(true)}}})};
+    if(window.YT?.Player) create(); else {const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);window.onYouTubeIframeAPIReady=create}
     wrap.scrollIntoView({behavior:'smooth'});
   }
   function track(ended=false){
     if(!player?.getCurrentTime||!currentLesson)return;
+    const now=Date.now();
     const pos=ended?currentLesson.durationSeconds:player.getCurrentTime();
-    const s=lessonState(currentLesson.id); s.max=Math.max(s.max||0,pos);
-    const wasWatched=Boolean(s.completed||s.watched); if(s.max/currentLesson.durationSeconds>=.9){s.completed=true;s.watched=true}
+    const playing=ended||(player.getPlayerState&&player.getPlayerState()===1);
+    const rate=(player.getPlaybackRate&&player.getPlaybackRate())||1;
+    const s=lessonState(currentLesson.id);
+    if(playing&&lastPos!==null&&lastTickAt!==null){
+      const elapsed=(now-lastTickAt)/1000, delta=pos-lastPos;
+      // مقطع حقيقي فقط: تقدم صغير متناسب مع زمن التشغيل وسرعته.
+      // السحب للأمام (قفزة كبيرة) أو الرجوع لا يضيف مشاهدة.
+      if(delta>0&&delta<=elapsed*rate+1.5)addRange(s,lastPos,pos);
+    }
+    lastPos=pos; lastTickAt=now;
+    s.max=Math.max(s.max||0,pos);
+    const wasWatched=Boolean(s.completed||s.watched);
+    if(coveredSeconds(s)/currentLesson.durationSeconds>=.9){s.completed=true;s.watched=true}
     save();
     const el=document.getElementById('rc-watch-status');
-    if(el)el.textContent=(s.completed||s.watched)?'اكتملت مشاهدة الدرس، وأصبح اختباره متاحًا في قائمة الدروس.':`شاهدت ${Math.round(s.max/currentLesson.durationSeconds*100)}٪ من الدرس — يُفتح الاختبار عند مشاهدة 90٪.`;
+    if(el)el.textContent=(s.completed||s.watched)?'اكتملت مشاهدة الدرس، وأصبح اختباره متاحًا في قائمة الدروس.':`شاهدت فعليًا ${watchedPercent(currentLesson)}٪ من الدرس — يُفتح الاختبار عند مشاهدة 90٪ فعليًا، والسحب للأمام لا يحتسب.`;
     if(!wasWatched && s.watched && view==='course') render();
   }
   function renderLessonQuiz(lesson){
@@ -334,7 +368,8 @@
       e.preventDefault();
       const btn=e.target.querySelector('button[type="submit"],button:not([type])');
       if(btn)btn.disabled=true;
-      const server=await serverGrade('grade_lesson_quiz',{p_course_id:course.id,p_lesson_id:lesson.id,p_answers:answersOf(e.target,quiz.questions)});
+      const myAnswers=answersOf(e.target,quiz.questions);
+      const server=await serverGrade('grade_lesson_quiz',{p_course_id:course.id,p_lesson_id:lesson.id,p_answers:myAnswers});
       if(btn)btn.disabled=false;
       if(!server||typeof server.score!=='number'){
         document.getElementById('rc-lesson-quiz-result').innerHTML=`<p class="status error" role="alert">${SERVER_ERROR}</p>`;
@@ -345,7 +380,12 @@
       const s=lessonState(lesson.id); s.quizAttempts=(s.quizAttempts||0)+1; s.quizScore=score;
       if(score>=quiz.passPercent)s.quizPassed=true;
       save();
-      if(s.quizPassed){notice=`أحسنت، اجتزت اختبار «${lesson.title}» بنتيجة ${score}٪.`;render();}
+      if(score>=quiz.passPercent){
+        notice=`أحسنت، اجتزت اختبار «${lesson.title}» بنتيجة ${score}٪.`;
+        const detailsHtml=mistakesHtml(lesson,myAnswers,server.details);
+        render();
+        if(detailsHtml){const area=document.getElementById('rc-quiz-area');if(area)area.innerHTML=detailsHtml;}
+      }
       else document.getElementById('rc-lesson-quiz-result').innerHTML=`<p class="status error">نتيجتك ${score}٪ (${correct} من 5)، وهي أقل من حد النجاح. راجع الدرس ثم حاول مرة أخرى — الإعادة متاحة.</p>`;
     };
   }
@@ -377,7 +417,18 @@
     };
   }
   function questionHtml(q,i){
-    return `<fieldset class="rc-exam-q"><legend>السؤال ${i+1}: ${esc(q.text)}</legend>${q.options.map((o,j)=>`<label class="rc-option"><input type="radio" name="${q.id}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
+    // خلط ترتيب الاختيارات عند العرض؛ القيمة تبقى المؤشر الأصلي فيبقى التصحيح الخادمي صحيحًا.
+    const opts=shuffled(q.options.map((o,j)=>({o,j})));
+    return `<fieldset class="rc-exam-q"><legend>السؤال ${i+1}: ${esc(q.text)}</legend>${opts.map(({o,j})=>`<label class="rc-option"><input type="radio" name="${q.id}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
+  }
+  function mistakesHtml(lesson,answers,details){
+    if(!Array.isArray(details))return '';
+    const wrong=details.filter(d=>d&&d.is_correct===false);
+    if(!wrong.length)return '<p class="status success">إجاباتك كلها صحيحة في هذا الاختبار.</p>';
+    const byId={}; lesson.quiz.questions.forEach(q=>byId[q.id]=q);
+    return `<section class="rc-mistakes" aria-label="مواضع الخطأ"><h4>راجع مواضع خطئك</h4>${wrong.map(d=>{const q=byId[d.question_id];if(!q)return '';
+      const your=q.options[d.your_index], right=q.options[d.correct_index];
+      return `<div class="rc-mistake"><p><strong>${esc(q.text)}</strong></p><p>إجابتك: ${esc(your??'—')}</p><p>الإجابة الصحيحة: ${esc(right??'—')}</p></div>`}).join('')}</section>`;
   }
   function verifyUrl(c){const u=new URL('certificate-verify.html',location.href);u.searchParams.set('serial',c.serial);return u.href}
   function celebrateCertificate(){
@@ -457,6 +508,48 @@
       if(loading)loading.textContent='تعذرت معاينة الشهادة هنا، لكن يمكنك تنزيلها من الأزرار التالية.';
     }
   }
+
+  // استرجاع التقدم والشهادات من الخادم ودمجها مع المحلي: تغيير الجهاز أو
+  // مسح المتصفح لا يضيع اجتياز الدروس أو المحاولات أو الشهادات.
+  async function restoreFromServer(){
+    try{
+      const [attRes,certRes]=await Promise.all([
+        db.from('ngd_exam_attempts').select('course_id,scope,lesson_id,score,passed,created_at').order('created_at',{ascending:true}),
+        db.from('ngd_certificates').select('serial,course_id,course_title,student_name,score,issued_at')
+      ]);
+      const attempts=attRes.data||[], certs=certRes.data||[];
+      for(const c of courses){
+        const st=stateFor(c); let changed=false;
+        const mine=attempts.filter(a=>a.course_id===c.id);
+        for(const a of mine){
+          if(a.scope==='lesson'&&a.lesson_id){
+            st.lessons||={}; const ls=st.lessons[a.lesson_id]||(st.lessons[a.lesson_id]={max:0,completed:false,ranges:[]});
+            ls.quizAttempts=Math.max(ls.quizAttempts||0,mine.filter(x=>x.scope==='lesson'&&x.lesson_id===a.lesson_id).length);
+            ls.quizScore=a.score; ls.watched=true; ls.completed=true; // محاولة مسجلة تعني أن الدرس شُوهِد
+            // الأحدث أخيرًا بسبب الترتيب التصاعدي
+            if(a.passed){ls.quizPassed=true;ls.watched=true;ls.completed=true;}
+            changed=true;
+          }
+        }
+        const finals=mine.filter(a=>a.scope==='final');
+        if(finals.length){
+          st.attempts=Math.max(st.attempts||0,finals.length);
+          st.lastScore=finals[finals.length-1].score;
+          changed=true;
+        }
+        const cert=certs.find(x=>x.course_id===c.id);
+        if(cert){
+          st.certificate={name:cert.student_name||profileName||user.email,course:cert.course_title||c.title,
+            date:String(cert.issued_at||'').slice(0,10),score:cert.score,serial:cert.serial};
+          // الشهادة تعني اجتياز كل الدروس والنهائي خادميًا.
+          c.lessons.forEach(l=>{st.lessons||={};const ls=st.lessons[l.id]||(st.lessons[l.id]={max:0,completed:false,ranges:[]});
+            ls.quizPassed=true;ls.watched=true;ls.completed=true;});
+          changed=true;
+        }
+        if(changed){try{localStorage.setItem(keyFor(c),JSON.stringify(st))}catch(_){}}
+      }
+    }catch(_){/* الخادم غير متاح: نكمل بالتقدم المحلي دون كسر الصفحة */}
+  }
   document.addEventListener('ngd:profile-status', e=>{
     profileComplete=Boolean(e.detail?.complete);
     profileName=e.detail?.profile?.full_name||profileName;
@@ -469,6 +562,7 @@
     profileComplete=typeof window.NGD_PROFILE_COMPLETE==='boolean'
       ? window.NGD_PROFILE_COMPLETE
       : requiredProfileFields.every(f=>String(profile?.[f]||'').trim());
+    await restoreFromServer();
     render();
     // رابط مباشر من بحث الرئيسية: student.html?course=<id>&lesson=<id>
     try{
