@@ -26,19 +26,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/home.css?v=20261223-hero-v14">
+  <link rel="stylesheet" href="assets/home.css?v=20261223-hero-v15">
   <style>
     body { background-color: #F9F7F1; color: #092342; }
     .gold-border-subtle { border-color: rgba(180, 143, 76, 0.2); }
-    section[id] { scroll-margin-top: 132px; }
+    section[id] { scroll-margin-top: 96px; }
   </style>
 <style>.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;padding:10px 16px;border-radius:8px;background:#B48F4C;color:#092342;font-weight:700;text-decoration:none}.skip-link:focus{top:12px}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#092342"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"></head>
 <body class="font-sans antialiased text-[#092342] bg-[#F9F7F1] flex flex-col min-h-screen"><a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
-  <!-- ================= HEADER & HERO (v14) ================= -->
-  <div class="ngd-stage" id="top">
-  <header class="ngd-topbar">
+  <!-- ================= HEADER & HERO (v15) ================= -->
+  <header class="ngd-topbar" id="top">
     <div class="ngd-bar">
+      <a class="ngd-brand" href="index.html" aria-label="NGD Academy - الصفحة الرئيسية"><span class="ngd-brand-mark">NGD</span><span>NGD ACADEMY<small>Next Generation Developers</small></span></a>
       <nav class="ngd-nav" aria-label="التنقل الرئيسي">
         <a href="#about">عن الأكاديمية</a>
         <a href="#founder">كلمة المؤسس</a>
@@ -47,10 +47,12 @@
         <a href="#volunteer">التطوع</a>
         <a href="#contact-links">تواصل معنا</a>
       </nav>
-      <a class="ngd-portal-btn" href="login.html">بوابة الطلاب</a>
-      <button id="mobile-toggle" class="ngd-menu-btn" type="button" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
-      </button>
+      <div class="ngd-actions">
+        <a class="ngd-portal-btn" href="login.html">بوابة الطلاب</a>
+        <button id="mobile-toggle" class="ngd-menu-btn" type="button" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
     </div>
     <div id="mobile-menu" class="ngd-mobile-menu hidden">
       <a href="#about">عن الأكاديمية</a>
@@ -59,8 +61,10 @@
       <a href="events.html">الفعاليات</a>
       <a href="#volunteer">التطوع</a>
       <a href="#contact-links">تواصل معنا</a>
+      <a class="ngd-mobile-cta" href="login.html">بوابة الطلاب</a>
     </div>
   </header>
+  <div class="ngd-stage">
 
   <section class="ngd-hero" aria-label="NGD Academy">
     <div class="ngd-hero-copy">
