@@ -26,114 +26,62 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/home.css?v=20261223-group2">
+  <link rel="stylesheet" href="assets/home.css?v=20261223-hero-v14">
   <style>
     body { background-color: #F9F7F1; color: #092342; }
     .gold-border-subtle { border-color: rgba(180, 143, 76, 0.2); }
-    section[id] { scroll-margin-top: 96px; }
+    section[id] { scroll-margin-top: 132px; }
   </style>
 <style>.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;padding:10px 16px;border-radius:8px;background:#B48F4C;color:#092342;font-weight:700;text-decoration:none}.skip-link:focus{top:12px}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#092342"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"></head>
 <body class="font-sans antialiased text-[#092342] bg-[#F9F7F1] flex flex-col min-h-screen"><a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
-  <!-- ================= HEADER & NAVIGATION ================= -->
-  <header class="sticky top-0 z-50 bg-[#092342] text-white border-b border-white/10 transition-all">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo / Name -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded bg-[#B48F4C] text-[#092342] flex items-center justify-center font-bold text-lg tracking-wider">
-          NGD
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-tight leading-tight">NGD ACADEMY</span>
-          <span class="text-[13px] text-[#C3CEDA] tracking-wider uppercase font-medium">Next Generation Developers</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-gray-300" aria-label="التنقل الرئيسي">
-        <a href="#about" class="hover:text-[#B48F4C] transition">عن الأكاديمية</a>
-        <a href="#founder" class="hover:text-[#B48F4C] transition">كلمة المؤسس</a>
-        <a href="#programs" class="hover:text-[#B48F4C] transition">البرامج</a>
-        
-        <a href="events.html" class="hover:text-[#B48F4C] transition">الفعاليات</a>
-        <a href="#volunteer" class="hover:text-[#B48F4C] transition">التطوع</a>
-        <a href="#contact-links" class="hover:text-[#B48F4C] transition">تواصل معنا</a>
+  <!-- ================= HEADER & HERO (v14) ================= -->
+  <div class="ngd-stage" id="top">
+  <header class="ngd-topbar">
+    <div class="ngd-bar">
+      <nav class="ngd-nav" aria-label="التنقل الرئيسي">
+        <a href="#about">عن الأكاديمية</a>
+        <a href="#founder">كلمة المؤسس</a>
+        <a href="#programs">البرامج</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="#volunteer">التطوع</a>
+        <a href="#contact-links">تواصل معنا</a>
       </nav>
-
-      <!-- CTA Button -->
-      <div class="hidden lg:flex items-center gap-3">
-        <a href="login.html" class="px-4 py-2.5 rounded text-[13px] font-semibold border border-white/25 text-white hover:border-[#B48F4C] hover:text-[#B48F4C] transition">
-          بوابة الطلاب
-        </a>
-        <a href="#programs" class="px-5 py-2.5 rounded text-[13px] font-semibold uppercase tracking-wider bg-[#B48F4C] text-[#092342] hover:bg-[#86682F] transition shadow-sm">
-          استكشف البرامج
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
+      <a class="ngd-portal-btn" href="login.html">بوابة الطلاب</a>
+      <button id="mobile-toggle" class="ngd-menu-btn" type="button" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
       </button>
     </div>
-
-    <!-- Mobile Nav Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden px-6 pt-2 pb-6 bg-[#092342] border-t border-white/10 space-y-3 text-[15px]">
-      <a href="#about" class="block py-2 text-gray-300 hover:text-[#B48F4C]">عن الأكاديمية</a>
-      <a href="#founder" class="block py-2 text-gray-300 hover:text-[#B48F4C]">كلمة المؤسس</a>
-      <a href="#programs" class="block py-2 text-gray-300 hover:text-[#B48F4C]">البرامج</a>
-      
-      <a href="events.html" class="block py-2 text-gray-300 hover:text-[#B48F4C]">الفعاليات</a>
-      <a href="#volunteer" class="block py-2 text-gray-300 hover:text-[#B48F4C]">التطوع</a>
-      <a href="#contact-links" class="block py-2 text-gray-300 hover:text-[#B48F4C]">تواصل معنا</a>
-      <a href="login.html" class="block mt-4 text-center px-4 py-2.5 border border-[#B48F4C] text-[#B48F4C] font-semibold rounded text-[13px]">بوابة الطلاب</a>
-      <a href="#programs" class="block text-center px-4 py-2.5 bg-[#B48F4C] text-[#092342] font-semibold rounded text-[13px]">استكشف البرامج</a>
+    <div id="mobile-menu" class="ngd-mobile-menu hidden">
+      <a href="#about">عن الأكاديمية</a>
+      <a href="#founder">كلمة المؤسس</a>
+      <a href="#programs">البرامج</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="#volunteer">التطوع</a>
+      <a href="#contact-links">تواصل معنا</a>
     </div>
   </header>
 
-  <main id="main-content" class="flex-grow">
-<section class="relative bg-[#092342] text-white py-24 md:py-32 overflow-hidden border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-[#B48F4C]/40 bg-[#B48F4C]/10 text-[#B48F4C] text-[13px] font-semibold tracking-widest uppercase">
-            أكاديمية تعليمية تطوعية مجانية
-          </div>
-          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-            خطوتك القادمة <br><span class="text-[#B48F4C]">تبدأ من هنا.</span>
-          </h1>
-          <p class="text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-xl">
-            أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي يعمل عبر الإنترنت في مصر والوطن العربي، لبناء المهارات العملية والاستعداد لسوق العمل منذ انطلاقنا في 10 يوليو 2023.
-          </p>
-          <div class="pt-4 flex flex-wrap gap-4">
-            <a href="#programs" class="px-7 py-3.5 bg-[#B48F4C] text-[#092342] font-semibold rounded text-[15px] hover:bg-[#86682F] transition shadow-md">
-              استكشف البرامج التدريبية
-            </a>
-            <a href="#volunteer" class="px-7 py-3.5 border border-white/20 hover:border-[#B48F4C] text-white hover:text-[#B48F4C] font-medium rounded text-[15px] transition">
-              انضم لفريقنا التطوعي
-            </a>
-          </div>
-        </div>
-
-        <!-- Hero Academy Logo -->
-<div class="lg:col-span-5 relative">
-  <div class="relative rounded border border-white/15 bg-white/5 p-3 shadow-2xl">
-    <div class="aspect-[4/3] rounded bg-[#092342] flex items-center justify-center p-6 border border-white/10 overflow-hidden">
-      <img
-        src="assets/ngd-logo-optimized.svg" width="640" height="427" fetchpriority="high" decoding="async"
-        alt="NGD Academy Logo"
-        class="w-full h-full object-contain"
-        loading="eager"
-      >
-    </div>
-  </div>
-</div>
-
+  <section class="ngd-hero" aria-label="NGD Academy">
+    <div class="ngd-hero-copy">
+      <h1 class="ngd-hero-title">خطوتك القادمة<br><span class="ngd-gold-text">تبدأ من هنا.</span></h1>
+      <p class="ngd-hero-lead">أكاديمية تعليمية تطوعية مجانية ومجتمع شبابي يعمل عبر الإنترنت في مصر والوطن العربي، لبناء المهارات العملية والاستعداد لسوق العمل منذ انطلاقنا في 10 يوليو 2023.</p>
+      <div class="ngd-hero-actions">
+        <a class="ngd-btn ngd-btn-gold" href="#programs">استكشف البرامج التدريبية <span class="ngd-arrow" aria-hidden="true">←</span></a>
+        <a class="ngd-btn ngd-btn-glass" href="#volunteer">انضم لفريقنا التطوعي</a>
       </div>
-    </section>
+    </div>
+    <div class="ngd-logo-zone" id="ngdLogoZone">
+      <div class="ngd-logo-disc" aria-hidden="true"></div>
+      <div class="ngd-logo-3d" id="ngdLogo3d">
+        <img src="assets/ngd-logo-optimized.svg" width="640" height="427" fetchpriority="high" decoding="async" loading="eager" alt="NGD Academy Logo">
+        <div class="ngd-logo-shine" id="ngdLogoShine" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+  </div>
 
+  <main id="main-content" class="flex-grow">
 <section id="about" class="relative overflow-hidden bg-[#F9F7F1] py-20 md:py-24 text-[#092342]">
       <div aria-hidden="true" class="absolute -top-24 -left-24 h-72 w-72 rounded-full border border-[#B48F4C]/20"></div>
       <div aria-hidden="true" class="absolute -bottom-40 -right-16 h-96 w-96 rounded-full border border-[#B48F4C]/15"></div>
@@ -608,6 +556,34 @@
     }
     loadLatestCourses();
   </script>
+  <script>
+  (function(){
+    var stage=document.querySelector('.ngd-stage'),zone=document.getElementById('ngdLogoZone'),
+        logo=document.getElementById('ngdLogo3d'),shine=document.getElementById('ngdLogoShine');
+    if(!stage||!zone||!logo)return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+    var tx=2,ty=-4,cx=2,cy=-4,raf=null;
+    function tick(){
+      cx+=(tx-cx)*.055; cy+=(ty-cy)*.055;
+      logo.style.setProperty('--rx',cx.toFixed(2)+'deg');
+      logo.style.setProperty('--ry',cy.toFixed(2)+'deg');
+      if(shine){shine.style.setProperty('--sx',(38+cy*1.6)+'%');
+                shine.style.setProperty('--sy',(24-cx*1.8)+'%');}
+      if(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(tick);else raf=null;
+    }
+    function go(){if(!raf)raf=requestAnimationFrame(tick);}
+    stage.addEventListener('pointermove',function(e){
+      var r=zone.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))/innerWidth;
+      var dy=(e.clientY-(r.top+r.height/2))/innerHeight;
+      ty=Math.max(-8,Math.min(8,dx*15));
+      tx=Math.max(-5,Math.min(6,-dy*10));
+      go();
+    });
+    stage.addEventListener('pointerleave',function(){tx=2;ty=-4;go();});
+  })();
+  </script>
   <!-- Script for Mobile Menu Toggle -->
   <script>
     const toggleBtn = document.getElementById('mobile-toggle');
@@ -628,5 +604,5 @@
       });
     });
   </script>
-<a id="back-to-top" href="#main-content" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n-loader.js?v=20261222-recorded-cards" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/course-search-index.js?v=20261220-search,assets/course-search.js?v=20261222-readability" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261222-readability" defer></script></body>
+<a id="back-to-top" href="#top" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n-loader.js?v=20261222-recorded-cards" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/course-search-index.js?v=20261220-search,assets/course-search.js?v=20261222-readability" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261222-readability" defer></script></body>
 </html>
