@@ -278,6 +278,9 @@ p,h1,h2,h3,h4,h5,h6,figure,blockquote{margin:0}
    (same spirit/scale as site.css .top on the other pages, so it never
    covers content) + first screen on the page's own type scale
    (h2 48px / body 15-16px / buttons 15px, container 1280px). ===== */
+/* No sideways movement on phones: clip (not hidden) keeps the sticky
+   header working while nothing can push the page left/right. */
+html,body{overflow-x:clip}
 .ngd-topbar{position:sticky;top:0;z-index:50;background:#092342;color:#fff;
   border-bottom:1px solid rgba(255,255,255,.10)}
 .ngd-bar{max-width:1280px;margin:0 auto;min-height:76px;padding:10px 24px;
@@ -359,9 +362,19 @@ html[dir="ltr"] .ngd-btn-gold:hover .ngd-arrow{transform:scaleX(-1) translateX(-
   .ngd-menu-btn{display:inline-flex}
 }
 @media (max-width:900px){
-  .ngd-bar{min-height:68px;padding:8px 20px}
+  /* Original header proportions (pre-v15 / site.css .top): the brand could
+     shrink, the menu was a small icon, and there was no fixed 24px gap —
+     brand + language + menu must fit a 360px phone with room to spare. */
+  .ngd-bar{min-height:68px;padding:8px 16px;gap:12px}
+  .ngd-brand{gap:10px;min-width:0;font-size:15px}
+  .ngd-brand-mark{width:36px;height:36px;font-size:13px;flex:0 0 auto}
   .ngd-brand small{display:none}
-  .ngd-stage{min-height:calc(100svh - 68px);padding:36px 20px 48px;
+  .ngd-actions{gap:8px;flex:0 0 auto}
+  .ngd-bar #ngd-lang-toggle{height:38px;padding:0 11px}
+  .ngd-bar #ngd-lang-toggle + #mobile-toggle{margin-inline-start:0}
+  .ngd-menu-btn{width:40px;height:40px}
+  .ngd-mobile-menu{padding-inline:16px}
+  .ngd-stage{min-height:calc(100svh - 68px);padding:36px 16px 48px;
     background:
       radial-gradient(520px 400px at 50% 22%, rgba(72,128,186,.40), transparent 70%),
       radial-gradient(480px 360px at 50% 104%, rgba(180,143,76,.16), transparent 72%),
@@ -383,4 +396,12 @@ html[dir="ltr"] .ngd-btn-gold:hover .ngd-arrow{transform:scaleX(-1) translateX(-
   .ngd-hero-lead{font-size:15px;line-height:1.85;margin-top:14px}
   .ngd-hero-actions{margin-top:22px}
   .ngd-btn{min-height:50px;padding:13px 22px}
+}
+@media (max-width:380px){
+  .ngd-bar{padding-inline:14px;gap:8px}
+  .ngd-brand{gap:8px;font-size:14px}
+  .ngd-brand-mark{width:34px;height:34px}
+  .ngd-actions{gap:6px}
+  .ngd-bar #ngd-lang-toggle{padding:0 9px;font-size:13px}
+  .ngd-menu-btn{width:38px;height:38px}
 }
