@@ -476,11 +476,28 @@
       <p class="muted small certificate-note">هذه شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية. رمز QR في الشهادة يفتح صفحة التحقق.</p>
     </section>`;
   }
+  // مولّد الشهادة وQR (~74KB) يُحمّلان عند الحاجة فقط (عند إتمام كورس)،
+  // لا مع أول فتح للبوابة.
+  let certLibsPromise=null;
+  function loadCertLibs(){
+    if(window.NGD_CERTIFICATE) return Promise.resolve(true);
+    if(!certLibsPromise){
+      const load=src=>new Promise((resolve,reject)=>{
+        const el=document.createElement('script'); el.src=src;
+        el.onload=resolve; el.onerror=reject; document.head.appendChild(el);
+      });
+      certLibsPromise=load('assets/qrcode.min.js')
+        .then(()=>load('assets/certificate.js'))
+        .then(()=>Boolean(window.NGD_CERTIFICATE))
+        .catch(()=>{certLibsPromise=null;return false;});
+    }
+    return certLibsPromise;
+  }
   async function initCertificate(){
     const status=document.getElementById('rc-cert-status');
     const setBusy=(busy,msg)=>{['rc-download-pdf','rc-download-png'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=busy});if(status)status.textContent=msg||''};
     const download=async kind=>{
-      if(!window.NGD_CERTIFICATE){setBusy(false,'تعذر تحميل مولّد الشهادة. حدّث الصفحة وحاول مرة أخرى.');return}
+      if(!(await loadCertLibs())){setBusy(false,'تعذر تحميل مولّد الشهادة. حدّث الصفحة وحاول مرة أخرى.');return}
       setBusy(true,'جارٍ تجهيز ملف الشهادة…');
       try{
         if(kind==='pdf') await NGD_CERTIFICATE.downloadPdf(state.certificate,verifyUrl(state.certificate));
@@ -498,6 +515,7 @@
     if(pdfBtn)pdfBtn.onclick=()=>download('pdf');
     if(pngBtn)pngBtn.onclick=()=>download('png');
     try{
+      if(!(await loadCertLibs())) throw new Error('cert libs unavailable');
       const canvas=await NGD_CERTIFICATE.render(state.certificate,verifyUrl(state.certificate));
       const img=document.getElementById('rc-cert-preview');
       const loading=document.getElementById('rc-cert-loading');

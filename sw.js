@@ -2,7 +2,7 @@
 // Student/admin/login/certificate pages, config scripts and every
 // cross-origin request (Supabase, YouTube, fonts, APIs) are never
 // intercepted or cached, so no student or admin data is stored here.
-const CACHE = 'ngd-static-v3';
+const CACHE = 'ngd-static-v4';
 const OFFLINE_PAGE = 'offline.html';
 // Public pages and the light core files they need, precached on install
 // so they open offline even if never visited. Heavy files (the 1.5MB
@@ -18,13 +18,16 @@ const PRECACHE = [
   'privacy.html',
   OFFLINE_PAGE,
   'manifest.webmanifest',
-  'assets/site.css?v=20261222-readability',
+  'assets/site.css?v=20261222-recorded-cards',
+  'assets/home.css?v=20261223-group2',
   'assets/site.js',
-  'assets/pwa.js',
-  'assets/i18n-loader.js?v=20261222-group4',
+  'assets/pwa.js?v=20261222-banner-fix',
+  'assets/i18n-loader.js?v=20261222-recorded-cards',
   'assets/lazy-widgets.js?v=20261222-admin-perf',
   'assets/favicon.svg',
   'assets/icons/icon.svg',
+  'assets/icons/icon-192.png',
+  'assets/icons/icon-512.png',
   'assets/icons/facebook.svg',
   'assets/icons/facebook-group.svg',
   'assets/icons/linkedin.svg',

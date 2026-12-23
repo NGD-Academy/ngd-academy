@@ -55,7 +55,7 @@
     }
   </style>
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#092342"><link rel="apple-touch-icon" href="assets/ngd-logo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"></head>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#092342"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"></head>
 <body>
   <header class="portal-header">
     <a class="brand" href="index.html" aria-label="العودة إلى الموقع الرئيسي">
@@ -117,7 +117,7 @@
 
     <section class="card"><h2>الكورسات المسجلة والامتحان والشهادة</h2>
 <p>الكورسات المسجلة الحالية 12 كورسًا بدروس غير مدرجة على يوتيوب. لا تظهر للطالب إلا بعد إكمال الحقول الإلزامية في بروفايله، ثم يراها في لوحة منظمة بكروت الكورسات. كل درس يُشاهد 90% ثم يُجتاز اختباره القصير (5 أسئلة من محتوى المحاضرة، نجاح 60% وإعادة مفتوحة) لفتح الدرس التالي، وبعدها امتحان نهائي من 20 سؤالًا، النجاح 70% وبحد أقصى 3 محاولات، وتظهر شهادة بنفس هوية شهادة Canva.</p>
-<p class="muted small">إعداد الكورس والأسئلة في <code>config/recorded-courses.js</code>. الأسئلة مبنية على تفريغ محتوى المحاضرات وتحتاج مراجعة الإدارة قبل الإطلاق العام. التقدم والمحاولات والشهادات محفوظة في قاعدة البيانات، والتصحيح خادمي، كما هو موثق في docs/recorded-course-portal.md.</p>
+<p class="muted small">إعداد الكورس والأسئلة في <code>config/recorded-courses.js</code>. الأسئلة مبنية على تفريغ محتوى المحاضرات وتحتاج مراجعة الإدارة قبل الإطلاق العام. التقدم والمحاولات والشهادات محفوظة في قاعدة البيانات، والتصحيح خادمي.</p>
 <p><a class="btn secondary" href="student.html">تجربة مسار الطالب</a> <a class="btn secondary" href="certificate-verify.html">صفحة التحقق</a></p></section>
 <section class="card">
       <h2>إضافة كورس</h2>
@@ -919,7 +919,7 @@
 
       const resultCourseTitles={'content-writing':'كتابة محتوى السوشيال ميديا','ai-design':'التصميم باستخدام الذكاء الاصطناعي','hr-session':'HR Session','linkedin-session':'LinkedIn Session','stress-management':'سيشن إدارة الضغوط النفسية','ai-video-creation':'Ai Video Creation Course','programming':'Programming Course','cv-workshop':'CV Workshop','soft-skills':'Soft skills Course','content-writing-course':'كتابة المحتوى التسويقي والمقالات','web-development':'WEB development Course','ai-course':'Ai Course'};
       let resultAttempts=[],resultCerts=[],resultRatings=[],resultNames={};
-      const resultsActivationHint='تعذر تحميل البيانات. إن لم يُشغَّل ملف التفعيل بعد، شغّل docs/admin-results-2026-12-22.sql في Supabase ثم حدّث الصفحة.';
+      const resultsActivationHint='تعذر تحميل البيانات. إن لم يُشغَّل ملف التفعيل بعد، شغّل ملف تفعيل نتائج الإدارة في Supabase ثم حدّث الصفحة.';
       function resultStudentName(userId,fallback){const p=resultNames[userId];return (p&&(p.full_name_ar||p.full_name))||fallback||'طالب بدون اسم'}
       function resultDate(value){if(!value)return '—';const d=new Date(value);if(isNaN(d))return '—';return d.toLocaleString(document.documentElement.lang==='en'?'en-GB':'ar-EG',{dateStyle:'medium',timeStyle:'short'})}
       function renderResults(){
