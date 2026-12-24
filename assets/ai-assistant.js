@@ -411,9 +411,21 @@
     saveStore();
     var typing = addMsg(T[lang()].typing, "bot");
     sendBtn.disabled = true;
+    var headers = { "Content-Type": "application/json" };
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-.*-auth-token$/.test(k)) {
+          var sess = JSON.parse(localStorage.getItem(k) || "{}");
+          var tok = sess.access_token || (sess.currentSession && sess.currentSession.access_token);
+          if (tok) headers.Authorization = "Bearer " + tok;
+          break;
+        }
+      }
+    } catch (err) {}
     fetch(endpoint.replace(/\/$/, "") + "/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: headers,
       body: JSON.stringify({ lang: lang(), messages: chat.messages.slice(-8) })
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
