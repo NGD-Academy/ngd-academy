@@ -29,7 +29,7 @@
 </div>
 <p class="notice">انت جيب خبرتك، واحنا علينا التسويق والمحتوى والتصميم والتنظيم.</p></section>
 <section class="card mt-22"><span class="pill">قبل ما تقدّم</span><h2>جهّز طلبك في دقائق</h2>
-<p>اكتب في طلبك: اسمك، تخصصك، موضوع التدريب المقترح، لمن هو موجه، عدد الجلسات أو الدروس المتوقع، خبرتك في الموضوع، وروابط لأعمال أو تدريبات سابقة إن وجدت. كلما كان الاقتراح واضحًا ومحددًا، كانت مراجعته أسرع.</p></section>
+<p>اكتب في طلبك: اسمك، تخصصك، موضوع التدريب المقترح، لمن هو موجه، عدد الجلسات أو الدروس المتوقع، خبرتك في الموضوع، وروابط لأعمال أو تدريبات سابقة. كلما كان الاقتراح واضحًا ومحددًا، كانت مراجعته أسرع.</p></section>
 <section class="mt-22"><div class="section-head"><div><h2>أسئلة شائعة للمدرب</h2><p>إجابات سريعة قبل إرسال طلبك.</p></div></div>
 <div class="faq-grid">
 <details class="faq-item"><summary>هل التدريب في الأكاديمية مدفوع؟</summary><p>لا، الأكاديمية مبادرة تعليمية تطوعية مجانية، والتدريب فيها تطوعي لخدمة الطلاب وبناء أثر حقيقي.</p></details>
@@ -46,14 +46,14 @@
     <label>البريد الإلكتروني
       <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="name@example.com">
     </label>
-    <label>رقم الهاتف / واتساب (اختياري)
-      <input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <label>رقم الهاتف / واتساب
+      <input name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="01xxxxxxxxx">
     </label>
     <label>تخصصك أو مجالك
       <input name="specialty" type="text" required maxlength="160" placeholder="مثال: تسويق رقمي، برمجة، تصميم جرافيك">
     </label>
     <label>مسار التدريب الأقرب لموضوعك
-      <select name="track">
+      <select name="track" required>
         <option value="">اختر…</option>
         <option value="المسار التكنولوجي">المسار التكنولوجي</option>
         <option value="الإدارة والأعمال">الإدارة والأعمال</option>
@@ -68,28 +68,28 @@
     <label>موضوع التدريب اللي تقترحه
       <input name="topic" type="text" required maxlength="200" placeholder="عنوان الكورس أو الجلسات اللي تحب تقدمها">
     </label>
-    <label>التدريب موجه لمين؟ (اختياري)
-      <input name="audience" type="text" maxlength="200" placeholder="مثال: طلاب جامعة، خريجون جدد، مبتدئون في المجال">
+    <label>التدريب موجه لمين؟
+      <input name="audience" type="text" required maxlength="200" placeholder="مثال: طلاب جامعة، خريجون جدد، مبتدئون في المجال">
     </label>
     <label>شكل التدريب المفضل
-      <select name="format">
+      <select name="format" required>
         <option value="">اختر…</option>
         <option value="recorded">كورس مسجل</option>
         <option value="live">جلسات مباشرة</option>
         <option value="both">الاتنين ينفعوا</option>
       </select>
     </label>
-    <label>عدد الجلسات أو الدروس المتوقع (اختياري)
-      <input name="sessions_count" type="text" maxlength="60" placeholder="مثال: 8 دروس، أو 4 جلسات">
+    <label>عدد الجلسات أو الدروس المتوقع
+      <input name="sessions_count" type="text" required maxlength="60" placeholder="مثال: 8 دروس، أو 4 جلسات">
     </label>
     <label>خبرتك في موضوع التدريب
       <textarea name="experience" required maxlength="3000" placeholder="اشتغلت أو درّبت في الموضوع ده إزاي؟ وإيه اللي يخليك تقدر تشرحه وتبسطه للطلاب؟"></textarea>
     </label>
-    <label>روابط لأعمال أو تدريبات سابقة (اختياري)
-      <textarea name="links" maxlength="1000" placeholder="روابط يوتيوب أو لينكدإن أو أعمال سابقة، كل رابط في سطر"></textarea>
+    <label>روابط لأعمال أو تدريبات سابقة
+      <textarea name="links" required maxlength="1000" placeholder="روابط يوتيوب أو لينكدإن أو أعمال سابقة، كل رابط في سطر"></textarea>
     </label>
-    <label>أي حاجة تانية تحب تقولها؟ (اختياري)
-      <textarea name="notes" maxlength="1000" placeholder="أي تفاصيل إضافية عنك أو عن اقتراحك"></textarea>
+    <label>أي حاجة تانية تحب تقولها؟
+      <textarea name="notes" required maxlength="1000" placeholder="أي تفاصيل إضافية عنك أو عن اقتراحك"></textarea>
     </label>
     <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button class="btn" id="trainer-submit" type="submit">أرسل طلب الانضمام كمدرب</button>
@@ -131,4 +131,4 @@
   <div class="footer-bottom"><p>© 2026 NGD Academy. جميع الحقوق محفوظة.</p><p dir="ltr">Student-led, Volunteer-based Educational Initiative.</p></div>
 </footer>
 <script src="assets/site.js" defer></script>
-<script src="assets/i18n-loader.js?v=20261224-trainer-support" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script><script src="assets/trainer-apply.js?v=20261224-trainer-form" defer></script></body></html>
+<script src="assets/i18n-loader.js?v=20261224-trainer-required" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script><script src="assets/trainer-apply.js?v=20261224-trainer-required" defer></script></body></html>

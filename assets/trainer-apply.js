@@ -13,6 +13,7 @@
       ok: "وصلنا طلبك، شكرًا لك! سيراجعه فريق الأكاديمية ويتواصل معك عند ملاءمته لخطط الأكاديمية. التقديم لا يعني القبول التلقائي.",
       fail: "تعذر إرسال الطلب الآن. جرّب مرة أخرى، أو أرسله عبر بريد الأكاديمية ngd.academy@gmail.com.",
       short: "اكتب خبرتك في موضوع التدريب بجمل أوضح قبل الإرسال.",
+      missing: "من فضلك املأ كل الحقول قبل الإرسال، فكلها مطلوبة.",
       cooldown: "أرسلت طلبًا منذ قليل. انتظر دقيقة قبل إرسال طلب آخر."
     },
     en: {
@@ -20,6 +21,7 @@
       ok: "Your application reached us, thank you! The academy team will review it and contact you if it fits the academy's plans. Applying does not mean automatic acceptance.",
       fail: "Your application could not be sent now. Try again, or send it via the academy email ngd.academy@gmail.com.",
       short: "Please describe your experience in the training topic more clearly before sending.",
+      missing: "Please fill in every field before sending; all fields are required.",
       cooldown: "You sent an application a moment ago. Please wait a minute before sending another."
     }
   };
@@ -46,6 +48,13 @@
       links: String(data.get("links") || "").trim(),
       notes: String(data.get("notes") || "").trim()
     };
+    var missing = Object.keys(payload).filter(function (k) { return !payload[k]; });
+    if (missing.length) {
+      status.textContent = t.missing;
+      var field = form.elements[missing[0]];
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+      return;
+    }
     if (payload.experience.length < 10) { status.textContent = t.short; return; }
     var cfg = window.NGD_SUPABASE_CONFIG || {};
     if (!cfg.supabaseUrl || !cfg.supabaseKey) { status.textContent = t.fail; return; }
