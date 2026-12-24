@@ -139,11 +139,3 @@ a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 }
 
 .nowrap-ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-
-/* Volunteer survey figures + selected stories (stories.html) */
-.card[id]{scroll-margin-top:96px}
-.selected-stories-grid{margin-top:18px}
-.selected-stories-grid[hidden]{display:none}
-.selected-story-card blockquote{margin:0 0 12px;font-size:19px;line-height:1.7;font-weight:700;color:var(--navy)}
-.selected-story-card footer{margin-top:14px;font-weight:700;color:var(--gold-dark)}
-.selected-story-card footer span{display:block;font-weight:400;color:var(--muted);font-size:14px}
