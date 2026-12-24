@@ -155,45 +155,21 @@
             <strong>${overallPercent}٪</strong><small>تقدمك الإجمالي</small>
           </div>
           <div class="dashboard-stats">
-            <button type="button" class="stat-card" data-stat-filter="all"><span>الكورسات المتاحة</span><strong>${courses.length}</strong><small>كورسات مسجلة داخل البوابة — اضغط لعرض الكل</small></button>
-            <button type="button" class="stat-card" data-stat-filter="progress"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong><small>من اختبارات الدروس — اضغط لعرض قيد التقدم</small></button>
-            <button type="button" class="stat-card" data-stat-filter="done"><span>الشهادات</span><strong dir="ltr">${certificates} / ${courses.length}</strong><small>${certificates?'شهادات جاهزة — اضغط لعرض المكتملة':'تُفتح بعد اجتياز الامتحان النهائي لكل كورس'}</small></button>
-            <button type="button" class="stat-card" data-stat-filter="not-started"><span>لم تبدأ بعد</span><strong>${counts['not-started']}</strong><small>كورسات بانتظار أول درس — اضغط لعرضها</small></button>
+            <button type="button" class="stat-card" data-stat-filter="progress"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong></button>
+            <button type="button" class="stat-card" data-stat-filter="done"><span>شهاداتي</span><strong>${certificates}</strong></button>
+            <button type="button" class="stat-card" data-stat-filter="all"><span>كل الكورسات</span><strong>${courses.length}</strong></button>
           </div>
-        </div>
-        <div class="dashboard-panels">
-          <section class="dash-panel" aria-label="أقرب شهادة">
-            <h3>أقرب شهادة</h3>
+          <section class="dash-panel dash-next" aria-label="خطوتك التالية">
+            <h3>خطوتك التالية</h3>
             ${nearest&&nearest.progress.percent>0?`
               <p class="dash-panel-main">${esc(nearest.course.titleAr)}</p>
               <p class="muted">${nearestRemaining===0
                 ? 'أنجزت كل دروسه — باقي الامتحان النهائي فقط.'
-                : `باقي لك ${nearestRemaining} ${nearestRemaining===1?'درس':'دروس'} ثم الامتحان النهائي.`} تقدمك فيه ${nearest.progress.percent}٪.</p>
+                : `باقي لك ${nearestRemaining} ${nearestRemaining===1?'درس':'دروس'} ثم الامتحان النهائي.`}</p>
               <button class="btn" type="button" data-open-course="${esc(nearest.course.id)}">${nearestRemaining===0?'افتح الامتحان النهائي':'أكمل هذا الكورس'}</button>`
             : certificates===courses.length&&courses.length
               ? '<p class="muted">أنجزت شهادات كل الكورسات المتاحة. أحسنت!</p>'
-              : '<p class="muted">ابدأ أول درس في أي كورس، وسيظهر هنا أقرب كورس لشهادتك الأولى.</p>'}
-          </section>
-          <section class="dash-panel" aria-label="تقدمي في كل كورس">
-            <h3>تقدمي في كل كورس</h3>
-            ${ranked.length?`<div class="dash-ranked">${ranked.map(x=>`
-              <button type="button" class="dash-ranked-row" data-open-course="${esc(x.course.id)}">
-                <span class="dash-ranked-name">${esc(x.course.titleAr)}${x.state.certificate?' ✓':''}</span>
-                <span class="rc-progress"><span style="width:${x.progress.percent}%"></span></span>
-                <strong>${x.progress.percent}٪</strong>
-              </button>`).join('')}</div>`
-            : '<p class="muted">لم تبدأ أي كورس بعد؛ أشرطة تقدمك ستظهر هنا مرتبة من الأعلى.</p>'}
-          </section>
-          <section class="dash-panel" aria-label="اختبارات الدروس">
-            <h3>اختبارات الدروس</h3>
-            <div class="dash-quiz-stats">
-              <div><strong>${totalDone}</strong><span>اختبار مجتاز</span></div>
-              <div><strong>${totalLessons-totalDone}</strong><span>اختبار متبقٍ</span></div>
-              <div><strong>${quizAverage==null?'—':quizAverage+'٪'}</strong><span>متوسط آخر نتائجك</span></div>
-            </div>
-            <p class="muted">${quizAverage==null
-              ? 'اجتز أول اختبار درس وسيظهر متوسط نتائجك هنا.'
-              : `متوسط آخر نتيجة في ${quizScores.length} ${quizScores.length===1?'اختبار':'اختبارات'} أجبت عنها.`}</p>
+              : '<p class="muted">اختر كورسًا من الأسفل وابدأ أول درس.</p>'}
           </section>
         </div>
         <div class="dashboard-panels dashboard-panels-2">

@@ -213,3 +213,15 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .rc-mistake{padding:10px 0;border-top:1px solid rgba(9,35,66,.08)}
 .rc-mistake:first-of-type{border-top:0}
 .rc-mistake p{margin:4px 0}
+
+/* تبسيط لوحة الطالب (2026-12-24): معلومة واحدة واضحة لكل بطاقة */
+.dashboard-overview{grid-template-columns:auto 1fr minmax(260px,1.2fr)}
+.dashboard-overview .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard-overview .stat-card{display:grid;place-items:center;align-content:center;gap:6px;text-align:center;padding:18px 10px}
+.dashboard-overview .stat-card strong{font-size:1.7rem;line-height:1.1}
+.dashboard-overview .stat-card span{color:var(--muted);font-weight:600}
+.dash-next{display:grid;align-content:center;justify-items:start;gap:2px}
+.dash-next .btn{margin-top:8px}
+@media(max-width:1100px){.dashboard-overview{grid-template-columns:auto 1fr}.dash-next{grid-column:1/-1}}
+@media(max-width:900px){.dashboard-overview{grid-template-columns:1fr}.dashboard-overview .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.dashboard-overview .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dashboard-overview .stat-card{padding:12px 4px}.dashboard-overview .stat-card strong{font-size:1.25rem}.dashboard-overview .stat-card span{font-size:.85rem}}
