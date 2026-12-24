@@ -38,8 +38,64 @@
 <details class="faq-item"><summary>ماذا يحدث بعد إرسال الطلب؟</summary><p>يراجع الفريق طلبك ومدى ملاءمته لخطط الأكاديمية ومساراتها، ويتواصل معك عند الملاءمة. التقديم لا يعني القبول التلقائي.</p></details>
 </div></section>
 <section class="card mt-22" id="apply"><span class="pill">خطوات الانضمام</span><h2>إزاي تنضم كمدرب؟</h2>
-<p>أرسل طلبك من نموذج التواصل الرسمي أو بريد الأكاديمية، واكتب فيه: اسمك، تخصصك، موضوع التدريب اللي تقترحه، وخبرتك فيه، وروابط لأي أعمال أو تدريبات سابقة إن وجدت. يراجع الفريق الطلب ويتواصل معك عند ملاءمته لخطط الأكاديمية، والتقديم لا يعني القبول التلقائي.</p>
-<p class="button-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc24Oc83egkNRJ6gsNv1-DiMGqJGGpYK7cnIvft5d300rS0oA/viewform" target="_blank" rel="noopener noreferrer">أرسل طلبك من نموذج التواصل الرسمي ↗</a><a class="btn btn-secondary" href="mailto:ngd.academy@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%83%D9%85%D8%AF%D8%B1%D8%A8">راسلنا بالبريد الإلكتروني</a></p>
+<p>املأ النموذج اللي تحت هنا على الموقع نفسه، وهيوصل طلبك لفريق الأكاديمية مباشرة. يراجع الفريق الطلب ويتواصل معك عند ملاءمته لخطط الأكاديمية، والتقديم لا يعني القبول التلقائي.</p>
+<form id="trainer-form">
+    <label>الاسم بالكامل
+      <input name="name" type="text" required maxlength="120" autocomplete="name" placeholder="اسمك بالكامل">
+    </label>
+    <label>البريد الإلكتروني
+      <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="name@example.com">
+    </label>
+    <label>رقم الهاتف / واتساب (اختياري)
+      <input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="01xxxxxxxxx">
+    </label>
+    <label>تخصصك أو مجالك
+      <input name="specialty" type="text" required maxlength="160" placeholder="مثال: تسويق رقمي، برمجة، تصميم جرافيك">
+    </label>
+    <label>مسار التدريب الأقرب لموضوعك
+      <select name="track">
+        <option value="">اختر…</option>
+        <option value="المسار التكنولوجي">المسار التكنولوجي</option>
+        <option value="الإدارة والأعمال">الإدارة والأعمال</option>
+        <option value="الإبداع وصناعة المحتوى">الإبداع وصناعة المحتوى</option>
+        <option value="المهارات الشخصية والمهنية">المهارات الشخصية والمهنية</option>
+        <option value="اللغات">اللغات</option>
+        <option value="البحث العلمي والتعلم الأكاديمي">البحث العلمي والتعلم الأكاديمي</option>
+        <option value="المعسكرات والبرامج المكثفة">المعسكرات والبرامج المكثفة</option>
+        <option value="التدريب والتعليم">التدريب والتعليم</option>
+      </select>
+    </label>
+    <label>موضوع التدريب اللي تقترحه
+      <input name="topic" type="text" required maxlength="200" placeholder="عنوان الكورس أو الجلسات اللي تحب تقدمها">
+    </label>
+    <label>التدريب موجه لمين؟ (اختياري)
+      <input name="audience" type="text" maxlength="200" placeholder="مثال: طلاب جامعة، خريجون جدد، مبتدئون في المجال">
+    </label>
+    <label>شكل التدريب المفضل
+      <select name="format">
+        <option value="">اختر…</option>
+        <option value="recorded">كورس مسجل</option>
+        <option value="live">جلسات مباشرة</option>
+        <option value="both">الاتنين ينفعوا</option>
+      </select>
+    </label>
+    <label>عدد الجلسات أو الدروس المتوقع (اختياري)
+      <input name="sessions_count" type="text" maxlength="60" placeholder="مثال: 8 دروس، أو 4 جلسات">
+    </label>
+    <label>خبرتك في موضوع التدريب
+      <textarea name="experience" required maxlength="3000" placeholder="اشتغلت أو درّبت في الموضوع ده إزاي؟ وإيه اللي يخليك تقدر تشرحه وتبسطه للطلاب؟"></textarea>
+    </label>
+    <label>روابط لأعمال أو تدريبات سابقة (اختياري)
+      <textarea name="links" maxlength="1000" placeholder="روابط يوتيوب أو لينكدإن أو أعمال سابقة، كل رابط في سطر"></textarea>
+    </label>
+    <label>أي حاجة تانية تحب تقولها؟ (اختياري)
+      <textarea name="notes" maxlength="1000" placeholder="أي تفاصيل إضافية عنك أو عن اقتراحك"></textarea>
+    </label>
+    <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <button class="btn" id="trainer-submit" type="submit">أرسل طلب الانضمام كمدرب</button>
+    <p class="form-status" id="trainer-status" role="status" aria-live="polite"></p>
+  </form>
+<p class="muted small">لو واجهتك مشكلة في النموذج، تقدر تبعت طلبك على بريد الأكاديمية: <a href="mailto:ngd.academy@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%83%D9%85%D8%AF%D8%B1%D8%A8">ngd.academy@gmail.com</a></p>
 <p class="notice">الأكاديمية مبادرة تعليمية تطوعية مجانية، والتدريب فيها تطوعي لخدمة الطلاب وبناء أثر حقيقي.</p></section>
 <section class="card mt-22"><h2>مش مدرب؟ انضم لفريق المتطوعين</h2><p>لو حابب تساعد في التنظيم أو المحتوى أو التسويق أو الموارد البشرية، باب التطوع في فرق الأكاديمية مفتوح من صفحة التطوع.</p><p class="button-row"><a class="btn btn-secondary" href="volunteer.html">صفحة التطوع</a><a class="btn btn-secondary" href="programs.html">شاهد البرامج الحالية</a></p></section>
 </main>
@@ -75,4 +131,4 @@
   <div class="footer-bottom"><p>© 2026 NGD Academy. جميع الحقوق محفوظة.</p><p dir="ltr">Student-led, Volunteer-based Educational Initiative.</p></div>
 </footer>
 <script src="assets/site.js" defer></script>
-<script src="assets/i18n-loader.js?v=20261224-trainer-support" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script></body></html>
+<script src="assets/i18n-loader.js?v=20261224-trainer-support" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script><script src="assets/trainer-apply.js?v=20261224-trainer-form" defer></script></body></html>

@@ -94,6 +94,13 @@
 
 
     <section class="card">
+      <div class="section-title"><h2>طلبات المدربين</h2><button id="trainer-apps-refresh" type="button" class="secondary-btn">تحديث</button></div>
+      <p class="muted small">طلبات الانضمام كمدرب المرسلة من نموذج صفحة «انضم كمدرب» على الموقع، الأحدث أولًا. لا يراها إلا الإدارة.</p>
+      <div class="button-row"><span id="trainer-apps-count" class="pill">—</span><span id="trainer-apps-new" class="pill">جديد: —</span></div>
+      <div id="trainer-apps-list" class="list"><div class="empty">جارٍ تحميل طلبات المدربين…</div></div>
+    </section>
+
+    <section class="card">
       <div class="section-title"><h2>نتائج المنصة</h2><button id="results-refresh" type="button" class="secondary-btn">تحديث</button></div>
       <p class="muted small">محاولات الامتحانات والشهادات الصادرة وتقييمات المساعد، من قاعدة البيانات مباشرة.</p>
       <div class="button-row">
@@ -404,6 +411,90 @@
         }
 
         return true;
+      }
+
+
+      const TRAINER_STATUS = { new: 'جديد', reviewed: 'تمت مراجعته', accepted: 'مقبول', rejected: 'غير مقبول' };
+      const TRAINER_FORMAT = { recorded: 'كورس مسجل', live: 'جلسات مباشرة', both: 'مسجل أو مباشر' };
+
+      async function loadTrainerApplications() {
+        const list = byId('trainer-apps-list');
+        if (!list) return;
+        const { data, error } = await db
+          .from('ngd_trainer_applications')
+          .select('id,created_at,name,email,phone,specialty,track,topic,audience,format,sessions_count,experience,links,notes,status')
+          .order('created_at', { ascending: false })
+          .limit(200);
+        if (error) {
+          list.innerHTML = '<div class="empty">قسم طلبات المدربين غير مفعّل بعد في قاعدة البيانات. شغّل ملف إنشاء جدول طلبات المدربين في Supabase SQL Editor مرة واحدة، ثم حدّث الصفحة.</div>';
+          byId('trainer-apps-count').textContent = '—';
+          byId('trainer-apps-new').textContent = 'جديد: —';
+          return;
+        }
+        const rows = data || [];
+        byId('trainer-apps-count').textContent = 'الطلبات: ' + rows.length;
+        byId('trainer-apps-new').textContent = 'جديد: ' + rows.filter(r => r.status === 'new').length;
+        if (!rows.length) {
+          list.innerHTML = '<div class="empty">لا توجد طلبات مدربين حتى الآن.</div>';
+          return;
+        }
+        list.innerHTML = rows.map(r => {
+          const when = r.created_at ? new Date(r.created_at).toLocaleString('ar-EG') : '';
+          const links = String(r.links || '').split(/\s+/).filter(Boolean).map(u => {
+            const safe = safeAdminUrl(u);
+            return safe ? `<a href="${NGDPortal.esc(safe)}" target="_blank" rel="noopener noreferrer">${NGDPortal.esc(safe)}</a>` : NGDPortal.esc(u);
+          }).join('<br>');
+          return `
+          <article class="item">
+            <div class="item-top">
+              <strong>${NGDPortal.esc(r.name)}</strong>
+              <span class="pill">${NGDPortal.esc(TRAINER_STATUS[r.status] || r.status || 'جديد')}</span>
+            </div>
+            <p><strong>موضوع التدريب:</strong> ${NGDPortal.esc(r.topic)}</p>
+            <p class="muted small">${NGDPortal.esc(r.specialty)}${r.track ? ' · ' + NGDPortal.esc(r.track) : ''}${r.format ? ' · ' + NGDPortal.esc(TRAINER_FORMAT[r.format] || r.format) : ''}${r.sessions_count ? ' · ' + NGDPortal.esc(r.sessions_count) : ''}${when ? ' · ' + NGDPortal.esc(when) : ''}</p>
+            ${r.audience ? `<p><strong>موجه لمين:</strong> ${NGDPortal.esc(r.audience)}</p>` : ''}
+            <p><strong>الخبرة:</strong> ${NGDPortal.esc(r.experience)}</p>
+            ${links ? `<p><strong>روابط سابقة:</strong><br>${links}</p>` : ''}
+            ${r.notes ? `<p><strong>ملاحظات:</strong> ${NGDPortal.esc(r.notes)}</p>` : ''}
+            <p class="muted small">التواصل: <a href="mailto:${NGDPortal.esc(r.email)}">${NGDPortal.esc(r.email)}</a>${r.phone ? ' · ' + NGDPortal.esc(r.phone) : ''}</p>
+            <div class="button-row">
+              <button type="button" class="secondary-btn trainer-app-status" data-id="${NGDPortal.esc(r.id)}" data-status="reviewed">تمت مراجعته</button>
+              <button type="button" class="secondary-btn trainer-app-status" data-id="${NGDPortal.esc(r.id)}" data-status="accepted">قبول</button>
+              <button type="button" class="secondary-btn trainer-app-status" data-id="${NGDPortal.esc(r.id)}" data-status="rejected">رفض</button>
+              <button type="button" class="secondary-btn trainer-app-delete" data-id="${NGDPortal.esc(r.id)}">حذف الطلب</button>
+            </div>
+          </article>`;
+        }).join('');
+        list.querySelectorAll('.trainer-app-status').forEach(button => {
+          button.addEventListener('click', async () => {
+            button.disabled = true;
+            const { error: updateError } = await db.from('ngd_trainer_applications')
+              .update({ status: button.dataset.status, reviewed_by: adminUser.id, reviewed_at: new Date().toISOString() })
+              .eq('id', button.dataset.id);
+            if (updateError) {
+              NGDPortal.show(statusId, 'تعذر تحديث حالة طلب المدرب.', 'error');
+              button.disabled = false;
+              return;
+            }
+            NGDPortal.show(statusId, 'تم تحديث حالة طلب المدرب.', 'success');
+            await loadTrainerApplications();
+          });
+        });
+        list.querySelectorAll('.trainer-app-delete').forEach(button => {
+          button.addEventListener('click', async () => {
+            if (!window.confirm('حذف طلب المدرب ده نهائيًا؟')) return;
+            button.disabled = true;
+            const { error: deleteError } = await db.from('ngd_trainer_applications')
+              .delete().eq('id', button.dataset.id);
+            if (deleteError) {
+              NGDPortal.show(statusId, 'تعذر حذف طلب المدرب.', 'error');
+              button.disabled = false;
+              return;
+            }
+            NGDPortal.show(statusId, 'تم حذف طلب المدرب.', 'success');
+            await loadTrainerApplications();
+          });
+        });
       }
 
       async function loadCourses() {
@@ -1184,6 +1275,7 @@
         });
 
         byId('vt-refresh').addEventListener('click', loadVolunteerTrainings);
+        byId('trainer-apps-refresh')?.addEventListener('click', loadTrainerApplications);
         byId('vm-refresh').addEventListener('click', loadVolunteerMemberships);
         byId('vs-refresh').addEventListener('click', loadVolunteerSubmissions);
 
@@ -1199,7 +1291,8 @@
           loadVolunteerSubmissions(),
           loadAuthUsers(),
           loadProfiles(),
-          loadResults()
+          loadResults(),
+          loadTrainerApplications()
         ]);
       }
 

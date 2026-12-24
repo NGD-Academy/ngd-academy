@@ -1,0 +1,74 @@
+/* نموذج طلب الانضمام كمدرب: يحفظ في جدول ngd_trainer_applications
+   بقاعدة بيانات الأكاديمية، وتظهر الطلبات للإدارة فقط في admin.html */
+(function () {
+  "use strict";
+  function lang() { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; }
+  var form = document.getElementById("trainer-form");
+  if (!form) return;
+  var status = document.getElementById("trainer-status");
+  var submit = document.getElementById("trainer-submit");
+  var T = {
+    ar: {
+      sending: "جارٍ إرسال طلبك…",
+      ok: "وصلنا طلبك، شكرًا لك! سيراجعه فريق الأكاديمية ويتواصل معك عند ملاءمته لخطط الأكاديمية. التقديم لا يعني القبول التلقائي.",
+      fail: "تعذر إرسال الطلب الآن. جرّب مرة أخرى، أو أرسله عبر بريد الأكاديمية ngd.academy@gmail.com.",
+      short: "اكتب خبرتك في موضوع التدريب بجمل أوضح قبل الإرسال.",
+      cooldown: "أرسلت طلبًا منذ قليل. انتظر دقيقة قبل إرسال طلب آخر."
+    },
+    en: {
+      sending: "Sending your application…",
+      ok: "Your application reached us, thank you! The academy team will review it and contact you if it fits the academy's plans. Applying does not mean automatic acceptance.",
+      fail: "Your application could not be sent now. Try again, or send it via the academy email ngd.academy@gmail.com.",
+      short: "Please describe your experience in the training topic more clearly before sending.",
+      cooldown: "You sent an application a moment ago. Please wait a minute before sending another."
+    }
+  };
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = T[lang()];
+    var data = new FormData(form);
+    if (String(data.get("website") || "").trim()) return; /* honeypot */
+    try {
+      var last = Number(localStorage.getItem("ngd-trainer-last") || 0);
+      if (Date.now() - last < 60000) { status.textContent = t.cooldown; return; }
+    } catch (err) {}
+    var payload = {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      specialty: String(data.get("specialty") || "").trim(),
+      track: String(data.get("track") || "").trim(),
+      topic: String(data.get("topic") || "").trim(),
+      audience: String(data.get("audience") || "").trim(),
+      format: String(data.get("format") || "").trim(),
+      sessions_count: String(data.get("sessions_count") || "").trim(),
+      experience: String(data.get("experience") || "").trim(),
+      links: String(data.get("links") || "").trim(),
+      notes: String(data.get("notes") || "").trim()
+    };
+    if (payload.experience.length < 10) { status.textContent = t.short; return; }
+    var cfg = window.NGD_SUPABASE_CONFIG || {};
+    if (!cfg.supabaseUrl || !cfg.supabaseKey) { status.textContent = t.fail; return; }
+    submit.disabled = true;
+    status.textContent = t.sending;
+    fetch(cfg.supabaseUrl + "/rest/v1/ngd_trainer_applications", {
+      method: "POST",
+      headers: {
+        "apikey": cfg.supabaseKey,
+        "Authorization": "Bearer " + cfg.supabaseKey,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("insert failed");
+      try { localStorage.setItem("ngd-trainer-last", String(Date.now())); } catch (err) {}
+      form.reset();
+      status.textContent = t.ok;
+    }).catch(function () {
+      status.textContent = t.fail;
+    }).finally(function () {
+      submit.disabled = false;
+    });
+  });
+})();
