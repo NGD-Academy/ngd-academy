@@ -4,7 +4,7 @@
    Arabic default costs almost nothing on mobile data. */
 (function () {
   'use strict';
-  var I18N_SRC = 'assets/i18n.js?v=20261224-remove-latest';
+  var I18N_SRC = 'assets/i18n.js?v=20261224-finalfix';
   var loading = false;
 
   function savedLang() {
@@ -61,14 +61,14 @@
     });
     var portalNav = document.querySelector('.portal-header .portal-nav');
     var menuBtn = document.querySelector('header #mobile-toggle, header .menu-toggle');
-    var actions = document.querySelector('header .header-actions');
+    var actions = document.querySelector('header .ngd-actions, header .header-actions');
     if (portalNav) {
       portalNav.appendChild(btn);
+    } else if (actions) {
+      actions.appendChild(btn);
     } else if (menuBtn && menuBtn.parentNode) {
       btn.classList.add('ngd-lang-end');
       menuBtn.parentNode.insertBefore(btn, menuBtn);
-    } else if (actions) {
-      actions.appendChild(btn);
     } else {
       btn.style.position = 'fixed';
       btn.style.top = '14px';

@@ -443,3 +443,19 @@ html[dir="ltr"] .ngd-btn-gold:hover .ngd-arrow{transform:scaleX(-1) translateX(-
   .footer-bottom{width:calc(100% - 36px)}
   #contact-links .grid>a{min-height:150px;padding:18px 12px}
 }
+
+/* Final review fix (2026-12-24): unified header, no horizontal overflow
+   in English on laptop; same scale/order as inner pages. */
+.ngd-bar{gap:18px}
+.ngd-brand{flex:0 0 auto}
+.ngd-brand small{letter-spacing:.04em}
+.ngd-nav{flex:1 1 auto;justify-content:center;gap:22px;font-size:14.5px;flex-wrap:nowrap}
+.ngd-nav a{white-space:nowrap}
+.ngd-actions{flex:0 0 auto;gap:8px}
+.ngd-portal-btn{padding:9px 14px;font-size:13.5px}
+@media(min-width:1101px) and (max-width:1320px){
+  .ngd-bar{gap:12px;padding-inline:16px}
+  .ngd-nav{gap:15px;font-size:13.5px}
+  .ngd-brand small{display:none}
+  .ngd-portal-btn{padding:8px 11px;font-size:13px}
+}

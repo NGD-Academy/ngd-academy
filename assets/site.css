@@ -139,3 +139,24 @@ a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 }
 
 .nowrap-ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+
+/* Final review fix (2026-12-24): unified header with homepage, no
+   horizontal overflow / wrapped nav in English on laptop. */
+html,body{overflow-x:clip}
+.top{gap:18px}
+.brand{flex:0 0 auto}
+.brand small{letter-spacing:.04em}
+.nav{flex:1 1 auto;justify-content:center;gap:22px;font-size:14.5px;flex-wrap:nowrap;white-space:nowrap}
+.nav a{white-space:nowrap}
+.header-actions{flex:0 0 auto;gap:8px}
+.header-actions a{padding:9px 14px;font-size:13.5px}
+@media(min-width:1101px) and (max-width:1320px){
+  .top{gap:12px;padding-inline:16px}
+  .nav{gap:15px;font-size:13.5px}
+  .brand small{display:none}
+  .header-actions a{padding:8px 11px;font-size:13px}
+}
+@media(max-width:1100px){
+  .header-actions{display:flex;margin-inline-start:auto}
+  .header-actions .portal-link{display:none}
+}

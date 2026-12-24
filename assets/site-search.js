@@ -126,12 +126,10 @@
   labelBtn();
   btn.addEventListener("click", open);
 
-  var menuToggle = document.querySelector(".menu-toggle");
   var host = document.querySelector(".ngd-actions") ||
+             document.querySelector("header .header-actions") ||
              document.querySelector(".portal-nav");
-  if (menuToggle && menuToggle.parentNode && !menuToggle.closest(".ngd-actions"))
-    menuToggle.parentNode.insertBefore(btn, menuToggle);
-  else if (host) host.insertBefore(btn, host.firstChild);
+  if (host) host.insertBefore(btn, host.firstChild);
   else {
     btn.style.cssText = "position:fixed;bottom:84px;inset-inline-end:20px;z-index:60;background:#092342;box-shadow:0 10px 24px rgba(9,35,66,.25)";
     document.body.appendChild(btn);
