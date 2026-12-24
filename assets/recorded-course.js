@@ -163,6 +163,7 @@
           <p class="muted">اختر كورسًا من البطاقات التالية لفتح دروسه ومتابعة تقدمك، أو صفِّ الكورسات وابحث فيها من هنا.</p></div>
           <div class="dashboard-head-actions">
             ${continueWith?`<button class="btn" type="button" id="rc-continue">تابع من حيث وقفت: ${esc(continueWith.course.titleAr)}</button>`:''}
+            <a class="btn secondary" href="certificate-verify.html">التحقق من الشهادة</a>
             <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
           </div>
         </div>

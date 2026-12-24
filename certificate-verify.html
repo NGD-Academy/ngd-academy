@@ -30,6 +30,8 @@
         <li><a href="programs.html">البرامج التدريبية</a></li>
         <li><a href="events.html">الفعاليات والمعسكرات</a></li>
         <li><a href="volunteer.html">طلب التطوع</a></li>
+        <li><a href="trainer.html">انضم كمدرب</a></li>
+        <li><a href="stories.html">قصص النجاح وآراء الطلاب</a></li>
         <li><a href="login.html">بوابة الطلاب</a></li>
       </ul>
     </div>
@@ -45,7 +47,7 @@
   </div>
   <div class="footer-bottom"><p>© 2026 NGD Academy. جميع الحقوق محفوظة.</p><p dir="ltr">Student-led, Volunteer-based Educational Initiative.</p></div>
 </footer>
-<script src="assets/site.js" defer></script><script src="assets/i18n-loader.js?v=20261224-leaderboard" defer></script><script src="config/supabase-config.js"></script>
+<script src="assets/site.js" defer></script><script src="assets/i18n-loader.js?v=20261224-additions" defer></script><script src="config/supabase-config.js"></script>
 <script>
 // التحقق من قاعدة البيانات فقط: لا نعرض أي اسم أو نتيجة أو كورس من الرابط.
 const lang=(localStorage.getItem('ngd-lang')==='en')?'en':'ar';
@@ -98,4 +100,4 @@ document.getElementById('verify-form').addEventListener('submit',ev=>{
 });
 const initial=new URLSearchParams(location.search).get('serial');
 if(initial){input.value=initial;verify(initial);}
-</script></body></html>
+</script><script src="assets/site-search.js?v=20261224-sitesearch" defer></script></body></html>
