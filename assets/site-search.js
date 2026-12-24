@@ -36,9 +36,9 @@
 
   var style = document.createElement("style");
   style.textContent =
-    ".ngd-site-search-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}" +
+    ".ngd-site-search-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}" +
     ".ngd-site-search-btn:hover{border-color:#B48F4C;color:#E5C98D}" +
-    ".ngd-site-search-btn svg{width:17px;height:17px;flex:0 0 auto}" +
+    ".ngd-site-search-btn svg{width:15px;height:15px;flex:0 0 auto}" +
     ".ngd-search-overlay{position:fixed;inset:0;z-index:200;background:rgba(6,24,46,.72);display:none;padding:7vh 16px 16px}" +
     ".ngd-search-overlay.open{display:block}" +
     ".ngd-search-box{width:min(680px,100%);margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden;font-family:'IBM Plex Sans Arabic',sans-serif}" +
@@ -51,7 +51,7 @@
     ".ngd-search-hit strong{display:block;font-size:15.5px}" +
     ".ngd-search-hit span{display:block;font-size:13px;color:#4F5B66;margin-top:2px}" +
     ".ngd-search-none{color:#4F5B66;font-size:15px;margin:6px 4px}" +
-    "@media(max-width:760px){.ngd-site-search-btn{padding:8px 10px}.ngd-site-search-btn .ngd-search-label{display:none}.ngd-search-overlay{padding-top:4vh}.top{gap:8px}.top .brand{font-size:13px;gap:8px}.ngd-bar{gap:8px}.ngd-brand{font-size:13px;gap:8px}}";
+    "@media(max-width:760px){.ngd-site-search-btn{padding:6px 8px}.ngd-site-search-btn .ngd-search-label{display:none}.ngd-search-overlay{padding-top:4vh}.top{gap:8px}.top .brand{font-size:13px;gap:8px}.ngd-bar{gap:8px}.ngd-brand{font-size:13px;gap:8px}}";
   document.head.appendChild(style);
 
   var overlay = document.createElement("div");

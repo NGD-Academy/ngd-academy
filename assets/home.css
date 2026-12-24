@@ -380,7 +380,7 @@ html[dir="ltr"] .ngd-btn-gold:hover .ngd-arrow{transform:scaleX(-1) translateX(-
   .ngd-brand-mark{width:36px;height:36px;font-size:13px;flex:0 0 auto}
   .ngd-brand small{display:none}
   .ngd-actions{gap:8px;flex:0 0 auto}
-  .ngd-bar #ngd-lang-toggle{height:38px;padding:0 11px}
+  .ngd-bar #ngd-lang-toggle{height:34px;padding:0 9px}
   .ngd-bar #ngd-lang-toggle + #mobile-toggle{margin-inline-start:0}
   .ngd-menu-btn{width:40px;height:40px}
   .ngd-mobile-menu{padding-inline:16px}
