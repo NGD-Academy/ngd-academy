@@ -400,23 +400,117 @@
   </div>
 </section>
 
-<section id="volunteer-survey" class="py-20 md:py-24 bg-white border-y border-[#092342]/10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-3xl mx-auto text-center mb-12">
-      <span class="text-[15px] font-semibold tracking-wide text-[#86682F]">استبيان المتطوعين</span>
-      <h2 class="mt-3 text-3xl md:text-5xl font-bold text-[#092342]">ماذا قال متطوعونا؟</h2>
-      <p class="mt-5 text-[#4F5B66] leading-8">سألنا متطوعي الأكاديمية عن تجربتهم في التطوع، وهذه أرقام مجمعة من إجاباتهم في الاستبيان، من دون نشر أي أسماء.</p>
+<section id="volunteer-survey" class="vsurvey" style="padding:84px 0;background:#fff;border-top:1px solid rgba(9,35,66,.1);border-bottom:1px solid rgba(9,35,66,.1)">
+  <div style="max-width:80rem;margin:0 auto;padding:0 24px">
+<style>
+.vsurvey{--navy:#092342;--gold:#B48F4C;--gold-d:#86682F;--cream:#F9F7F1;--muted:#4F5B66}
+.vsurvey .vs-head{text-align:center;max-width:760px;margin:0 auto 34px}
+.vsurvey .vs-eyebrow{color:var(--gold-d);font-weight:700;font-size:15px}
+.vsurvey h2{color:var(--navy);font-size:clamp(30px,4.5vw,46px);margin:10px 0 14px;line-height:1.25}
+.vsurvey .vs-intro{color:var(--muted);line-height:1.9;font-size:17px;margin:0}
+.vsurvey .vs-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.vsurvey .vs-kpi{background:var(--cream);border:1px solid rgba(9,35,66,.1);border-radius:24px;padding:26px 16px;text-align:center}
+.vsurvey .vs-kpi strong{display:block;color:var(--navy);font-size:42px;line-height:1.15}
+.vsurvey .vs-kpi span{display:block;margin-top:8px;color:var(--muted);font-weight:700;line-height:1.7;font-size:15px}
+.vsurvey .vs-kpi.gold{background:var(--gold)}
+.vsurvey .vs-kpi.gold span{color:var(--navy)}
+.vsurvey .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.vsurvey .vs-card{background:#fff;border:1px solid rgba(9,35,66,.1);border-radius:24px;padding:26px}
+.vsurvey .vs-card h3{color:var(--navy);font-size:21px;margin:0 0 6px}
+.vsurvey .vs-card .vs-sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 18px}
+.vsurvey .vs-bar{margin-bottom:14px}
+.vsurvey .vs-bar:last-child{margin-bottom:0}
+.vsurvey .vs-bar-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:7px}
+.vsurvey .vs-bar-top b{color:var(--gold-d)}
+.vsurvey .vs-track{height:10px;background:#EFE9DC;border-radius:99px;overflow:hidden}
+.vsurvey .vs-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-d));border-radius:99px}
+.vsurvey .vs-chips{display:flex;flex-wrap:wrap;gap:9px}
+.vsurvey .vs-chip{background:var(--cream);border:1px solid rgba(9,35,66,.12);border-radius:99px;padding:8px 15px;font-weight:700;color:var(--navy);font-size:14px}
+.vsurvey .vs-chip b{color:var(--gold-d)}
+.vsurvey .vs-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.vsurvey .vs-fact{background:var(--cream);border-radius:18px;padding:18px;text-align:center}
+.vsurvey .vs-fact strong{display:block;color:var(--navy);font-size:30px}
+.vsurvey .vs-fact span{color:var(--muted);font-weight:700;font-size:14px;line-height:1.7;display:block;margin-top:5px}
+.vsurvey .vs-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.vsurvey .vs-quote{background:var(--navy);color:#fff;border-radius:24px;padding:26px;margin:0}
+.vsurvey .vs-quote p{margin:0;line-height:2;font-size:16px}
+.vsurvey .vs-quote footer{margin-top:14px;color:#F3E3B3;font-weight:700;font-size:14px}
+.vsurvey .vs-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margin:4px auto 22px;max-width:820px}
+.vsurvey .vs-cta{background:var(--navy);color:#fff;border-radius:24px;padding:30px;text-align:center}
+.vsurvey .vs-cta h3{margin:0 0 8px;font-size:22px}
+.vsurvey .vs-cta p{margin:0 0 18px;color:#D7DEE6;line-height:1.9}
+.vsurvey .vs-cta a{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:14px 34px;border-radius:10px;text-decoration:none}
+@media(max-width:900px){.vsurvey .vs-kpis{grid-template-columns:1fr 1fr}.vsurvey .vs-grid,.vsurvey .vs-quotes{grid-template-columns:1fr}}
+@media(max-width:480px){.vsurvey .vs-kpi strong{font-size:34px}.vsurvey .vs-card{padding:20px}.vsurvey .vs-facts{grid-template-columns:1fr}}
+</style>
+    <div class="vs-head">
+      <span class="vs-eyebrow">استبيان المتطوعين</span>
+      <h2>ماذا قال متطوعونا؟</h2>
+      <p class="vs-intro">سألنا متطوعي الأكاديمية عن تجربتهم بصراحة: إيه اللي عجبهم، وإيه اللي استفادوه، وليه مكملين معانا. دي إجابات اللي أكملوا الاستبيان، مجمعة من غير نشر أي أسماء.</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-5 text-center">
-      <div class="rounded-[2rem] bg-[#F9F7F1] border border-[#092342]/10 p-9"><strong class="block text-5xl text-[#092342]" dir="ltr">237</strong><span class="mt-2 block font-bold text-[#4F5B66]">متطوعًا شاركوا في الاستبيان</span></div>
-      <div class="rounded-[2rem] bg-[#F9F7F1] border border-[#092342]/10 p-9"><strong class="block text-5xl text-[#092342]" dir="ltr">179</strong><span class="mt-2 block font-bold text-[#4F5B66]">متطوعًا اختاروا الاستمرار مع الفريق</span></div>
-      <div class="rounded-[2rem] bg-[#B48F4C] text-[#092342] p-9"><strong class="block text-5xl" dir="ltr">85%</strong><span class="mt-2 block font-bold">متوسط نسبة ترشيح صديق للتطوع عند المستمرين</span></div>
+    <div class="vs-kpis">
+      <div class="vs-kpi"><strong dir="ltr">194</strong><span>متطوعًا أكملوا الاستبيان</span></div>
+      <div class="vs-kpi"><strong dir="ltr">153</strong><span>اختاروا الاستمرار مع الفريق، أي 79% من اللي أكملوا الاستبيان</span></div>
+      <div class="vs-kpi"><strong dir="ltr">92%</strong><span>ذكروا استفادة واضحة من فترتهم معنا</span></div>
+      <div class="vs-kpi gold"><strong dir="ltr">85%</strong><span>متوسط نسبة ترشيح صديق للتطوع عند المستمرين</span></div>
     </div>
-    <p class="mt-6 text-center text-[15px] leading-7 text-[#4F5B66]">الأرقام مجمعة من استبيان المتطوعين فقط، ولا تشمل أسماء أو إجابات فردية.</p>
-    <div class="mt-8 rounded-3xl bg-[#092342] text-white p-7 text-center">
-      <h3 class="text-xl font-bold">عندك قصة مع NGD Academy؟</h3>
-      <p class="mt-2 text-gray-300">كنت طالبًا أو متطوعًا معنا؟ احكِ تجربتك، ولن ننشر شيئًا إلا بإذنك.</p>
-      <a href="stories.html" class="mt-5 inline-flex items-center justify-center px-8 py-4 bg-[#B48F4C] text-[#092342] font-bold text-[15px] rounded hover:bg-[#86682F] transition shadow-lg">شارك قصتك</a>
+    <div class="vs-grid">
+      <div class="vs-card">
+        <h3>أكتر حاجات عجبتهم</h3>
+        <p class="vs-sub">نسبة اللي ذكروا كل موضوع في إجابتهم، وممكن المتطوع يذكر أكتر من حاجة.</p>
+<div class="vs-bar"><div class="vs-bar-top"><span>روح الفريق والمجتمع</span><b dir="ltr">40%</b></div><div class="vs-track"><div class="vs-fill" style="width:40%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>التنظيم والمتابعة والالتزام</span><b dir="ltr">32%</b></div><div class="vs-track"><div class="vs-fill" style="width:32%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>التعامل والدعم والتقدير</span><b dir="ltr">30%</b></div><div class="vs-track"><div class="vs-fill" style="width:30%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>الشرح والتدريب والكورسات</span><b dir="ltr">24%</b></div><div class="vs-track"><div class="vs-fill" style="width:24%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>التعلم وتطوير المهارات</span><b dir="ltr">15%</b></div><div class="vs-track"><div class="vs-fill" style="width:15%"></div></div></div>
+      </div>
+      <div class="vs-card">
+        <h3>إيه اللي استفادوه فعلًا؟</h3>
+        <p class="vs-sub">أكتر مكاسب ذكروها المتطوعون من فترة تطوعهم في الأكاديمية.</p>
+<div class="vs-bar"><div class="vs-bar-top"><span>مهارات وخبرة جديدة</span><b dir="ltr">56%</b></div><div class="vs-track"><div class="vs-fill" style="width:56%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>تنظيم وتخطيط وإدارة وقت</span><b dir="ltr">29%</b></div><div class="vs-track"><div class="vs-fill" style="width:29%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>تواصل وعلاقات وثقة</span><b dir="ltr">25%</b></div><div class="vs-track"><div class="vs-fill" style="width:25%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>عمل جماعي</span><b dir="ltr">14%</b></div><div class="vs-track"><div class="vs-fill" style="width:14%"></div></div></div>
+      </div>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-card">
+        <h3>ليه اختاروا يكملوا؟</h3>
+        <p class="vs-sub">أسباب الاستمرار عند الـ153 متطوعًا اللي اختاروا يكملوا مع الفريق.</p>
+<div class="vs-bar"><div class="vs-bar-top"><span>التعلم والاستفادة والتطور</span><b dir="ltr">59%</b></div><div class="vs-track"><div class="vs-fill" style="width:59%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>حب الفريق والمكان</span><b dir="ltr">39%</b></div><div class="vs-track"><div class="vs-fill" style="width:39%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>خبرة عملية للمستقبل</span><b dir="ltr">27%</b></div><div class="vs-track"><div class="vs-fill" style="width:27%"></div></div></div>
+<div class="vs-bar"><div class="vs-bar-top"><span>إفادة غيرهم وصناعة أثر</span><b dir="ltr">15%</b></div><div class="vs-track"><div class="vs-fill" style="width:15%"></div></div></div>
+      </div>
+      <div class="vs-card">
+        <h3>مين اللي جاوبوا؟</h3>
+        <p class="vs-sub">توزيع اللي أكملوا الاستبيان على لجان الأكاديمية.</p>
+        <div class="vs-chips">
+          <span class="vs-chip">الموارد البشرية <b dir="ltr">80</b></span>
+          <span class="vs-chip">التنظيم <b dir="ltr">33</b></span>
+          <span class="vs-chip">التصميم الجرافيكي <b dir="ltr">23</b></span>
+          <span class="vs-chip">كتابة المحتوى <b dir="ltr">22</b></span>
+          <span class="vs-chip">العلاقات العامة <b dir="ltr">14</b></span>
+          <span class="vs-chip">الميديا <b dir="ltr">11</b></span>
+          <span class="vs-chip">التعليق الصوتي <b dir="ltr">10</b></span>
+          <span class="vs-chip">التدريب <b dir="ltr">1</b></span>
+        </div>
+        <div class="vs-facts">
+          <div class="vs-fact"><strong dir="ltr">2.5</strong><span>ساعة يوميًا في المتوسط يقدر يوفرها المتطوع المستمر للأكاديمية</span></div>
+          <div class="vs-fact"><strong dir="ltr">88%</strong><span>من المستمرين قيّموا ترشيح صديق للتطوع بـ80% أو أكثر</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vs-quotes">
+      <blockquote class="vs-quote"><p>«كانت فترة لذيذة لطيفة مريحة جدًا ومفيدة، وحقيقي كنت بستنى التاسك والمناقشات كل يوم»</p><footer>متطوع في الأكاديمية — من إجابات الاستبيان</footer></blockquote>
+      <blockquote class="vs-quote"><p>«جميل جدًا اهتمامكم بتنظيم الوقت وتشجيعنا الدائم وتقدير ظروفنا»</p><footer>متطوع في الأكاديمية — من إجابات الاستبيان</footer></blockquote>
+      <blockquote class="vs-quote"><p>«والله أكتر فترة استفدت فيها واتعلمت حاجات جديدة عليا، وكان صعب أتعلمها وأنا لوحدي»</p><footer>متطوع في الأكاديمية — من إجابات الاستبيان</footer></blockquote>
+    </div>
+    <p class="vs-note">الأرقام محسوبة من أحدث رد مكتمل لكل متطوع أكمل الاستبيان، ونسب الموضوعات من تصنيف الإجابات المفتوحة. الاقتباسات قصيرة ومنقولة من الإجابات من دون أسماء.</p>
+    <div class="vs-cta">
+      <h3>عندك قصة مع NGD Academy؟</h3>
+      <p>كنت طالبًا أو متطوعًا معنا؟ احكِ تجربتك، ولن ننشر شيئًا إلا بإذنك.</p>
+      <a href="stories.html">شارك قصتك</a>
     </div>
   </div>
 </section>
@@ -612,5 +706,5 @@
       });
     });
   </script>
-<a id="back-to-top" href="#top" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n-loader.js?v=20261224-survey-fix" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/course-search-index.js?v=20261220-search,assets/course-search.js?v=20261222-readability" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script></body>
+<a id="back-to-top" href="#top" aria-label="الرجوع إلى أعلى الصفحة" style="position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;background:#092342;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(9,35,66,.25);font-size:20px">↑</a><script src="assets/i18n-loader.js?v=20261224-survey-rich" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js" defer></script><script src="config/supabase-config.js" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/course-search-index.js?v=20261220-search,assets/course-search.js?v=20261222-readability" defer></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261224-trainer" defer></script></body>
 </html>
