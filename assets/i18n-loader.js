@@ -4,7 +4,7 @@
    Arabic default costs almost nothing on mobile data. */
 (function () {
   'use strict';
-  var I18N_SRC = 'assets/i18n.js?v=20261224-group3';
+  var I18N_SRC = 'assets/i18n.js?v=20261224-leaderboard';
   var loading = false;
 
   function savedLang() {

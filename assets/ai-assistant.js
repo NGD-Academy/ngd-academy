@@ -94,10 +94,17 @@
 
   var css = document.createElement("style");
   css.textContent = [
-    "#ngd-ai-btn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:70;display:flex;align-items:center;gap:8px;",
-    "background:#092342;color:#fff;border:1px solid #B48F4C;border-radius:999px;padding:11px 18px;font:600 14px/1 inherit;",
-    "cursor:pointer;box-shadow:0 10px 24px rgba(9,35,66,.28)}",
-    "#ngd-ai-btn:hover{background:#12325c}",
+    "#ngd-ai-btn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:70;display:flex;align-items:center;gap:10px;",
+    "background:linear-gradient(135deg,#0d2f57 0%,#092342 55%,#061a33 100%);color:#fff;border:1px solid rgba(243,227,179,.35);border-radius:18px;padding:8px 16px 8px 10px;font:600 14.5px/1 inherit;",
+    "cursor:pointer;box-shadow:0 14px 34px rgba(9,35,66,.35),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease}",
+    "[dir=rtl] #ngd-ai-btn{padding:8px 10px 8px 16px}",
+    "#ngd-ai-btn:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(9,35,66,.42),inset 0 1px 0 rgba(255,255,255,.18)}",
+    "#ngd-ai-btn:active{transform:translateY(-1px) scale(.98)}",
+    "#ngd-ai-btn:focus-visible{outline:3px solid #F3E3B3;outline-offset:3px}",
+    ".ngd-ai-btn-icon{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#e6c87a,#B48F4C);color:#092342;box-shadow:0 6px 14px rgba(180,143,76,.45)}",
+    ".ngd-ai-btn-icon svg{width:20px;height:20px}",
+    ".ngd-ai-btn-dot{position:absolute;top:-3px;inset-inline-end:-3px;width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #092342}",
+    "@media(prefers-reduced-motion:reduce){#ngd-ai-btn{transition:none}#ngd-ai-btn:hover{transform:none}}",
     "#ngd-ai-panel{position:fixed;bottom:84px;inset-inline-start:20px;z-index:71;width:min(380px,calc(100vw - 32px));",
     "height:min(540px,calc(100dvh - 120px));display:none;flex-direction:column;background:#fff;color:#092342;",
     "border:1px solid rgba(9,35,66,.14);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(9,35,66,.30)}",
@@ -147,7 +154,7 @@
 
   var btn = document.createElement("button");
   btn.id = "ngd-ai-btn"; btn.type = "button";
-  btn.innerHTML = '<span aria-hidden="true">✦</span><span id="ngd-ai-btn-label"></span>';
+  btn.innerHTML = '<span class="ngd-ai-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z" fill="currentColor" stroke="none"/></svg><span class="ngd-ai-btn-dot"></span></span><span id="ngd-ai-btn-label"></span>';
   var panel = document.createElement("section");
   panel.id = "ngd-ai-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
   panel.innerHTML =

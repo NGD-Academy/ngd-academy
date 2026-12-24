@@ -209,9 +209,9 @@
           </section>
           <section class="dash-panel" aria-label="لوحة الأوائل">
             <h3>لوحة الأوائل</h3>
-            <p class="muted">أوائل كل كورس بنتيجة الامتحان النهائي. تظهر الأسماء الأولى فقط.</p>
+            <p class="muted">كل الحاصلين على شهادات بنتيجة الامتحان النهائي. تظهر الأسماء الأولى فقط.</p>
             <label class="leaderboard-picker"><span class="sr-only">اختر الكورس</span>
-              <select id="rc-leaderboard-course">${courses.map(c=>`<option value="${esc(c.id)}">${esc(c.titleAr)}</option>`).join('')}</select>
+              <select id="rc-leaderboard-course"><option value="">كل الكورسات</option>${courses.map(c=>`<option value="${esc(c.id)}">${esc(c.titleAr)}</option>`).join('')}</select>
             </label>
             <div id="rc-leaderboard"><p class="muted">جارٍ تحميل لوحة الأوائل…</p></div>
           </section>
@@ -278,13 +278,15 @@
     const show=async()=>{
       box.innerHTML='<p class="muted">جارٍ تحميل لوحة الأوائل…</p>';
       try{
-        const {data,error}=await db.from('ngd_leaderboard')
-          .select('display_name,score').eq('course_id',sel.value)
-          .order('score',{ascending:false}).limit(5);
+        let q=db.from('ngd_leaderboard')
+          .select('course_id,display_name,score,issued_at')
+          .order('score',{ascending:false}).order('issued_at',{ascending:true}).limit(200);
+        if(sel.value) q=q.eq('course_id',sel.value);
+        const {data,error}=await q;
         if(error)throw error;
         box.innerHTML=data&&data.length
-          ? `<ol class="leaderboard-list">${data.map((r,i)=>`<li><span>${i+1}. ${esc(r.display_name||'طالب')}</span><strong>${r.score}٪</strong></li>`).join('')}</ol>`
-          : '<p class="muted">لا نتائج مسجلة في هذا الكورس بعد.</p>';
+          ? `<ol class="leaderboard-list">${data.map((r,i)=>{const c=courses.find(x=>x.id===r.course_id);return `<li><span>${i+1}. ${esc(r.display_name||'طالب')}${!sel.value&&c?` <small class="muted">· ${esc(c.titleAr)}</small>`:''}</span><strong>${r.score}٪</strong></li>`}).join('')}</ol>`
+          : '<p class="muted">لا شهادات مسجلة بعد.</p>';
       }catch(_){
         box.innerHTML='<p class="muted">ستظهر لوحة الأوائل بعد تفعيل حفظ النتائج في قاعدة البيانات وإصدار أول الشهادات.</p>';
       }
