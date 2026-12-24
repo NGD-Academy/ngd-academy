@@ -13,6 +13,24 @@
   let user, profileName = '', player, currentLesson = null, timer = null, profileComplete = false, view = 'dashboard', notice = '';
   let course = null, state = null;
   let dashFilter = 'all', dashSearch = '';
+  // أيقونات ومسارات بطاقات الكورسات: نفس بطاقات صفحة البرامج (المسارات).
+  const COURSE_ICONS={
+    'content-writing':['creative','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'],
+    'ai-design':['creative','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>'],
+    'hr-session':['business','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.6 2 5.3 4.8"/>'],
+    'linkedin-session':['professional','<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 7.5v.1M12 16v-3a2.5 2.5 0 0 1 5 0v3"/>'],
+    'stress-management':['professional','<path d="M12 21s-7.5-4.6-9.5-10A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.5 11C19.5 16.4 12 21 12 21Z"/>'],
+    'ai-video-creation':['creative','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>'],
+    'programming':['technology','<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'],
+    'cv-workshop':['professional','<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'],
+    'soft-skills':['professional','<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8Z"/>'],
+    'content-writing-course':['creative','<path d="M5 4h14v16H5Z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/>'],
+    'web-development':['technology','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.1M9.5 6.5h.1M9 16.5 7 14.5l2-2M15 12.5l2 2-2 2"/>'],
+    'ai-course':['technology','<rect x="6" y="6" width="12" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>']
+  };
+  const courseIcon=c=>{const [track,paths]=COURSE_ICONS[c.id]||['professional','<circle cx="12" cy="12" r="9"/>'];
+    return {track,svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`}};
+
   const states = new Map();
   const requiredProfileFields = ['full_name','phone','country','governorate','city','education_level','current_status','interest_type'];
   const keyFor = c => `ngd-recorded-${user.id}-${c.id}`;
@@ -210,14 +228,15 @@
           <label class="dashboard-search"><span class="sr-only">ابحث باسم الكورس</span><input type="search" id="rc-course-search" placeholder="ابحث باسم الكورس…" value="${esc(dashSearch)}" autocomplete="off"></label>
         </div>
         ${summaries.length?`<div class="course-cards">${summaries.map(({course:c,state:st,progress:p,status,category})=>`
-          <article class="course-card" data-category="${category}" data-search="${esc((c.titleAr+' '+c.title).toLowerCase())}">
-            <div class="course-card-top"><span class="course-badge">${esc(c.title)}</span><span class="pill">${esc(status)}</span></div>
-            <h3>${esc(c.titleAr)}</h3>
-            <p class="muted">${esc(c.description)}</p>
-            <div class="course-meta"><span>${p.total} دروس</span><span>${durationLabel(c)}</span><span>امتحان وشهادة</span></div>
-            <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم كورس ${esc(c.titleAr)} ${p.percent}٪"><div style="width:${p.percent}%"></div></div>
-            <div class="course-card-foot"><strong>${p.done} من ${p.total} دروس مجتازة باختباراتها · ${p.percent}٪</strong>
-            <button class="btn" type="button" data-open-course="${esc(c.id)}">${st.certificate?'فتح الكورس والشهادة':p.done||status==='قيد التقدم'?'متابعة الكورس':'فتح الكورس'}</button></div>
+          <article class="course-card recorded-card" data-track="${courseIcon(c).track}" data-category="${category}" data-search="${esc((c.titleAr+' '+c.title).toLowerCase())}">
+            <div class="recorded-banner" aria-hidden="true"><span class="recorded-icon">${courseIcon(c).svg}</span><span class="recorded-brand">NGD</span></div>
+            <div class="recorded-body">
+              <h3>${esc(c.titleAr)}</h3>
+              <ul class="recorded-badges"><li>${p.total} دروس</li><li>${durationLabel(c)}</li><li class="recorded-cert">امتحان وشهادة</li><li>${esc(status)}</li></ul>
+              <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم كورس ${esc(c.titleAr)} ${p.percent}٪"><div style="width:${p.percent}%"></div></div>
+              <p class="rc-progress-label">${p.done} من ${p.total} دروس مجتازة باختباراتها · ${p.percent}٪</p>
+              <button class="btn recorded-open" type="button" data-open-course="${esc(c.id)}">${st.certificate?'فتح الكورس والشهادة':p.done||status==='قيد التقدم'?'متابعة الكورس':'فتح الكورس'}</button>
+            </div>
           </article>`).join('')}</div>
           <p class="status hidden" id="rc-no-results">لا توجد كورسات مطابقة للفلتر أو البحث الحالي.</p>`
         :'<p class="status">لا توجد كورسات مسجلة متاحة حاليًا.</p>'}
@@ -283,7 +302,6 @@
         <div class="section-title course-head"><h2>${esc(course.titleAr)}<span class="course-en" dir="ltr">${esc(course.title)}</span></h2></div>
         ${notice?`<p class="status success rc-notice" role="status">${esc(notice)}</p>`:''}
         <section class="card recorded-course">
-          <p>${esc(course.description)}</p>
           <div class="rc-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة إكمال الكورس"><div style="width:${p.percent}%"></div></div>
           <p class="rc-progress-label">أنجزت ${p.done} من ${p.total} دروس باختباراتها · ${p.percent}٪</p>
           <p class="muted small">خطوات كل درس: شاهد 90٪ على الأقل من المحاضرة، ثم اجتز اختباره القصير (5 أسئلة، والنجاح من 60٪، والإعادة متاحة) ليُفتح الدرس التالي. تقدمك وشهاداتك محفوظة على حسابك وتُسترجع عند دخولك من أي جهاز، والمشاهدة تُحسب بزمن التشغيل الفعلي فالسحب للأمام لا يحتسب.</p>
@@ -306,6 +324,7 @@
     if(state.certificate) initCertificate();
   }
   function examArea(){
+    if(state.certificate?.localOnly) return `<p class="status">شهادتك الحالية محفوظة على جهازك فقط وغير مسجلة في قاعدة بيانات الأكاديمية، فلن تظهر في لوحة الأوائل. أعد الامتحان النهائي مرة واحدة لتسجيلها رسميًا برقم تحقق.</p><button class="btn" id="rc-start-exam">إعادة الامتحان النهائي لتسجيل الشهادة</button>`;
     if(state.certificate) return `<p class="status success">لقد اجتزت الامتحان النهائي بنتيجة ${state.certificate.score}٪. شهادتك جاهزة في القسم التالي.</p>`;
     if(!allDone()) return `<button class="btn" disabled aria-disabled="true">الامتحان مقفل حتى اجتياز اختبارات جميع الدروس</button>`;
     const left=course.maxAttempts-(state.attempts||0);
@@ -390,7 +409,7 @@
       }
       const score=server.score;
       state.attempts=(state.attempts||0)+1; state.lastScore=score;
-      const newlyEarned=passed&&!state.certificate;
+      const newlyEarned=passed&&(!state.certificate||state.certificate.localOnly);
       if(passed){
         const date=server.issued_at?String(server.issued_at).slice(0,10):new Date().toISOString().slice(0,10);
         state.certificate={name:profileName||user.email,course:course.title,date,score,serial:server.serial};
@@ -540,6 +559,10 @@
           changed=true;
         }
         const cert=certs.find(x=>x.course_id===c.id);
+        // شهادة محلية فقط (أُصدرت قبل التصحيح الخادمي): غير مسجلة في
+        // ngd_certificates فلا تظهر في لوحة الأوائل ولا تُتحقق برقمها.
+        // تُعلَّم هنا ليُعرض على الطالب إعادة الامتحان النهائي لتسجيلها خادميًا.
+        if(!cert && st.certificate && !st.certificate.localOnly){st.certificate.localOnly=true;changed=true;}
         if(cert){
           st.certificate={name:cert.student_name||profileName||user.email,course:cert.course_title||c.title,
             date:String(cert.issued_at||'').slice(0,10),score:cert.score,serial:cert.serial};
