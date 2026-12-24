@@ -124,7 +124,6 @@
     const continueWith=inProgress.find(x=>x.course.id===lastId)
       || inProgress.slice().sort((a,b)=>b.progress.percent-a.progress.percent)[0] || null;
     const displayName=profileName||user.user_metadata?.full_name||user.user_metadata?.name||'';
-    const ringC=2*Math.PI*34;
     // Useful panels from real local progress only.
     const nearest=summaries.filter(x=>!x.state.certificate)
       .slice().sort((a,b)=>b.progress.percent-a.progress.percent
@@ -149,18 +148,39 @@
             <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
           </div>
         </div>
-        <div class="dashboard-overview">
-          <div class="progress-ring" role="img" aria-label="تقدمك الإجمالي ${overallPercent}٪">
-            <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="ring-track" cx="42" cy="42" r="34"></circle><circle class="ring-fill" cx="42" cy="42" r="34" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringC.toFixed(1)}" data-ring-target="${(ringC*(1-overallPercent/100)).toFixed(1)}"></circle></svg>
-            <strong>${overallPercent}٪</strong><small>تقدمك الإجمالي</small>
-          </div>
-          <div class="dashboard-stats">
-            <button type="button" class="stat-card" data-stat-filter="progress"><span>دروس مجتازة</span><strong dir="ltr">${totalDone} / ${totalLessons}</strong></button>
-            <button type="button" class="stat-card" data-stat-filter="done"><span>شهاداتي</span><strong>${certificates}</strong></button>
-            <button type="button" class="stat-card" data-stat-filter="all"><span>كل الكورسات</span><strong>${courses.length}</strong></button>
-          </div>
-          <section class="dash-panel dash-next" aria-label="خطوتك التالية">
-            <h3>خطوتك التالية</h3>
+        <div class="dashboard-cards">
+          <section class="dash-panel dash-card-certs" aria-label="شهاداتي">
+            <h3>شهاداتي</h3>
+            <p class="dash-big-number">${certificates}</p>
+            ${summaries.filter(x=>x.state.certificate).length?`<div class="dash-ranked dash-scroll">${summaries.filter(x=>x.state.certificate).map(x=>`
+              <button type="button" class="dash-ranked-row dash-cert-row" data-open-course="${esc(x.course.id)}">
+                <span class="dash-ranked-name">🎓 ${esc(x.course.titleAr)}</span>
+                <strong>${x.state.certificate.score}٪</strong>
+              </button>`).join('')}</div>`
+            : '<p class="muted">لا شهادات بعد؛ أكمل كورسًا واجتز امتحانه النهائي لتظهر شهادتك هنا.</p>'}
+          </section>
+          <section class="dash-panel dash-card-center" aria-label="متوسط النتائج">
+            <h3>متوسط النتائج</h3>
+            <p class="dash-big-number">${quizAverage===null?'—':quizAverage+'٪'}</p>
+            <p class="muted">${quizAverage===null?'اجتز أول اختبار درس لتظهر نتيجتك هنا.':`متوسط آخر نتيجة في ${quizScores.length} ${quizScores.length===1?'اختبار درس':'اختبارات دروس'}`}</p>
+          </section>
+          <button type="button" class="dash-panel dash-card-center dash-card-btn" data-stat-filter="all" aria-label="الكورسات المتاحة">
+            <h3>الكورسات المتاحة</h3>
+            <p class="dash-big-number">${courses.length}</p>
+            <p class="muted">كورسًا مسجلًا بشهادة — اضغط لعرضها كلها</p>
+          </button>
+          <section class="dash-panel dash-card-progress" aria-label="تقدمي في كل كورس">
+            <h3>تقدمي في كل كورس</h3>
+            ${ranked.length?`<div class="dash-ranked dash-scroll">${ranked.map(x=>`
+              <button type="button" class="dash-ranked-row" data-open-course="${esc(x.course.id)}">
+                <span class="dash-ranked-name">${esc(x.course.titleAr)}</span>
+                <span class="rc-progress"><span style="width:${x.progress.percent}%"></span></span>
+                <strong>${x.progress.percent}٪</strong>
+              </button>`).join('')}</div>`
+            : '<p class="muted">لم تبدأ أي كورس بعد؛ اختر كورسًا من الأسفل وابدأ أول درس.</p>'}
+          </section>
+          <section class="dash-panel dash-card-nearest" aria-label="أقرب شهادة">
+            <h3>أقرب شهادة</h3>
             ${nearest&&nearest.progress.percent>0?`
               <p class="dash-panel-main">${esc(nearest.course.titleAr)}</p>
               <p class="muted">${nearestRemaining===0
@@ -169,20 +189,10 @@
               <button class="btn" type="button" data-open-course="${esc(nearest.course.id)}">${nearestRemaining===0?'افتح الامتحان النهائي':'أكمل هذا الكورس'}</button>`
             : certificates===courses.length&&courses.length
               ? '<p class="muted">أنجزت شهادات كل الكورسات المتاحة. أحسنت!</p>'
-              : '<p class="muted">اختر كورسًا من الأسفل وابدأ أول درس.</p>'}
+              : '<p class="muted">ابدأ أول درس في أي كورس، وسيظهر هنا أقرب كورس لشهادتك الأولى.</p>'}
           </section>
         </div>
-        <div class="dashboard-panels dashboard-panels-2">
-          <section class="dash-panel" aria-label="شهاداتي">
-            <h3>شهاداتي</h3>
-            ${summaries.filter(x=>x.state.certificate).length?`<div class="dash-ranked">${summaries.filter(x=>x.state.certificate).map(x=>`
-              <button type="button" class="dash-ranked-row" data-open-course="${esc(x.course.id)}">
-                <span class="dash-ranked-name">🎓 ${esc(x.course.titleAr)}</span>
-                <strong>${x.state.certificate.score}٪</strong>
-              </button>`).join('')}</div>
-              <p class="muted">اضغط أي شهادة لفتح كورسها وتنزيلها أو مشاركتها.</p>`
-            : '<p class="muted">لا شهادات بعد؛ أكمل كورسًا واجتز امتحانه النهائي لتظهر شهادتك هنا.</p>'}
-          </section>
+        <div class="dashboard-panels dashboard-panels-1">
           <section class="dash-panel" aria-label="لوحة الأوائل">
             <h3>لوحة الأوائل</h3>
             <p class="muted">كل الحاصلين على شهادات بنتيجة الامتحان النهائي. تظهر الأسماء الأولى فقط.</p>
@@ -242,10 +252,6 @@
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
     applyDashFilter();
     loadLeaderboard();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      const ring=mount.querySelector('.ring-fill');
-      if(ring)ring.style.strokeDashoffset=ring.dataset.ringTarget;
-    }));
   }
   async function loadLeaderboard(){
     const box=document.getElementById('rc-leaderboard');

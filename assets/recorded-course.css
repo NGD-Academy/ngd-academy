@@ -225,3 +225,23 @@ button.stat-card:hover{border-color:#d9c48f;transform:translateY(-2px)}
 @media(max-width:1100px){.dashboard-overview{grid-template-columns:auto 1fr}.dash-next{grid-column:1/-1}}
 @media(max-width:900px){.dashboard-overview{grid-template-columns:1fr}.dashboard-overview .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.dashboard-overview .dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dashboard-overview .stat-card{padding:12px 4px}.dashboard-overview .stat-card strong{font-size:1.25rem}.dashboard-overview .stat-card span{font-size:.85rem}}
+
+/* لوحة الطالب: البطاقات الخمس المطلوبة فقط (2026-12-24) */
+.dashboard-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:18px 0 6px}
+.dash-card-certs,.dash-card-center{grid-column:span 2}
+.dash-card-progress,.dash-card-nearest{grid-column:span 3}
+.dash-big-number{font-size:2.1rem;font-weight:800;line-height:1.2;margin:2px 0 6px;color:#092342}
+.dash-card-center{text-align:center;display:grid;align-content:center;justify-items:center}
+.dash-card-center h3{margin-bottom:2px}
+.dash-card-center .muted{margin:0}
+button.dash-card-btn{font:inherit;cursor:pointer;width:100%;transition:border-color .15s ease,transform .15s ease}
+button.dash-card-btn:hover{border-color:#d9c48f;transform:translateY(-2px)}
+.dash-scroll{max-height:220px;overflow:auto}
+.dash-cert-row{grid-template-columns:minmax(0,1fr) 52px}
+.dash-card-nearest{display:grid;align-content:center;justify-items:start;gap:2px}
+.dash-card-nearest .btn{margin-top:8px}
+.dashboard-panels-1{grid-template-columns:1fr}
+@media(max-width:900px){.dashboard-cards{grid-template-columns:1fr 1fr}.dash-card-certs{grid-column:1/-1}.dash-card-progress,.dash-card-nearest{grid-column:1/-1}}
+@media(max-width:520px){.dashboard-cards{grid-template-columns:1fr}.dash-card-certs,.dash-card-center{grid-column:1/-1}.dash-big-number{font-size:1.8rem}}
+.dashboard-cards .dash-ranked-name{white-space:normal;line-height:1.6}
+@media(max-width:520px){.dashboard-cards .dash-ranked-row{grid-template-columns:minmax(0,1fr) 62px 42px;gap:8px;padding:8px 4px}.dashboard-cards .dash-cert-row{grid-template-columns:minmax(0,1fr) 48px}}
