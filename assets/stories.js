@@ -1,11 +1,70 @@
 /* نموذج قصص النجاح: يحفظ في جدول ngd_success_stories بقاعدة بيانات الأكاديمية */
 (function () {
   "use strict";
+  function lang() { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; }
+  /* قصص مختارة: لا تضف أي قصة هنا إلا بعد مراجعتها والحصول على إذن
+     صاحبها بالنشر. كل قصة: الاسم (أو «متطوع» عند النشر دون اسم)،
+     الدور أو الكورس، جملة قصيرة، ونص القصة — بالعربية والإنجليزية.
+     ما دامت القائمة فارغة يبقى مكان القصص مخفيًا ويظهر نص الانتظار. */
+  var SELECTED_STORIES = [
+    /* { name: { ar: "", en: "" }, role: { ar: "", en: "" },
+         quote: { ar: "", en: "" }, story: { ar: "", en: "" } } */
+  ];
+  function renderSelectedStories() {
+    var grid = document.getElementById("selected-stories-grid");
+    var empty = document.getElementById("selected-stories-empty");
+    if (!grid) return;
+    var stories = SELECTED_STORIES.filter(function (s) {
+      return s && s.story && (s.story.ar || s.story.en);
+    });
+    grid.textContent = "";
+    if (!stories.length) {
+      grid.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    var l = lang();
+    stories.forEach(function (s) {
+      function pick(field) {
+        if (!field) return "";
+        return field[l] || field.ar || field.en || "";
+      }
+      var card = document.createElement("article");
+      card.className = "card selected-story-card";
+      var quote = pick(s.quote);
+      if (quote) {
+        var bq = document.createElement("blockquote");
+        bq.textContent = quote;
+        card.appendChild(bq);
+      }
+      var p = document.createElement("p");
+      p.textContent = pick(s.story);
+      card.appendChild(p);
+      var name = pick(s.name);
+      var role = pick(s.role);
+      if (name || role) {
+        var footer = document.createElement("footer");
+        footer.textContent = name;
+        if (role) {
+          var span = document.createElement("span");
+          span.textContent = role;
+          footer.appendChild(span);
+        }
+        card.appendChild(footer);
+      }
+      grid.appendChild(card);
+    });
+    grid.hidden = false;
+    if (empty) empty.hidden = true;
+  }
+  renderSelectedStories();
+  if (window.MutationObserver) {
+    new MutationObserver(renderSelectedStories).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
   var form = document.getElementById("stories-form");
   if (!form) return;
   var status = document.getElementById("stories-status");
   var submit = document.getElementById("stories-submit");
-  function lang() { return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar"; }
   var T = {
     ar: {
       sending: "جارٍ إرسال قصتك…",
