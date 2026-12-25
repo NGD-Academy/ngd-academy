@@ -21,33 +21,33 @@
       titles: ['Fresh Graduate', 'Junior Specialist', 'Trainee'],
       titlesAr: ['خريج حديث', 'أخصائي مبتدئ', 'متدرب'],
       summaries: {
-        ar: ['خريج حديث منظم وسريع التعلم، أبحث عن فرصة بداية مهنية أطبق فيها مهاراتي وأطوّرها داخل فريق عمل محترف.',
-             'شخص ملتزم ودقيق، أجيد العمل الجماعي وإدارة الوقت، وأطوّر مهاراتي باستمرار من خلال كورسات تدريبية معتمدة.'],
-        en: ['Organized, fast-learning fresh graduate seeking an entry-level opportunity to apply and grow my skills within a professional team.',
-             'Committed and detail-oriented, strong in teamwork and time management, continuously developing my skills through certified training courses.'] },
+        ar: ['خريج حديث منظم وسريع التعلم، أجيد إدارة الوقت والعمل ضمن فريق، وأبحث عن فرصة بداية مهنية أطبّق فيها مهاراتي وأطوّرها بشكل مستمر.',
+             'شخص ملتزم ودقيق في متابعة المهام والمواعيد، أطوّر مهاراتي باستمرار من خلال تدريب عملي وكورسات معتمدة، وأحرص على جودة العمل وإنجازه في وقته.'],
+        en: ['Organized, fast-learning fresh graduate with strong time-management and teamwork skills, seeking an entry-level role where I can apply my skills and keep developing them.',
+             'Committed and detail-oriented professional who follows tasks through to completion, continuously building skills through hands-on training and certified courses.'] },
       bullets: {
-        ar: ['نظّمت مهام يومية وتابعت تنفيذها بدقة والتزام بالمواعيد', 'تعاونت مع فريق عمل لإنجاز مهام مشتركة وتحقيق أهداف محددة', 'استخدمت أدوات رقمية لتنظيم البيانات ومتابعة التقدم'],
-        en: ['Organized daily tasks and followed up on execution accurately and on time', 'Collaborated with a team to complete shared tasks and meet defined goals', 'Used digital tools to organize data and track progress'] },
+        ar: ['نظّمت المهام اليومية وتابعت تنفيذها حتى الإنجاز مع الالتزام بالمواعيد', 'تعاونت مع فريق العمل لإنجاز مهام مشتركة وتحقيق الأهداف المطلوبة في مواعيدها', 'استخدمت Excel والأدوات الرقمية لتنظيم البيانات ومتابعة التقدم وإعداد تقارير بسيطة'],
+        en: ['Organized daily tasks and followed them through to completion, meeting deadlines consistently', 'Collaborated with team members to deliver shared tasks and meet agreed goals on schedule', 'Used Excel and digital tools to organize data, track progress and prepare simple reports'] },
       skills: ['Microsoft Excel', 'Microsoft Word', 'Time Management', 'Teamwork', 'Communication', 'Problem Solving', 'Data Entry', 'Email Writing'] },
     programming: { ar: 'برمجة وتطوير ويب', en: 'Programming & web development',
       titles: ['Junior Web Developer', 'Front-End Developer', 'Software Developer Trainee'],
       titlesAr: ['مطوّر ويب مبتدئ', 'مطوّر واجهات أمامية', 'متدرب تطوير برمجيات'],
       summaries: {
-        ar: ['مطوّر ويب مبتدئ أبني صفحات وتطبيقات ويب متجاوبة باستخدام HTML وCSS وJavaScript، وأطوّر مهاراتي بمشاريع عملية مستمرة.',
+        ar: ['مطوّر واجهات أمامية أبني صفحات ويب متجاوبة وسريعة باستخدام HTML وCSS وJavaScript، مع اهتمام بتجربة المستخدم ونظافة الكود وقابليته للتطوير.',
              'مهتم بتطوير البرمجيات وحل المشكلات بالكود، أجيد أساسيات البرمجة وبناء واجهات استخدام نظيفة وسريعة.'],
-        en: ['Junior web developer building responsive websites and web apps with HTML, CSS and JavaScript, growing through continuous hands-on projects.',
+        en: ['Front-end developer building responsive, fast web pages with HTML, CSS and JavaScript, with attention to user experience and clean, maintainable code.',
              'Passionate about software development and solving problems with code, with solid programming fundamentals and clean, fast user interfaces.'] },
       bullets: {
-        ar: ['بنيت صفحات ويب متجاوبة تعمل على الموبايل والكمبيوتر', 'حوّلت تصميمات جاهزة إلى كود HTML وCSS نظيف ومنظم', 'استخدمت Git لإدارة نسخ المشروع ومتابعة التعديلات'],
-        en: ['Built responsive web pages that work on mobile and desktop', 'Turned ready designs into clean, organized HTML and CSS code', 'Used Git for version control and tracking project changes'] },
+        ar: ['بنيت صفحات ويب متجاوبة تعمل بكفاءة على الموبايل والتابلت والكمبيوتر', 'حوّلت تصميمات جاهزة إلى كود HTML وCSS نظيف ومنظم', 'استخدمت Git لإدارة نسخ المشروع ومتابعة التعديلات'],
+        en: ['Built responsive web pages that work smoothly on mobile, tablet and desktop', 'Turned ready designs into clean, organized HTML and CSS code', 'Used Git for version control and tracking project changes'] },
       skills: ['HTML', 'CSS', 'JavaScript', 'Git', 'GitHub', 'Responsive Design', 'Python', 'Problem Solving', 'REST API', 'VS Code'] },
     design: { ar: 'تصميم وجرافيك', en: 'Design & graphics',
       titles: ['Junior Graphic Designer', 'Social Media Designer', 'AI Design Specialist'],
       titlesAr: ['مصمم جرافيك مبتدئ', 'مصمم سوشيال ميديا', 'أخصائي تصميم بالذكاء الاصطناعي'],
       summaries: {
-        ar: ['مصمم جرافيك أبتكر تصميمات سوشيال ميديا جذابة بأدوات التصميم والذكاء الاصطناعي، مع اهتمام بالهوية البصرية وتناسق الألوان.',
+        ar: ['مصمم جرافيك أبتكر تصميمات سوشيال ميديا جذابة ومتسقة مع الهوية البصرية، باستخدام أدوات التصميم الحديثة والذكاء الاصطناعي لتسريع التنفيذ دون التأثير على الجودة.',
              'مصمم مبدع سريع التنفيذ، أحوّل الأفكار إلى تصميمات واضحة تخدم هدف التسويق وتلفت انتباه الجمهور.'],
-        en: ['Graphic designer creating eye-catching social media designs with design and AI tools, with strong attention to visual identity and color harmony.',
+        en: ['Graphic designer creating eye-catching, on-brand social media designs with modern design and AI tools, delivering fast without compromising quality.',
              'Creative, fast designer turning ideas into clear designs that serve marketing goals and capture audience attention.'] },
       bullets: {
         ar: ['صمّمت منشورات سوشيال ميديا بهوية بصرية موحدة', 'استخدمت أدوات ذكاء اصطناعي لتوليد أفكار وتصميمات أسرع', 'عدّلت التصميمات بناءً على ملاحظات العميل حتى الاعتماد النهائي'],
@@ -57,9 +57,9 @@
       titles: ['Content Writer', 'Social Media Specialist', 'Digital Marketing Trainee'],
       titlesAr: ['كاتب محتوى', 'أخصائي سوشيال ميديا', 'متدرب تسويق رقمي'],
       summaries: {
-        ar: ['كاتب محتوى أكتب منشورات ومقالات تسويقية تجذب الجمهور وتخدم هدف العلامة التجارية، مع فهم لأساسيات التسويق الرقمي.',
+        ar: ['كاتب محتوى أكتب منشورات ومقالات تسويقية واضحة تجذب الجمهور المستهدف وتخدم أهداف العلامة التجارية، مع فهم عملي لأساسيات التسويق الرقمي وتحليل الأداء.',
              'متخصص سوشيال ميديا مبتدئ، أخطط للمحتوى وأكتبه وأتابع تفاعل الجمهور لتحسين النتائج باستمرار.'],
-        en: ['Content writer creating marketing posts and articles that engage audiences and serve brand goals, with solid digital marketing fundamentals.',
+        en: ['Content writer creating clear marketing posts and articles that engage the target audience and serve brand goals, grounded in digital marketing and performance analysis.',
              'Junior social media specialist who plans and writes content and tracks audience engagement to continuously improve results.'] },
       bullets: {
         ar: ['كتبت محتوى سوشيال ميديا زاد تفاعل الجمهور مع الصفحة', 'أعددت خطة محتوى شهرية بأفكار متنوعة لكل منصة', 'حلّلت أداء المنشورات وعدّلت الأسلوب بناءً على النتائج'],
@@ -69,9 +69,9 @@
       titles: ['HR Trainee', 'HR Coordinator', 'Administrative Assistant'],
       titlesAr: ['متدرب موارد بشرية', 'منسق موارد بشرية', 'مساعد إداري'],
       summaries: {
-        ar: ['مهتم بمجال الموارد البشرية، أجيد التنظيم والتواصل ومتابعة المهام، وأطوّر مهاراتي في التوظيف والتدريب وإدارة الأفراد.',
+        ar: ['أخصائي موارد بشرية مبتدئ، أجيد التنظيم والتواصل ومتابعة ملفات الموظفين، وأطوّر مهاراتي في التوظيف والتدريب وإدارة شؤون الأفراد.',
              'شخص منظم ودقيق في الأعمال الإدارية، أتابع الملفات والمواعيد وأدعم فرق العمل لتحقيق أهدافها بكفاءة.'],
-        en: ['Interested in human resources, strong in organization, communication and follow-up, developing skills in recruitment, training and people management.',
+        en: ['Junior HR specialist, strong in organization, communication and employee-file follow-up, developing skills in recruitment, training and people operations.',
              'Organized and accurate in administrative work, tracking files and schedules and supporting teams to achieve their goals efficiently.'] },
       bullets: {
         ar: ['تابعت ملفات وبيانات منظمة وحافظت على تحديثها باستمرار', 'نسّقت مواعيد واجتماعات وتابعت تنفيذ القرارات', 'ساعدت في تنظيم فعاليات وتدريبات ومتابعة الحضور'],
@@ -81,9 +81,9 @@
       titles: ['Business Development Trainee', 'Operations Assistant', 'Customer Support Specialist'],
       titlesAr: ['متدرب تطوير أعمال', 'مساعد عمليات', 'أخصائي دعم عملاء'],
       summaries: {
-        ar: ['مهتم بتطوير الأعمال وخدمة العملاء، أجيد التواصل والإقناع وحل المشكلات، وأبحث عن فرصة للنمو داخل شركة طموحة.',
+        ar: ['متخصص تطوير أعمال وخدمة عملاء مبتدئ، أجيد التواصل وحل المشكلات ومتابعة طلبات العملاء، وأبحث عن فرصة للنمو وتحقيق نتائج قابلة للقياس.',
              'شخص عملي منظم، أفهم أساسيات إدارة الأعمال والتسويق، وأركز على تحقيق نتائج قابلة للقياس.'],
-        en: ['Interested in business development and customer service, strong in communication, persuasion and problem solving, seeking growth in an ambitious company.',
+        en: ['Junior business development and customer-service specialist, strong in communication, problem solving and customer follow-up, focused on measurable results.',
              'Practical and organized, with business management and marketing fundamentals, focused on measurable results.'] },
       bullets: {
         ar: ['تواصلت مع عملاء وتابعت طلباتهم حتى إتمامها بنجاح', 'ساعدت في تنظيم عمليات يومية وتقليل الأخطاء والتأخير', 'أعددت تقارير متابعة بسيطة لقياس الأداء والنتائج'],
@@ -93,7 +93,7 @@
 
   const STOP = new Set(('the and for with you your are will this that from need needs looking join seeking responsibilities qualifications preferred plus ideal candidate role job work working knowledge understanding familiarity proficiency including include includes related field degree bachelor university apply application opportunity position department company business clients customers services solutions support ensure ensure deliver drive help build develop design create manage maintain provide perform assist collaborate have has our their they them then than into about work team years year experience skills ability strong good excellent required requirements job role candidate including using use used day days per all any can who what when where which while within across plus etc able well must should would could may also more most other such only over under between through during before after each both few own same so too very just'.split(' '))
     .concat('في من إلى على أن إن ما لا لم لن هو هي كان كانت يكون تكون مع عن عند لدى بين غير كل أي هذا هذه ذلك تلك الذي التي الذين وهو وهي كما لقد قد يتم تم تكون يكون لديك لديه لديها نحن أنت أنتم خبرة سنوات سنة العمل فريق مهارات قدرة جيد ممتاز مطلوب وظيفة مرشح شامل استخدام يوم أيام'.split(' ')));
-  const VERBS = /^(built|designed|wrote|organized|managed|developed|created|led|improved|increased|reduced|coordinated|prepared|analyzed|used|helped|tracked|communicated|بنيت|صمّمت|صممت|كتبت|نظّمت|نظمت|أدرت|طوّرت|طورت|أنشأت|قُدت|حسّنت|حسنت|زدت|قلّلت|نسّقت|نسقت|أعددت|حلّلت|حللت|استخدمت|ساعدت|تابعت|تواصلت|حوّلت|عدّلت|تعاونت)/i;
+  const VERBS = /^(built|designed|wrote|organized|managed|developed|created|led|improved|increased|reduced|coordinated|prepared|analyzed|used|helped|tracked|communicated|directed|delivered|achieved|trained|launched|automated|cleaned|conducted|implemented|produced|supported|maintained|handled|resolved|planned|executed|supervised|generated|optimized|streamlined|بنيت|صمّمت|صممت|كتبت|نظّمت|نظمت|أدرت|طوّرت|طورت|أنشأت|قُدت|قدت|حسّنت|حسنت|زدت|قلّلت|قللت|نسّقت|نسقت|أعددت|حلّلت|حللت|استخدمت|ساعدت|تابعت|تواصلت|حوّلت|حوّلت|عدّلت|عدلت|تعاونت|حققت|قدمت|قدّمت|دربت|درّبت|أطلقت|نفذت|نفّذت|أشرفت|أنتجت|جهزت|راجعت|طورت)/i;
 
   let user = null, certs = [], state = null;
 
@@ -102,11 +102,29 @@
     linkedin: '', github: '', portfolio: '', summary: '',
     experience: [{ role: '', company: '', period: '', bullets: '' }],
     education: [{ degree: '', school: '', period: '' }],
-    skills: [], extraSkills: '', languages: '', jobAd: '', includeCerts: {}, uploadMeta: null
+    skills: [], extraSkills: '', languages: '', extraCerts: '', jobAd: '', includeCerts: {}, uploadMeta: null
   });
   const key = () => `ngd-cv-${user.id}`;
   const save = () => { try { localStorage.setItem(key(), JSON.stringify(state)); } catch (_) {} };
-  const skillsList = () => [...state.skills, ...state.extraSkills.split(/[,،\n]/).map(s => s.trim()).filter(Boolean)];
+  const splitTopLevel = (txt, seps = ',،;\n') => {
+    const out = []; let depth = 0, cur = '';
+    for (const ch of String(txt || '')) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth = Math.max(0, depth - 1);
+      if (depth === 0 && seps.includes(ch)) { if (cur.trim()) out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  };
+  const skillsList = () => {
+    const seen = new Set(), out = [];
+    [...state.skills, ...splitTopLevel(state.extraSkills)].forEach(x => {
+      const v = String(x).replace(/\.+$/, '').trim(), k = v.toLowerCase();
+      if (v && !seen.has(k)) { seen.add(k); out.push(v); }
+    });
+    return out;
+  };
   const includedCerts = () => certs.filter(c => state.includeCerts[c.id] !== false);
 
   function cvText() {
@@ -119,9 +137,11 @@
         ...e.bullets.split('\n').map(b => b.trim()).filter(Boolean).map(b => '- ' + b)].join('\n')).join('\n'));
     sec('التعليم', 'Education', state.education.filter(e => e.degree || e.school)
       .map(e => `${e.degree}${e.school ? ' — ' + e.school : ''}${e.period ? ' (' + e.period + ')' : ''}`).join('\n'));
-    sec('المهارات', 'Skills', skillsList().join(' · '));
-    sec('الشهادات', 'Certificates', includedCerts()
-      .map(c => `${c.title} — NGD Academy${c.score ? ' · ' + c.score + '%' : ''}${c.date ? ' · ' + c.date : ''}${c.serial ? ' · ' + (L ? 'Verification' : 'رقم التحقق') + ': ' + c.serial : ''}`).join('\n'));
+    sec('المهارات', 'Skills', skillsList().join(', '));
+    sec('الشهادات', 'Certificates', [
+      ...includedCerts().map(c => `${c.title} — NGD Academy${c.score ? ' · ' + c.score + '%' : ''}${c.date ? ' · ' + c.date : ''}${c.serial ? ' · ' + (L ? 'Verification' : 'رقم التحقق') + ': ' + c.serial : ''}`),
+      ...String(state.extraCerts || '').split('\n').map(x => x.trim()).filter(Boolean)
+    ].join('\n'));
     sec('اللغات', 'Languages', state.languages);
     return parts.filter(x => x !== undefined).join('\n').trim();
   }
@@ -299,104 +319,344 @@
 
   function previewHtml() {
     const L = cvEn();
-    const contact = [state.email, state.phone, state.city, state.linkedin, state.github, state.portfolio].filter(Boolean).join(' | ');
-    const sec = (title, body) => body ? `<h2>${title}</h2>${body}` : '';
-    const exp = state.experience.filter(e => e.role || e.company).map(e => `
-      <div class="cv-item-head"><span>${esc(e.role)}${e.company ? ' — ' + esc(e.company) : ''}</span><span>${esc(e.period)}</span></div>
-      ${e.bullets.trim() ? `<ul>${e.bullets.split('\n').map(s => s.trim()).filter(Boolean).map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}`).join('');
-    const edu = state.education.filter(e => e.degree || e.school).map(e => `
-      <div class="cv-item-head"><span>${esc(e.degree)}</span><span>${esc(e.period)}</span></div>
-      ${e.school ? `<p class="cv-item-sub">${esc(e.school)}</p>` : ''}`).join('');
-    const certHtml = includedCerts().map(c => `
-      <div class="cv-item-head"><span>${esc(c.title)} — NGD Academy</span><span>${esc(c.date || '')}</span></div>
-      <p class="cv-item-sub">${L ? 'Certificate' : 'شهادة'}${c.score ? ` · ${c.score}%` : ''}${c.serial ? ` · ${L ? 'Verification' : 'رقم التحقق'}: ${esc(c.serial)}` : ''}</p>`).join('');
-    return `<div class="cv-preview" dir="${L ? 'ltr' : 'rtl'}">
-      <h1>${esc(state.name || (L ? 'Your Name' : 'اسمك'))}</h1>
-      ${state.title ? `<p class="cv-role">${esc(state.title)}</p>` : ''}
-      ${contact ? `<p class="cv-contact" dir="auto">${esc(contact)}</p>` : ''}
-      ${sec(L ? 'Professional Summary' : 'الملخص المهني', state.summary.trim() ? `<p>${esc(state.summary)}</p>` : '')}
+    const contactParts = [
+      state.email && `<span dir="ltr">${esc(state.email)}</span>`,
+      state.phone && `<span dir="ltr">${esc(state.phone)}</span>`,
+      state.city && `<span>${esc(state.city)}</span>`,
+      state.linkedin && `<span dir="ltr">${esc(state.linkedin.replace(/^https?:\/\//, ''))}</span>`,
+      state.github && `<span dir="ltr">${esc(state.github.replace(/^https?:\/\//, ''))}</span>`,
+      state.portfolio && state.portfolio !== state.github && `<span dir="ltr">${esc(state.portfolio.replace(/^https?:\/\//, ''))}</span>`
+    ].filter(Boolean);
+    const sec = (title, body) => body ? `<section class="cv-sec"><h2>${title}</h2>${body}</section>` : '';
+    const entry = (head, period, sub, bullets) => `
+      <div class="cv-entry-block">
+        <div class="cv-item-head"><span class="cv-item-title">${head}</span>${period ? `<span class="cv-period"><bdi>${esc(period)}</bdi></span>` : ''}</div>
+        ${sub ? `<p class="cv-item-sub">${sub}</p>` : ''}
+        ${bullets && bullets.length ? `<ul>${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    const exp = state.experience.filter(e => e.role || e.company).map(e => entry(
+      `${esc(e.role)}${e.company ? ` <span class="cv-company">— ${esc(e.company)}</span>` : ''}`,
+      e.period, '',
+      e.bullets.split('\n').map(x => x.trim()).filter(Boolean))).join('');
+    const edu = state.education.filter(e => e.degree || e.school).map(e => entry(
+      esc(e.degree), e.period, e.school ? esc(e.school) : '', [])).join('');
+    const certItems = [
+      ...includedCerts().map(c => `${c.title} — NGD Academy${c.score ? ` (${c.score}%)` : ''}${c.date ? ` · ${c.date}` : ''}${c.serial ? ` · ${L ? 'Verification' : 'رقم التحقق'}: ${c.serial}` : ''}`),
+      ...String(state.extraCerts || '').split('\n').map(x => x.trim()).filter(Boolean)
+    ];
+    const skills = skillsList();
+    return `<article class="cv-preview" dir="${L ? 'ltr' : 'rtl'}" lang="${L ? 'en' : 'ar'}">
+      <header class="cv-head">
+        <h1>${esc(state.name || (L ? 'Your Name' : 'اسمك'))}</h1>
+        ${state.title ? `<p class="cv-role">${esc(state.title)}</p>` : ''}
+        ${contactParts.length ? `<p class="cv-contact">${contactParts.join('<span class="cv-sep">|</span>')}</p>` : ''}
+      </header>
+      ${sec(L ? 'Professional Summary' : 'الملخص المهني', state.summary.trim() ? `<p class="cv-summary">${esc(state.summary.trim())}</p>` : '')}
       ${sec(L ? 'Experience' : 'الخبرة', exp)}
       ${sec(L ? 'Education' : 'التعليم', edu)}
-      ${sec(L ? 'Skills' : 'المهارات', skillsList().length ? `<p>${esc(skillsList().join(' · '))}</p>` : '')}
-      ${sec(L ? 'Certificates' : 'الشهادات', certHtml)}
-      ${sec(L ? 'Languages' : 'اللغات', state.languages.trim() ? `<p>${esc(state.languages)}</p>` : '')}
-    </div>`;
+      ${sec(L ? 'Skills' : 'المهارات', skills.length ? `<ul class="cv-skills">${skills.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')}
+      ${sec(L ? 'Certificates' : 'الشهادات', certItems.length ? `<ul class="cv-certs">${certItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')}
+      ${sec(L ? 'Languages' : 'اللغات', state.languages.trim() ? `<p>${esc(state.languages.trim())}</p>` : '')}
+    </article>`;
   }
 
   /* ===== Upload an existing CV (PDF / Word) — parsed on the student's
      device only; the file is never sent to any server ===== */
   const SECTION_HEADS = [
-    ['summary', /^(professional summary|summary|profile|objective|about me|الملخص المهني|ملخص مهني|الملخص|نبذة عني|نبذة|الهدف المهني|الهدف)(?=$|[:：\s\-–—])/i],
-    ['experience', /^(work experience|professional experience|experience|employment history|الخبرة العملية|الخبرات العملية|الخبرة المهنية|الخبرة|الخبرات|التدريب العملي|التدريب)(?=$|[:：\s\-–—])/i],
-    ['education', /^(education|academic background|التعليم|المؤهل الدراسي|المؤهلات الدراسية|المؤهل العلمي|المؤهل)(?=$|[:：\s\-–—])/i],
-    ['skills', /^(technical skills|core skills|skills|المهارات التقنية|المهارات الفنية|المهارات الشخصية|المهارات)(?=$|[:：\s\-–—])/i],
-    ['languages', /^(languages|اللغات)(?=$|[:：\s\-–—])/i],
-    ['certificates', /^(certificates|certifications|courses|الشهادات والدورات|الشهادات|الدورات التدريبية|الدورات)(?=$|[:：\s\-–—])/i],
-    ['projects', /^(projects|المشاريع)(?=$|[:：\s\-–—])/i]
+    ['summary', /^(professional summary|career summary|summary|profile|professional profile|career objective|objective|about me|about|الملخص المهني|ملخص مهني|الملخص|نبذة تعريفية|نبذة عني|نبذة|الهدف المهني|الهدف الوظيفي|الهدف)$/i],
+    ['experience', /^(work experience|professional experience|employment history|work history|leadership (&|and) volunteer experience|volunteer leadership experience|leadership experience|volunteer experience|volunteering|internships? (&|and) practical training|internships?|practical training|training experience|experience|الخبرة العملية|الخبرات العملية|الخبرة المهنية|الخبرة|الخبرات|العمل التطوعي والقيادة|القيادة والعمل التطوعي|العمل التطوعي|التدريب العملي|التدريب والخبرة|التدريب)$/i],
+    ['education', /^(education|academic background|academic qualifications|educational background|التعليم|المؤهل الدراسي|المؤهلات الدراسية|المؤهل العلمي|المؤهل|الخلفية الأكاديمية)$/i],
+    ['skills', /^(technical skills|core skills|key skills|skills (&|and) tools|professional skills|skills|المهارات التقنية|المهارات الفنية|المهارات الأساسية|المهارات الشخصية|المهارات)$/i],
+    ['languages', /^(languages|language skills|اللغات|مهارات اللغة)$/i],
+    ['certificates', /^(certifications? (&|and) professional development|certificates? (&|and) courses|courses (&|and) certificates?|certifications?|certificates?|professional development|courses|الشهادات والدورات التدريبية|الشهادات والدورات|الشهادات|الدورات التدريبية|الدورات|التطوير المهني)$/i],
+    ['projects', /^(technical projects|key projects|projects|المشاريع التقنية|المشاريع|مشاريع)$/i],
+    ['other', /^(achievements|awards (&|and) honou?rs|awards|honou?rs|interests|hobbies|references|publications|الإنجازات|الجوائز والتكريم|الجوائز|الاهتمامات|الهوايات|المراجع|المنشورات)$/i]
   ];
-  const GOVS = 'القاهرة الجيزة الإسكندرية الاسكندرية أسيوط اسيوط المنصورة الدقهلية طنطا الغربية المنوفية الشرقية الزقازيق بنها القليوبية الفيوم بني سويف المنيا سوهاج قنا الأقصر أسوان البحر الأحمر بورسعيد الإسماعيلية السويس دمياط كفر الشيخ البحيرة مطروح شمال سيناء جنوب سيناء الوادي الجديد Cairo Giza Alexandria Asyut Assiut Mansoura Tanta Zagazig Fayoum Minya Sohag Qena Luxor Aswan Port Said Ismailia Suez Damietta'.split(' ');
-  const DATE_RE = /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(19|20)\d{2}\s*(?:[-–—]|to|إلى|حتى)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?((19|20)\d{2}|present|current|now|حتى الآن|الآن)/i;
+  const GOVS = 'القاهرة الجيزة الإسكندرية الاسكندرية أسيوط اسيوط المنصورة الدقهلية طنطا الغربية المنوفية الشرقية الزقازيق بنها القليوبية الفيوم بني سويف المنيا سوهاج قنا الأقصر أسوان بورسعيد الإسماعيلية السويس دمياط كفر الشيخ البحيرة مطروح Cairo Giza Alexandria Asyut Assiut Mansoura Tanta Zagazig Fayoum Minya Sohag Qena Luxor Aswan Suez Damietta'.split(' ');
+  const MONTH = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر';
+  const DATE_RE = new RegExp(`((?:${MONTH})\\s*)?(19|20)\\d{2}\\s*(?:[-–—]|to|إلى|حتى)\\s*((?:${MONTH})\\s*)?((19|20)\\d{2}|present|current|now|حتى الآن|الآن)`, 'i');
+  const SINGLE_DATE_RE = new RegExp(`((?:${MONTH})\\s+)?(19|20)\\d{2}`, 'i');
 
+  /* Fix spacing artifacts PDF extractors leave inside words/numbers/URLs */
+  function fixArtifacts(text) {
+    let out = String(text || '').normalize('NFKC').replace(/[\u200e\u200f\u202a-\u202e]/g, '');
+    out = out.replace(/(\d)\s*,\s*(\d{3}\b)/g, '$1,$2');            // 5 ,000 -> 5,000
+    out = out.replace(/(\d)\s+\+/g, '$1+');                          // 180,000 + -> 180,000+
+    out = out.replace(/[ \t]+([,.;:!?%])/g, '$1');                  // space before punctuation
+    out = out.replace(/([A-Za-z])[ \t]+-[ \t]+([A-Za-z])/g, '$1-$2'); // hands - on -> hands-on
+    out = out.replace(/([A-Za-z])[ \t]+-[ \t]+([A-Za-z])/g, '$1-$2');
+    out = out.replace(/([\w.-]+@[\w.-]+)[ \t]+/g, '$1 ');
+    /* Re-join URLs broken at hyphens/slashes: linkedin.com/in/shehab -ibrahim-sayed */
+    out = out.replace(/((?:linkedin|github)\.com\/[\w\-/]+)[ \t]*-[ \t]*/gi, '$1-');
+    out = out.replace(/((?:linkedin|github)\.com)[ \t]*\/[ \t]*/gi, '$1/');
+    out = out.replace(/(www\.)[ \t]+/gi, '$1');
+    return out;
+  }
   function cleanLines(text) {
-    return String(text || '').replace(/\r/g, '\n').split('\n')
+    return fixArtifacts(text).replace(/\r/g, '\n').split('\n')
       .map(l => l.replace(/[\u00a0\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim())
-      .filter(l => l && !/^[-_=•·]{3,}$/.test(l));
+      .filter(l => l && !/^[-_=•·]{3,}$/.test(l) && !/^\d{1,2}$/.test(l));
+  }
+  const isBulletLine = l => /^[-•·*▪◦–—]\s+/.test(l) || /^[•·▪◦]/.test(l);
+  const stripBullet = l => l.replace(/^[-•·*▪◦–—]\s*/, '').trim();
+  function headingOf(line) {
+    const bare = line.replace(/[:：]\s*$/, '').replace(/\s*\((continued|cont\.?)\)$/i, '').trim();
+    if (bare.length > 60 || isBulletLine(line)) return null;
+    const hit = SECTION_HEADS.find(([, re]) => re.test(bare));
+    if (hit) return hit[0];
+    if (/[؀-ۿ]/.test(bare) && bare.length >= 4 && bare.length <= 30) {
+      const known = [
+        ['summary', 'الملخص المهني'], ['experience', 'الخبرة العملية'], ['education', 'التعليم'],
+        ['skills', 'المهارات'], ['languages', 'اللغات'], ['certificates', 'الشهادات'],
+        ['projects', 'المشاريع'], ['experience', 'التدريب العملي'], ['certificates', 'الدورات التدريبية']
+      ];
+      const dist = (a, b) => {
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+            d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        return d[a.length][b.length];
+      };
+      const best = known.map(([k, v]) => [k, dist(bare, v)]).sort((a, b) => a[1] - b[1])[0];
+      if (best && best[1] <= 2) return best[0];
+    }
+    /* Unknown ALL-CAPS heading: start a throwaway section so its lines
+       never pollute the previous real section */
+    const letters = bare.replace(/[^A-Za-z]/g, '');
+    if (letters.length >= 4 && letters === letters.toUpperCase() &&
+        bare.split(/\s+/).length <= 6 && !/[.،,]$/.test(bare) && !/\d{4}/.test(bare) &&
+        !/^(CV|RESUME|CURRICULUM VITAE)$/i.test(bare)) return 'other';
+    return null;
   }
   function splitSections(lines) {
     const sections = { head: [] }, found = [];
     let cur = 'head';
     lines.forEach(line => {
-      const bare = line.replace(/[:：]$/, '').trim();
-      const hit = bare.length <= 45 && SECTION_HEADS.find(([, re]) => re.test(bare));
-      if (hit) { cur = hit[0]; if (!sections[cur]) sections[cur] = []; if (!found.includes(cur)) found.push(cur); return; }
+      /* Inline heading with content: "Skills: Python, SQL" */
+      const inline = line.match(/^([^:：]{2,45})[:：]\s+(.+)$/);
+      if (inline && !isBulletLine(line)) {
+        const hit = SECTION_HEADS.find(([, re]) => re.test(inline[1].trim()));
+        if (hit) {
+          cur = hit[0];
+          if (!sections[cur]) sections[cur] = [];
+          if (!found.includes(cur)) found.push(cur);
+          sections[cur].push(inline[2].trim());
+          return;
+        }
+      }
+      let head = headingOf(line);
+      if (head === 'other' && !found.length && (sections.head || []).length < 8) head = null;
+      if (head) {
+        cur = head;
+        if (!sections[cur]) sections[cur] = [];
+        if (head !== 'other' && !found.includes(head)) found.push(head);
+        return;
+      }
       (sections[cur] = sections[cur] || []).push(line);
     });
     return { sections, found };
   }
+  function extractPeriod(line) {
+    const presentAr = line.match(/(حتى الآن|الآن)/);
+    const yearOnly = line.match(/\b(19|20)\d{2}\b/);
+    if (presentAr && yearOnly && !DATE_RE.test(line)) {
+      return { period: `${yearOnly[0]} – حتى الآن`,
+        rest: line.replace(presentAr[0], ' ').replace(yearOnly[0], ' '), duration: '' };
+    }
+    const range = line.match(DATE_RE);
+    if (range) {
+      const dur = line.match(/\|\s*(\d+\s*(?:months?|years?|أشهر|شهر|سنوات|سنة))\s*$/i);
+      let period = range[0].replace(/\s+/g, ' ').replace(/(\d{4})\s*[-–—]\s*/g, '$1 – ').trim();
+      const yrs = period.match(/\d{4}/g);
+      if (yrs && yrs.length === 2 && +yrs[0] > +yrs[1]) period = `${yrs[1]} – ${yrs[0]}`;
+      return { period, rest: line.replace(DATE_RE, ' '), duration: dur ? dur[1] : '' };
+    }
+    const single = line.match(SINGLE_DATE_RE);
+    if (single) {
+      const dur = line.match(/\|\s*(\d+\s*(?:months?|years?|أشهر|شهر|سنوات|سنة))\s*$/i);
+      return { period: single[0].trim(), rest: line.replace(SINGLE_DATE_RE, ' '), duration: dur ? dur[1] : '' };
+    }
+    return { period: '', rest: line, duration: '' };
+  }
+  const splitHeadParts = txt => txt.split(/\s*[|]\s*|\s*[—–]\s*|\s+-\s+/)
+    .map(x => x.replace(/^[|\s,،]+|[|\s,،]+$/g, '').trim()).filter(Boolean);
   function parseExperience(lines) {
     const entries = []; let cur = null;
-    const isBullet = l => /^[-•·*▪◦]\s*/.test(l);
-    lines.forEach(raw => {
-      const line = raw.replace(/^[-•·*▪◦]\s*/, '').trim();
+    const pushBullet = txt => {
+      if (!cur) { cur = { role: '', company: '', period: '', bullets: [] }; entries.push(cur); }
+      const clean = txt.replace(/\s+/g, ' ').trim();
+      if (clean && !cur.bullets.some(b => b.toLowerCase() === clean.toLowerCase())) cur.bullets.push(clean);
+    };
+    lines.forEach((raw, idx) => {
+      const bullet = isBulletLine(raw);
+      const line = stripBullet(raw);
       if (!line) return;
-      const date = line.match(DATE_RE);
-      const headPart = date ? line.replace(DATE_RE, '').replace(/[|()،,–—-]+\s*$/, '').trim() : line;
-      const looksHead = !isBullet(raw) && line.length <= 90 &&
-        (Boolean(date) || /[—–|]/.test(line) || /\s-\s/.test(line)) &&
-        !/[.،]$/.test(line);
-      if (looksHead && (date || !cur || cur.bullets.length)) {
-        const parts = headPart.split(/\s*[—–|]\s*|\s+-\s+|،|,/).map(x => x.replace(/^[()|\s]+|[()|\s]+$/g, '').trim()).filter(Boolean);
-        cur = { role: parts[0] || '', company: parts.slice(1).join(' — '), period: date ? date[0].trim() : '', bullets: [] };
-        entries.push(cur);
-      } else if (cur && date && !cur.period && line.length <= 40) {
-        cur.period = date[0].trim();
-      } else if (cur) {
-        cur.bullets.push(line);
-      } else {
-        cur = { role: line, company: '', period: '', bullets: [] }; entries.push(cur);
+      const { period, rest, duration } = extractPeriod(line);
+      const parts = splitHeadParts(rest.replace(/\|\s*\d+\s*(?:months?|years?|أشهر|شهر|سنوات|سنة)\s*$/i, ''));
+      const words = line.split(/\s+/).length;
+      const next = lines[idx + 1] || '';
+      const nextIsBullet = isBulletLine(next);
+      /* A heading line: short, no sentence ending, and either carries a
+         date/separator or is followed by bullets / an org+date line */
+      const looksHead = !bullet && words <= 14 && line.length <= 110 && !/[.؛]$/.test(line) &&
+        (Boolean(period) || parts.length >= 2 || nextIsBullet ||
+         (cur && cur.bullets.length > 0 && /^[A-Z؀-ۿ]/.test(line) && words <= 9));
+      if (bullet) {
+        /* Bullet that is really a training/entry title, followed by an
+           "Organization | year | duration" line (internship lists) */
+        const nxt = extractPeriod(stripBullet(next));
+        if (words <= 10 && !/[.؛%]$/.test(line) && !/\d/.test(line) && !VERBS.test(line) && /(training|internship|تدريب)/i.test(line) && nxt.period && !isBulletLine(next) && stripBullet(next).length <= 110) {
+          cur = { role: line, company: '', period: '', bullets: [] };
+          entries.push(cur);
+        } else pushBullet(line);
+        return;
       }
+      if (looksHead) {
+        /* "Organization | 2025 | 2 Months" right after a title bullet/entry */
+        if (cur && cur.role && !cur.company && !cur.bullets.length && period) {
+          cur.company = parts.join(', ');
+          cur.period = duration ? `${period} (${duration})` : period;
+          return;
+        }
+        /* Second line of a two-line head: org name under the role title */
+        if (cur && cur.role && !cur.company && !cur.bullets.length && !period && parts.length === 1 && nextIsBullet) {
+          cur.company = parts[0];
+          return;
+        }
+        if (cur && cur.role && !cur.company && !cur.bullets.length && period && parts.length >= 1 && words <= 12 &&
+            entries.length && cur === entries[entries.length - 1] && !cur.period) {
+          cur.company = parts.join(', ');
+          cur.period = duration ? `${period} (${duration})` : period;
+          return;
+        }
+        if (cur && cur.role && !cur.bullets.length && !cur.period && nextIsBullet && entries.length) {
+          cur.company = [cur.company, parts.join(', ')].filter(Boolean).join(' — ');
+          if (period) cur.period = duration ? `${period} (${duration})` : period;
+          return;
+        }
+        cur = {
+          role: parts[0] || line,
+          company: parts.slice(1).join(', '),
+          period: duration && period ? `${period} (${duration})` : period,
+          bullets: []
+        };
+        entries.push(cur);
+        return;
+      }
+      /* Wrapped continuation of the previous bullet, or a plain sentence */
+      if (cur && cur.bullets.length && !period && VERBS.test(line) && line.split(/\s+/).length >= 4) {
+        pushBullet(line);
+      } else if (cur && cur.bullets.length && !period) {
+        cur.bullets[cur.bullets.length - 1] += ' ' + line;
+      } else if (cur && cur.role && !cur.bullets.length && VERBS.test(line)) {
+        pushBullet(line);
+      } else if (cur && cur.role && !cur.company && !cur.bullets.length) {
+        cur.company = line;
+      } else pushBullet(line);
     });
-    return entries.filter(e => e.role || e.company)
-      .map(e => ({ role: e.role, company: e.company, period: e.period, bullets: e.bullets.join('\n') }))
-      .slice(0, 8);
+    return entries
+      .map(e => ({
+        role: e.role.trim(), company: e.company.trim(), period: e.period.trim(),
+        bullets: e.bullets.map(b => b.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')
+      }))
+      .filter(e => e.role || e.company)
+      .slice(0, 10);
   }
   function parseEducation(lines) {
     const entries = []; let cur = null;
+    const DEGREE = /(بكالوريوس|ليسانس|ماجستير|دكتوراه|دبلوم|ثانوية|bachelor|master|phd|doctorate|diploma|b\.?\s?sc|m\.?\s?sc|b\.?\s?a\b|m\.?\s?a\b|degree)/i;
     lines.forEach(raw => {
-      const line = raw.replace(/^[-•·*▪◦]\s*/, '').trim();
-      if (!line) return;
-      const date = line.match(DATE_RE) || line.match(/\b(19|20)\d{2}\b/);
-      const parts = line.replace(DATE_RE, '').split(/\s*[—–|]\s*|\s+-\s+|،|,/).map(x => x.replace(/^[()|\s]+|[()|\s]+$/g, '').trim()).filter(Boolean);
-      if (!cur || (parts.length && /(بكالوريوس|ليسانس|ماجستير|دكتوراه|دبلوم|bachelor|master|phd|diploma|b\.?sc|m\.?sc|ثانوية)/i.test(line) && cur.degree)) {
-        cur = { degree: parts[0] || line, school: parts.slice(1).join(' — '), period: date ? date[0].trim() : '' };
+      const line = stripBullet(raw);
+      if (!line || line.length > 160) return;
+      const { period, rest } = extractPeriod(line);
+      const parts = splitHeadParts(rest)
+        .flatMap(x => x.split(/\s*،\s*/)).map(x => x.trim()).filter(Boolean)
+        .filter(x => !/^(19|20)\d{2}$/.test(x));
+      if (!parts.length) return;
+      if (!cur || (DEGREE.test(line) && cur.degree && (cur.school || cur.period))) {
+        cur = { degree: parts[0], school: parts.slice(1).join(', '), period };
         entries.push(cur);
+      } else if (DEGREE.test(line) && !cur.degree) {
+        cur.degree = parts[0];
+        if (parts[1] && !cur.school) cur.school = parts.slice(1).join(', ');
+        if (period && !cur.period) cur.period = period;
       } else {
-        if (!cur.school) cur.school = line;
-        if (!cur.period && date) cur.period = date[0].trim();
+        if (!cur.school) cur.school = parts.join(', ');
+        else if (line.length <= 80 && !cur.school.includes(parts[0])) cur.school += ', ' + parts.join(', ');
+        if (period && !cur.period) cur.period = period;
       }
     });
     return entries.filter(e => e.degree || e.school).slice(0, 4);
   }
+  function parseSkills(lines) {
+    /* Join wrapped lines, drop category labels, split only at top level */
+    const joined = [];
+    lines.forEach((raw, i) => {
+      const bullet = isBulletLine(raw);
+      const line = stripBullet(raw).trim();
+      if (!line) return;
+      const nextLine = stripBullet(lines[i + 1] || '');
+      if (!bullet && !/[,،;]/.test(line) && line.length <= 65 && /[,،;]/.test(nextLine) &&
+          !/\d/.test(line)) { joined.push(''); return; }
+      const prev = joined[joined.length - 1] || '';
+      const unbalanced = (prev.match(/\(/g) || []).length > (prev.match(/\)/g) || []).length;
+      if (joined.length && (!bullet || unbalanced || /[,،]$/.test(prev))) {
+        joined[joined.length - 1] += ' ' + line;
+      } else joined.push(line);
+    });
+    const out = [], seen = new Set();
+    joined.forEach(line => {
+      let body = line;
+      const cat = body.match(/^([^:：]{2,60})[:：]\s*(.+)$/);
+      if (cat && !/https?/i.test(cat[1])) body = cat[2];
+      splitTopLevel(body, ',،;•·').forEach(item => {
+        const v = item.replace(/^[-–—]\s*/, '').replace(/\.+$/, '').replace(/\s+/g, ' ').trim();
+        const k = v.toLowerCase();
+        if (v.length >= 2 && v.length <= 115 && !seen.has(k) &&
+            (v.match(/\(/g) || []).length === (v.match(/\)/g) || []).length) {
+          seen.add(k); out.push(v);
+        }
+      });
+    });
+    return out.slice(0, 60);
+  }
+  function parseCertificates(lines) {
+    const out = [];
+    lines.forEach(raw => {
+      const bullet = isBulletLine(raw);
+      const line = stripBullet(raw).trim();
+      if (!line) return;
+      if (!bullet && out.length && (/^[a-z(]/.test(line) || /[,،]$/.test(out[out.length - 1]))) out[out.length - 1] += ' ' + line;
+      else out.push(line);
+    });
+    return out.map(x => x.replace(/\s+/g, ' ').trim()).filter(x => x.length >= 4).slice(0, 15);
+  }
+  function parseLanguages(lines, full) {
+    const raw = (lines || []).join(' ').trim();
+    const src = raw || full;
+    const NAMES = 'العربية|الإنجليزية|الانجليزية|الفرنسية|الألمانية|الإسبانية|Arabic|English|French|German|Spanish';
+    const found = [];
+    const re = new RegExp(`(${NAMES})\\s*(?:[:：]\\s*|\\(\\s*)([^,،()|]{2,40}?)(?=\\s+(?:${NAMES})\\s*[:：(]|[,،)]|$)`, 'gi');
+    let m;
+    while ((m = re.exec(src)) && found.length < 5) {
+      const name = m[1], level = (m[2] || '').replace(/\s+/g, ' ').trim();
+      if (!found.some(f => f.toLowerCase().startsWith(name.toLowerCase()))) {
+        found.push(level && level.length <= 35 ? `${name} (${level})` : name);
+      }
+    }
+    if (!found.length) {
+      const bare = src.match(new RegExp(NAMES, 'gi')) || [];
+      [...new Set(bare.map(x => x.trim()))].slice(0, 5).forEach(n => found.push(n));
+    }
+    if (found.length) return found.join(/[؀-ۿ]/.test(found[0]) ? '، ' : ', ');
+    return raw.slice(0, 160);
+  }
+  const titleCase = txt => /^[A-Z0-9\s|&/()\-–—]+$/.test(txt) && /[A-Z]{3,}/.test(txt)
+    ? txt.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())
+        .replace(/\b(Hr|It|Ai|Cv|Ats|Sql|Html|Css|Seo|Erp|Sap|Osha|Icdl|Fmcg|Gdp|Glp|Sop|Qc|Qa|Ui|Ux|Pcr|Cbc|Abg)\b/g, x => x.toUpperCase())
+    : txt;
   function parseCvText(text, meta = {}) {
     const lines = cleanLines(text);
     const full = lines.join('\n');
@@ -406,50 +666,55 @@
       .map(x => x.trim()).filter(x => x.replace(/\D/g, '').length >= 10 && x.replace(/\D/g, '').length <= 15)
       .sort((a, b) => a.length - b.length)[0] || '';
     const urls = full.match(/(?:https?:\/\/)?(?:www\.)?[\w-]+\.[\w.]{2,}(?:\/[\w\-./?=&%#]*)?/gi) || [];
-    const linkedin = urls.find(u => /linkedin\.com/i.test(u)) || '';
-    const github = urls.find(u => /github\.com/i.test(u)) || '';
-    const portfolio = urls.find(u => !/linkedin\.com|github\.com/i.test(u) && /\//.test(u)) || '';
+    const cleanUrl = u => u.replace(/[.,;]+$/, '');
+    const linkedin = cleanUrl(urls.find(u => /linkedin\.com/i.test(u)) || '');
+    const github = cleanUrl(urls.find(u => /github\.com/i.test(u)) || '');
+    const portfolio = cleanUrl(urls.find(u => !/linkedin\.com|github\.com/i.test(u) && /\//.test(u)) || '');
     const head = (sections.head || []).filter(l => !l.includes('@') && !/linkedin|github|https?:|www\./i.test(l));
     let name = '', title = '';
-    for (const l of head.slice(0, 6)) {
-      const words = l.split(/\s+/);
-      if (!name && words.length >= 2 && words.length <= 5 && !/\d/.test(l) && l.length <= 45 &&
-          !SECTION_HEADS.some(([, re]) => re.test(l))) { name = l; continue; }
-      if (name && !title && l !== name && l.length <= 60 && !/\d{4}/.test(l) &&
-          !GOVS.some(g => l === g)) { title = l; break; }
+    for (const l of head.slice(0, 8)) {
+      const bare = l.replace(/[|].*$/, '').trim();
+      const words = bare.split(/\s+/);
+      if (!name && words.length >= 2 && words.length <= 6 && !/\d/.test(bare) && bare.length <= 50 &&
+          !headingOf(l)) { name = titleCase(bare); continue; }
+      if (name && !title && l !== name && l.length <= 70 && !/\d{4}/.test(l) &&
+          !l.includes('@') && !GOVS.some(g => l === g) &&
+          !/^(egypt|مصر)$/i.test(l)) { title = titleCase(l.trim()); break; }
     }
-    const cityLine = lines.slice(0, 8).find(l => GOVS.some(g => new RegExp(`(^|\\s|،|,|\\|)${g}($|\\s|،|,|\\|)`).test(l)) && l.length <= 90);
+    const cityLine = lines.slice(0, 10).find(l => GOVS.some(g => new RegExp(`(^|[\\s،,|])${g}($|[\\s،,|])`).test(l)) && l.length <= 110);
     const city = cityLine ? (GOVS.find(g => cityLine.includes(g)) || '') : '';
-    let summary = (sections.summary || []).join(' ').trim();
+    let summary = (sections.summary || []).map(stripBullet).join(' ').replace(/\s+/g, ' ').trim();
     if (!summary) {
       const para = head.find(l => l.length >= 90 && l !== name && l !== title);
       if (para) summary = para;
     }
-    const experience = parseExperience([...(sections.experience || []), ...(sections.projects || [])]);
+    if (summary.length > 900) {
+      const cut = summary.slice(0, 900);
+      summary = cut.slice(0, Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('۔ '), 600) + 1).trim();
+    }
+    const experience = found
+      .filter(k => k === 'experience' || k === 'projects')
+      .flatMap(k => parseExperience(sections[k] || []))
+      .slice(0, 12);
     const education = parseEducation(sections.education || []);
-    const skillSet = [];
-    (sections.skills || []).forEach(l => l.replace(/^[-•·*▪◦]\s*/, '')
-      .split(/[,،;|•·\/]|\s{2,}/).map(x => x.trim()).filter(x => x.length >= 2 && x.length <= 40)
-      .forEach(x => { if (!skillSet.some(s => s.toLowerCase() === x.toLowerCase())) skillSet.push(x); }));
-    const languages = (sections.languages || []).join('، ').trim() ||
-      ((full.match(/(العربية|الإنجليزية|الانجليزية|الفرنسية|الألمانية|Arabic|English|French|German)\s*(\([^)]{1,30}\))?/gi) || [])
-        .slice(0, 4).join('، '));
+    const skills = parseSkills(sections.skills || []);
+    const certificates = parseCertificates(sections.certificates || []);
+    const languages = parseLanguages(sections.languages || [], full);
     const arChars = (full.match(/[؀-ۿ]/g) || []).length;
     const enChars = (full.match(/[A-Za-z]/g) || []).length;
     const cvLang = arChars > enChars * 0.5 ? 'ar' : 'en';
-    const low = full.toLowerCase();
+    const low = (title + ' ' + title + ' ' + full).toLowerCase();
     const fieldGuess = [
-      ['programming', ['javascript', 'html', 'css', 'python', 'برمجة', 'مطور', 'developer', 'github']],
-      ['design', ['photoshop', 'illustrator', 'canva', 'تصميم', 'مصمم', 'designer', 'branding']],
-      ['marketing', ['تسويق', 'محتوى', 'marketing', 'content', 'seo', 'سوشيال ميديا']],
-      ['hr', ['موارد بشرية', 'توظيف', 'human resources', 'recruitment', ' hr ']],
-      ['business', ['مبيعات', 'خدمة عملاء', 'sales', 'customer service', 'تطوير أعمال']]
-    ].map(([f, kws]) => [f, kws.filter(k => low.includes(k)).length])
+      ['programming', ['javascript', 'html', 'css', 'python', 'برمجة', 'مطوّر', 'مطور', 'developer', 'github', 'front-end', 'software']],
+      ['design', ['photoshop', 'illustrator', 'canva', 'تصميم', 'مصمم', 'designer', 'branding', 'graphic']],
+      ['marketing', ['تسويق', 'محتوى', 'marketing', 'content writer', 'seo', 'سوشيال ميديا', 'social media']],
+      ['hr', ['موارد بشرية', 'توظيف', 'human resources', 'recruitment', ' hr ', 'hr specialist', 'hr coordinator']],
+      ['business', ['مبيعات', 'خدمة عملاء', 'sales', 'customer service', 'تطوير أعمال', 'supply chain', 'operations', 'سلاسل الإمداد', 'لوجستيات', 'data analysis', 'data analytics', 'تحليل بيانات', 'business development']]
+    ].map(([f, kws]) => [f, kws.reduce((a, k) => a + (low.includes(k) ? (title.toLowerCase().includes(k) ? 3 : 1) : 0), 0)])
       .sort((a, b) => b[1] - a[1])[0];
     return {
-      name, title, email, phone: phoneRaw.replace(/\s{2,}/g, ' '), city, linkedin, github, portfolio,
-      summary: summary.slice(0, 900), experience, education,
-      skills: skillSet.slice(0, 30), languages, cvLang,
+      name, title, email, phone: phoneRaw.replace(/[\s()-]+/g, ''), city, linkedin, github, portfolio,
+      summary, experience, education, skills, certificates, languages, cvLang,
       field: fieldGuess && fieldGuess[1] >= 2 ? fieldGuess[0] : null,
       sections: found, words: full.split(/\s+/).filter(Boolean).length,
       lines: lines.length, ...meta
@@ -461,6 +726,9 @@
     if (p.portfolio || p.github) set('portfolio', p.portfolio || p.github);
     if (p.field) state.field = p.field;
     state.cvLang = p.cvLang;
+    if (p.certificates && p.certificates.length && (replace || !String(state.extraCerts || '').trim())) {
+      state.extraCerts = p.certificates.join('\n');
+    }
     if (p.experience.length && (replace || !state.experience.some(e => e.role || e.company))) state.experience = p.experience;
     if (p.education.length && (replace || !state.education.some(e => e.degree || e.school))) state.education = p.education;
     if (p.skills.length) {
@@ -566,16 +834,27 @@
   }
   let pdfJsPromise = null;
   function loadPdfJs() {
-    if (!pdfJsPromise) pdfJsPromise = new Promise((resolve, reject) => {
-      const sc = document.createElement('script');
-      sc.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
-      sc.onload = () => {
-        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; } catch (_) {}
-        resolve(window.pdfjsLib);
-      };
-      sc.onerror = reject;
-      document.head.appendChild(sc);
-    });
+    if (!pdfJsPromise) pdfJsPromise = (async () => {
+      const sources = [
+        ['assets/vendor/pdf.min.js', 'assets/vendor/pdf.worker.min.js'],
+        ['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+         'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js']
+      ];
+      let lastErr = null;
+      for (const [src, worker] of sources) {
+        try {
+          await new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = src; sc.onload = resolve; sc.onerror = reject;
+            document.head.appendChild(sc);
+          });
+          if (!window.pdfjsLib) throw new Error('pdfjs-missing');
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = worker;
+          return window.pdfjsLib;
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr || new Error('pdfjs-load');
+    })();
     return pdfJsPromise;
   }
   async function extractPdf(buf) {
@@ -586,15 +865,44 @@
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const tc = await page.getTextContent();
-        let line = '', lastY = null; const lines = [];
+        const rows = [];
         tc.items.forEach(item => {
-          const y = item.transform ? Math.round(item.transform[5]) : null;
-          if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) { lines.push(line); line = ''; }
-          line += (line && !line.endsWith(' ') ? ' ' : '') + item.str;
-          if (item.hasEOL) { lines.push(line); line = ''; }
-          lastY = y;
+          if (!item.str || !item.str.trim()) return;
+          const x = item.transform ? item.transform[4] : 0;
+          const y = item.transform ? item.transform[5] : 0;
+          const size = item.transform ? Math.abs(item.transform[3]) || 10 : 10;
+          let row = rows.find(r => Math.abs(r.y - y) <= Math.max(2, size * 0.35));
+          if (!row) { row = { y, items: [] }; rows.push(row); }
+          row.items.push({ str: item.str, x, width: item.width || 0, size, eol: item.hasEOL, dir: item.dir || 'ltr' });
         });
-        if (line) lines.push(line);
+        rows.sort((a, b) => b.y - a.y);
+        const lines = rows.map(row => {
+          /* Items arrive in visual left-to-right order, Arabic as shaped
+             glyphs. Rebuild logical order: reverse RTL runs, and reverse
+             run order on Arabic-dominant lines (simple bidi). */
+          const visual = [...row.items].sort((a, b) => a.x - b.x);
+          const arabic = (visual.map(x => x.str).join('').match(/[؀-ۿ]/g) || []).length;
+          const latin = (visual.map(x => x.str).join('').match(/[A-Za-z]/g) || []).length;
+          const baseRtl = arabic > latin;
+          const runs = [];
+          visual.forEach(item => {
+            const dir = item.dir === 'rtl' ? 'rtl' : 'ltr';
+            const prev = runs[runs.length - 1];
+            const gap = prev ? item.x - prev.endX : 0;
+            const needSpace = prev && gap > Math.max(1.5, item.size * 0.12) &&
+              !prev.text.endsWith(' ') && !item.str.startsWith(' ');
+            if (prev && prev.dir === dir) {
+              prev.text += (needSpace ? ' ' : '') + item.str;
+              prev.endX = item.x + item.width;
+            } else {
+              runs.push({ dir, text: (needSpace && runs.length ? ' ' : '') + item.str, endX: item.x + item.width });
+            }
+          });
+          const logical = runs.map(r => r.dir === 'rtl'
+            ? { ...r, text: [...r.text].reverse().join('') } : r);
+          if (baseRtl) logical.reverse();
+          return logical.map(r => r.text).join('').replace(/\s{2,}/g, ' ').trim();
+        }).filter(Boolean);
         pages.push(lines.join('\n'));
       }
       const text = pages.join('\n');
@@ -642,7 +950,7 @@
     const box = document.getElementById('cv-upload-status');
     if (box) box.innerHTML = `<strong>✓ ${t('اتقرأ ملفك واتعبّت بياناته', 'Your file was read and filled in')}</strong> — ${esc(meta.fileName || '')}
       · ${p.words} ${t('كلمة', 'words')}${p.pages ? ` · ${p.pages} ${t('صفحة', 'pages')}` : ''}
-      · ${t('أقسام لقيناها', 'sections found')}: ${p.sections.length ? p.sections.join('، ') : t('بدون عناوين واضحة', 'no clear headings')}
+      · ${p.experience.length} ${t('خبرة/مشروع', 'experience/project entries')} · ${p.education.length} ${t('تعليم', 'education')} · ${p.skills.length} ${t('مهارة', 'skills')}${p.certificates.length ? ` · ${p.certificates.length} ${t('شهادة/دورة', 'certificates/courses')}` : ''}
       <br><span class="muted">${t('راجع البيانات تحت وعدّل أي حاجة اتقرت غلط، وشوف تقييمك وخطوات الإصلاح على الشمال.', 'Review the data below, fix anything misread, and see your evaluation and fix steps beside it.')}</span>`;
     document.getElementById('cv-score-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -724,6 +1032,7 @@
           <label class="cv-cert-row"><input type="checkbox" data-cert="${esc(c.id)}" ${state.includeCerts[c.id] !== false ? 'checked' : ''}>
           <span><strong>🎓 ${esc(c.title)}</strong><br><span class="muted small">${c.score ? c.score + '% · ' : ''}${esc(c.date || '')}${c.serial ? ' · ' + esc(c.serial) : ''}</span></span></label>`).join('')
           : `<p class="muted small">${t('لا شهادات بعد؛ أكمل كورسًا واجتز امتحانه النهائي وستظهر شهادتك هنا تلقائيًا.', 'No certificates yet; finish a course and pass its final exam and your certificate will appear here automatically.')}</p>`}
+        <label class="cv-field full">${t('شهادات ودورات إضافية (كل واحدة في سطر)', 'Extra certificates and courses (one per line)')}<textarea data-k="extraCerts" rows="3" placeholder="${t('مثال: OSHA — السلامة والصحة المهنية (30 ساعة)', 'e.g. OSHA — General Industry Safety (30 hours)')}">${esc(state.extraCerts || '')}</textarea></label>
         <h3>${t('اللغات', 'Languages')}</h3>
         <label class="cv-field full"><input data-k="languages" value="${esc(state.languages)}" placeholder="${cvEn() ? 'e.g. Arabic (native), English (good)' : 'مثال: العربية (لغة أم)، الإنجليزية (جيد)'}"></label>
         <h3>${t('مطابقة إعلان وظيفة', 'Job-ad matching')}</h3>
@@ -911,14 +1220,14 @@
     document.getElementById('cv-pdf').onclick = () => {
       const w = window.open('', '_blank');
       if (!w) { window.print(); return; }
-      w.document.write(`<!doctype html><html lang="${state.cvLang || lang}" dir="${cvEn() ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><title>${esc(state.name || 'CV')} - CV</title>
-        <style>@page{size:A4;margin:14mm}body{margin:0;font-family:Arial,sans-serif;color:#111}
-        .cv-preview{font-size:13.5px;line-height:1.55}.cv-preview h1{font-size:24px;margin:0 0 2px;color:#092342}
-        .cv-role{font-size:15px;font-weight:700;color:#86682F;margin:0 0 6px}.cv-contact{font-size:12.5px;color:#333;margin:0 0 14px}
-        .cv-preview h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#092342;border-bottom:2px solid #B48F4C;padding-bottom:3px;margin:16px 0 8px}
-        .cv-preview p{margin:0 0 8px}.cv-preview ul{margin:4px 0 8px;padding-inline-start:18px}.cv-preview li{margin:2px 0}
-        .cv-item-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}.cv-item-sub{color:#444;font-style:italic}</style></head>
-        <body>${previewHtml()}<script>window.onload=()=>window.print()<\/script></body></html>`);
+      w.document.write(`<!doctype html><html lang="${state.cvLang || lang}" dir="${cvEn() ? 'ltr' : 'rtl'}"><head><meta charset="utf-8">
+        <base href="${location.href}">
+        <title>${esc(state.name || 'CV')} - CV</title>
+        <link rel="stylesheet" href="assets/cv-builder.css?v=20261225-cv4-fix">
+        <style>@page{size:A4;margin:13mm}body{margin:0;background:#fff}
+        .cv-preview{border:0;box-shadow:none;border-radius:0;min-height:0;padding:0}
+        .cv-sec{break-inside:avoid}</style></head>
+        <body>${previewHtml()}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
       w.document.close();
     };
     document.getElementById('cv-copy').onclick = async e => {
