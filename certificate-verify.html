@@ -1,4 +1,18 @@
-<!doctype html><html lang="ar" dir="rtl"><head><script>try{if(localStorage.getItem("ngd-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من شهادة | NGD Academy</title><link rel="stylesheet" href="assets/portal.css?v=20261222-readability"><link rel="stylesheet" href="assets/site.css?v=20261225-quiz"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#092342"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"><link rel="stylesheet" href="assets/theme-motion.css?v=20261225-motion-nodark"></head>
+<!doctype html><html lang="ar" dir="rtl"><head><script>try{if(localStorage.getItem("ngd-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من شهادة | NGD Academy</title><link rel="stylesheet" href="assets/portal.css?v=20261222-readability"><link rel="stylesheet" href="assets/site.css?v=20261225-quiz"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#092342"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGD Academy"><link rel="stylesheet" href="assets/theme-motion.css?v=20261225-motion-nodark"><style>
+.cert-live{margin-top:22px;text-align:center}
+.cert-live[hidden]{display:none}
+.cert-verified{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#092342,#123a6b);color:#f3e3b3;border:1px solid #b48f4c;border-radius:999px;padding:10px 22px;font-weight:700;margin-bottom:18px}
+.cert-verified .tick{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#b48f4c;color:#092342;font-weight:900}
+.cert-frame{border-radius:18px;padding:10px;background:linear-gradient(135deg,#b48f4c,#f3e3b3,#b48f4c);box-shadow:0 24px 60px rgba(9,35,66,.25)}
+.cert-frame img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.cert-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0;text-align:start}
+.cert-meta div{background:#fff;border:1px solid var(--line,#e5ddc8);border-radius:14px;padding:14px}
+.cert-meta small{display:block;color:#8a7a55;font-weight:700;margin-bottom:4px}
+.cert-meta strong{color:#092342;overflow-wrap:anywhere}
+.cert-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cert-loading{color:#8a7a55;padding:40px 0}
+@media(max-width:760px){.cert-meta{grid-template-columns:1fr 1fr}.cert-actions .btn{flex:1 1 100%}}
+</style></head>
 <body><a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <header class="top">
   <a class="brand" href="index.html" aria-label="NGD Academy - الصفحة الرئيسية"><span class="brand-mark">NGD</span><span>NGD ACADEMY<small>Next Generation Developers</small></span></a>
@@ -15,7 +29,12 @@
 <button class="btn" type="submit" id="verify-btn">تحقق</button>
 </form>
 <div id="result" class="list" role="status"></div>
-<p class="muted small" id="verify-note">شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.</p></section><aside class="card verify-aside"><img src="assets/ngd-logo-optimized.svg" alt="NGD Academy" width="280" height="187" loading="lazy" decoding="async"><h2>كيف تتحقق؟</h2><ol><li>انسخ الرقم التسلسلي من الشهادة كما هو مكتوب.</li><li>الصقه في الخانة واضغط «تحقق».</li><li>ستظهر بيانات الشهادة المسجلة إن وُجدت.</li></ol></aside></div></main>
+<p class="muted small" id="verify-note">شهادة إتمام من NGD Academy، ولا تعني اعتمادًا رسميًا من جهة خارجية.</p></section><aside class="card verify-aside"><img src="assets/ngd-logo-optimized.svg" alt="NGD Academy" width="280" height="187" loading="lazy" decoding="async"><h2>كيف تتحقق؟</h2><ol><li>انسخ الرقم التسلسلي من الشهادة كما هو مكتوب.</li><li>الصقه في الخانة واضغط «تحقق».</li><li>ستظهر بيانات الشهادة المسجلة إن وُجدت.</li></ol></aside></div><section id="cert-live" class="card cert-live" hidden aria-live="polite">
+<div class="cert-verified"><span class="tick">✓</span><span id="cert-verified-text"></span></div>
+<div class="cert-frame"><p class="cert-loading" id="cert-loading"></p><img id="cert-img" alt="" hidden></div>
+<div class="cert-meta" id="cert-meta"></div>
+<div class="cert-actions"><a class="btn" id="cert-linkedin" target="_blank" rel="noopener noreferrer" href="#">مشاركة على LinkedIn</a><button class="btn btn-secondary" type="button" id="cert-pdf">تنزيل PDF</button></div>
+</section></main>
 <footer class="site-footer">
   <div class="footer-main">
     <div>
@@ -56,13 +75,13 @@ const T={
   checking:'جارٍ التحقق…',found:'شهادة موثقة في قاعدة بيانات الأكاديمية ✓',
   notFound:'لم نجد هذا الرقم التسلسلي في قاعدة بيانات الأكاديمية. تأكد من الرقم وحاول تاني.',
   error:'تعذر التحقق الآن. حاول تاني بعد قليل.',
-  status:'الحالة',name:'الاسم',course:'الكورس',date:'التاريخ',score:'النتيجة',serial:'الرقم التسلسلي'},
+  status:'الحالة',name:'الاسم',course:'الكورس',date:'التاريخ',score:'النتيجة',serial:'الرقم التسلسلي',verified:'شهادة موثقة في قاعدة بيانات الأكاديمية',loading:'جارٍ تجهيز الشهادة…',linkedin:'مشاركة على LinkedIn',pdf:'تنزيل PDF',preparing:'جارٍ التجهيز…',alt:'شهادة إتمام من NGD Academy'},
  en:{title:'Verify a certificate of completion',label:'Certificate serial number',btn:'Verify',
   note:'A certificate of completion from NGD Academy; it does not imply official accreditation by an external body.',
   checking:'Verifying…',found:'Certificate verified in the academy database ✓',
   notFound:'We could not find this serial number in the academy database. Check the number and try again.',
   error:'Verification is unavailable right now. Please try again in a little while.',
-  status:'Status',name:'Name',course:'Course',date:'Date',score:'Score',serial:'Serial number'}
+  status:'Status',name:'Name',course:'Course',date:'Date',score:'Score',serial:'Serial number',verified:'Certificate verified in the academy database',loading:'Preparing the certificate…',linkedin:'Share on LinkedIn',pdf:'Download PDF',preparing:'Preparing…',alt:'Certificate of completion from NGD Academy'}
 }[lang];
 if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Verify a certificate | NGD Academy';}
 document.getElementById('verify-title').textContent=T.title;
@@ -85,11 +104,36 @@ async function verify(serial){
     if(!r.ok)throw new Error('verify failed');
     const d=await r.json();
     if(d&&d.found){
-      show([[T.status,T.found],[T.name,d.name],[T.course,d.course],[T.date,d.date],[T.score,d.score+'%'],[T.serial,d.serial]]);
+      show([[T.status,T.found],[T.name,d.name],[T.course,d.course],[T.date,d.date],[T.score,d.score+'%'],[T.serial,d.serial]]);showCertificate(d);
     }else{
-      show([[T.status,T.notFound],[T.serial,serial]]);
+      document.getElementById('cert-live').hidden=true;show([[T.status,T.notFound],[T.serial,serial]]);
     }
   }catch(_){show([[T.status,T.error]]);}
+}
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+let certLibs=null;
+function ensureCertLibs(){if(!certLibs)certLibs=(async()=>{if(!window.qrcode)await loadScript('assets/qrcode.min.js');if(!window.NGD_CERTIFICATE)await loadScript('assets/certificate.js');})();return certLibs;}
+async function showCertificate(d){
+  const sec=document.getElementById('cert-live'),img=document.getElementById('cert-img'),loading=document.getElementById('cert-loading');
+  document.getElementById('cert-verified-text').textContent=T.verified;
+  loading.textContent=T.loading;loading.hidden=false;img.hidden=true;img.alt=T.alt+' — '+d.name;
+  const dateStr=String(d.date||'').slice(0,10);
+  const dateDisp=dateStr?new Date(dateStr+'T12:00:00').toLocaleDateString(lang==='en'?'en-US':'ar-EG',{year:'numeric',month:'long',day:'numeric'}):'—';
+  document.getElementById('cert-meta').innerHTML=[[T.name,d.name],[T.course,d.course],[T.score,d.score+'%'],[T.date,dateDisp],[T.serial,d.serial]].map(([k,v])=>`<div><small>${e(k)}</small><strong>${e(v)}</strong></div>`).join('');
+  const verifyUrl=new URL('certificate-verify.html',location.href);verifyUrl.searchParams.set('serial',d.serial);
+  const shareText=lang==='en'?`I completed the ${d.course} course at NGD Academy and earned my certificate of completion with a score of ${d.score}% 🎓`:`أكملت كورس ${d.course} في NGD Academy وحصلت على شهادة الإتمام بنتيجة ${d.score}٪ 🎓`;
+  const li=document.getElementById('cert-linkedin');li.textContent=T.linkedin;
+  li.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(verifyUrl.href)+'&title='+encodeURIComponent(lang==='en'?'Certificate of Completion — NGD Academy':'شهادة إتمام — NGD Academy')+'&summary='+encodeURIComponent(shareText);
+  const pdfBtn=document.getElementById('cert-pdf');pdfBtn.textContent=T.pdf;
+  const cert={name:d.name,course:d.course,date:dateStr,score:d.score,serial:d.serial};
+  pdfBtn.onclick=async()=>{pdfBtn.disabled=true;const old=pdfBtn.textContent;pdfBtn.textContent=T.preparing;try{await ensureCertLibs();await window.NGD_CERTIFICATE.downloadPdf(cert,verifyUrl.href);}catch(_){}pdfBtn.disabled=false;pdfBtn.textContent=old;};
+  sec.hidden=false;
+  try{
+    await ensureCertLibs();
+    const canvas=await window.NGD_CERTIFICATE.render(cert,verifyUrl.href);
+    img.src=canvas.toDataURL('image/png');img.hidden=false;loading.hidden=true;
+  }catch(_){loading.textContent=T.error;}
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.getElementById('verify-form').addEventListener('submit',ev=>{
   ev.preventDefault();
