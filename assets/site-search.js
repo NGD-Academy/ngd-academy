@@ -11,6 +11,8 @@
     { href: "trainer.html", ar: "انضم كمدرب", en: "Join as a trainer", kind: "page", kw: "مدرب تدريس محاضر تقديم كورس" },
     { href: "path-quiz.html", ar: "اكتشف مسارك", en: "Discover your path", kind: "page", kw: "اختبار مسار كورس ابدأ تحديد" },
     { href: "committee-quiz.html", ar: "اختر لجنتك", en: "Choose your committee", kind: "page", kw: "اختبار لجنة تطوع دور" },
+    { href: "study-planner.html", ar: "مخطط المذاكرة", en: "Study planner", kind: "page", kw: "جدول مذاكرة خطة أيام كورس تنظيم وقت" },
+    { href: "learning-calculator.html", ar: "حاسبة وقت التعلم", en: "Learning-time calculator", kind: "page", kw: "حاسبة وقت تعلم ساعات أسبوع مدة كورس" },
     { href: "index.html#methodology", ar: "منهجيتنا", en: "Our methodology", kind: "section", kw: "منهجية طريقة تعليم" },
     { href: "index.html#journey", ar: "رحلة الطالب", en: "Student journey", kind: "section", kw: "رحلة طالب خطوات" },
     { href: "index.html#structure", ar: "هيكل الأكاديمية واللجان", en: "Academy structure and committees", kind: "section", kw: "هيكل لجان تنظيم موارد بشرية محتوى تسويق" },
