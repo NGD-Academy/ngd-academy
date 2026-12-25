@@ -132,6 +132,8 @@
     plan:['خطتي','My plan'], alerts:['تنبيهاتي','My alerts'], next:['خطوتي الجاية','My next step'],
     noPlan:['لسه ما عملتش خطة مذاكرة. اعمل خطة لكورسك وهتظهر هنا وتتابعها من لوحتك.','You have not made a study plan yet. Build one for your course and it will show here.'],
     makePlan:['اعمل خطتي','Build my plan'], openPlan:['افتح خطتي','Open my plan'],
+    deletePlan:['مسح الخطة','Delete plan'],
+    deletePlanConfirm:['متأكد إنك عايز تمسح خطتك؟ هتتمسح الخطة المحفوظة وعلامات إنجازها من الجهاز ده.','Are you sure you want to delete your plan? The saved plan and its checkmarks will be removed from this device.'],
     finishOn:['تخلص يوم','Finish by'], hoursDay:['ساعة مذاكرة في اليوم','study hours/day'],
     planDone:['خلصت من خطتك','of your plan done'],
     todayStudy:['النهاردة يوم مذاكرة حسب خطتك','Today is a study day in your plan'],
@@ -331,7 +333,10 @@
         <div class="rc-progress" role="progressbar" aria-valuenow="${plan.percent}" aria-valuemin="0" aria-valuemax="100"><div style="width:${plan.percent}%"></div></div>
         <p class="muted">${plan.doneItems} ${en?'of':'من'} ${plan.totalItems} · ${plan.percent}٪ ${ht('planDone')}${plan.finish?` · ${ht('finishOn')} ${fmtDate(plan.finish)}`:''} · ${plan.inputs.hours||1} ${ht('hoursDay')}</p>
         ${statusText?`<p class="hub-alert-line">${statusText}</p>`:''}
-        <a class="btn" href="study-planner.html?course=${esc(plan.summary.course.id)}">${ht('openPlan')}</a>`;
+        <div class="hub-actions">
+          <a class="btn" href="study-planner.html?course=${esc(plan.summary.course.id)}">${ht('openPlan')}</a>
+          <button type="button" class="btn secondary" id="rc-delete-plan" data-course="${esc(plan.summary.course.id)}">${ht('deletePlan')}</button>
+        </div>`;
     }else{
       const suggested=next?next.summary.course.id:(hubData.summaries[0]?.course.id||'');
       planHtml=`<p class="muted">${ht('noPlan')}</p>
@@ -378,6 +383,19 @@
       const c=courses.find(x=>x.id===b.dataset.openCourse);
       if(c) openCourse(c);
     });
+    const deletePlanBtn=document.getElementById('rc-delete-plan');
+    if(deletePlanBtn)deletePlanBtn.onclick=()=>{
+      if(!window.confirm(ht('deletePlanConfirm'))) return;
+      try{localStorage.removeItem('ngd-plan-inputs');}catch(_){}
+      try{
+        const checks=JSON.parse(localStorage.getItem('ngd-plan-checks')||'{}');
+        const prefix=(deletePlanBtn.dataset.course||'')+'|';
+        Object.keys(checks).filter(k=>k.startsWith(prefix)).forEach(k=>delete checks[k]);
+        if(Object.keys(checks).length) localStorage.setItem('ngd-plan-checks',JSON.stringify(checks));
+        else localStorage.removeItem('ngd-plan-checks');
+      }catch(_){}
+      renderHub();
+    };
     const annBtn=document.getElementById('rc-view-announcements');
     if(annBtn)annBtn.onclick=()=>document.getElementById('announcements')?.scrollIntoView({behavior:'smooth',block:'start'});
     const askBtn=document.getElementById('rc-ask-next');
