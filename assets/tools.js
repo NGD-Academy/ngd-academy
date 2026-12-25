@@ -258,6 +258,21 @@
       var checks = {};
       try { checks = JSON.parse(localStorage.getItem('ngd-plan-checks') || '{}'); } catch (e) {}
       var doneSet = {}; (checks[key] || []).forEach(function (id) { doneSet[id] = true; });
+      /* ربط بالبوابة: الدروس المجتازة فعلًا في بوابة الطالب تتعلم تلقائيًا
+         في الخطة (تقدم محفوظ على نفس الجهاز بمفتاح ngd-recorded-*) */
+      try {
+        var bestPassed = [];
+        for (var li = 0; li < localStorage.length; li++) {
+          var lk = localStorage.key(li);
+          if (!lk || lk.indexOf('ngd-recorded-') !== 0 || lk.slice(-(course.id.length + 1)) !== '-' + course.id) continue;
+          var st = JSON.parse(localStorage.getItem(lk) || '{}');
+          /* الدروس تُفتح بالتتابع في البوابة، فالمجتاز هو أول دروس بنفس العدد */
+          var passedCount = Object.values(st.lessons || {}).filter(function (l) { return l && l.quizPassed; }).length;
+          if (passedCount > bestPassed.length) bestPassed = course.lessons.slice(0, passedCount).map(function (_, i) { return 'l' + i; });
+          if (st.certificate) doneSet['final'] = true;
+        }
+        bestPassed.forEach(function (id) { doneSet[id] = true; });
+      } catch (e) {}
 
       var html = '<h2 style="margin-top:28px">' + t(UI.yourPlan) + ' — ' + esc(courseName(course)) + '</h2>';
       html += '<div class="ngd-stats">' +

@@ -249,3 +249,16 @@ button.dash-card-btn:hover{border-color:#d9c48f;transform:translateY(-2px)}
 @media(max-width:520px){.dashboard-cards{grid-template-columns:1fr}.dash-card-certs,.dash-card-center{grid-column:1/-1}.dash-big-number{font-size:1.8rem}}
 .dashboard-cards .dash-ranked-name{white-space:normal;line-height:1.6}
 @media(max-width:520px){.dashboard-cards .dash-ranked-row{grid-template-columns:minmax(0,1fr) 62px 42px;gap:8px;padding:8px 4px}.dashboard-cards .dash-cert-row{grid-template-columns:minmax(0,1fr) 48px}}
+
+/* تكامل دور الطالب: خطتي + تنبيهاتي + خطوتي الجاية (2026-12-25) */
+.dashboard-hub{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.dashboard-hub .dash-panel{display:grid;align-content:start;justify-items:start;gap:6px}
+.dashboard-hub .rc-progress{width:100%}
+.dashboard-hub .muted{margin:0}
+.hub-alert-line{margin:0;font-weight:700;color:#86682F}
+.hub-alerts{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
+.hub-alerts li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;line-height:1.7}
+.hub-alert-btn{padding:6px 14px;font-size:.9rem}
+.hub-ann{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px dashed rgba(9,35,66,.14);padding-top:10px;width:100%}
+.hub-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@media(max-width:900px){.dashboard-hub{grid-template-columns:1fr}}

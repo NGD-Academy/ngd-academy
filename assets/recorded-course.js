@@ -122,6 +122,177 @@
     if(x.state.certificate) return 'done';
     return x.status==='لم يبدأ بعد' ? 'not-started' : 'progress';
   }
+  /* ===== تكامل دور الطالب (2026-12-25): خطتي + تنبيهاتي + خطوتي الجاية =====
+     يربط الموجود فقط: تقدم البوابة وشهاداتها، خطة مخطط المذاكرة المحفوظة
+     على الجهاز (ngd-plan-inputs/checks)، إعلانات الأكاديمية، ومساعد
+     عبقرينو بملخص مستوى الطالب ليرشح الخطوة الجاية. */
+  let hubData=null;
+  const hubLang=()=>String(document.documentElement.lang||'ar').startsWith('en')?'en':'ar';
+  const HT={
+    plan:['خطتي','My plan'], alerts:['تنبيهاتي','My alerts'], next:['خطوتي الجاية','My next step'],
+    noPlan:['لسه ما عملتش خطة مذاكرة. اعمل خطة لكورسك وهتظهر هنا وتتابعها من لوحتك.','You have not made a study plan yet. Build one for your course and it will show here.'],
+    makePlan:['اعمل خطتي','Build my plan'], openPlan:['افتح خطتي','Open my plan'],
+    finishOn:['تخلص يوم','Finish by'], hoursDay:['ساعة مذاكرة في اليوم','study hours/day'],
+    planDone:['خلصت من خطتك','of your plan done'],
+    todayStudy:['النهاردة يوم مذاكرة حسب خطتك','Today is a study day in your plan'],
+    todayRest:['النهاردة يوم راحة حسب خطتك','Today is a rest day in your plan'],
+    planOverdue:['معاد خطتك عدى ولسه ما خلصتش — عدّل الخطة أو كمّل من حيث وقفت','Your plan date has passed and it is not finished yet — adjust the plan or continue where you left off'],
+    planFinished:['خلصت خطتك كلها، أحسنت!','You finished your whole plan, well done!'],
+    finalReady:['جاهز للامتحان النهائي','Ready for the final exam'],
+    openFinal:['افتح الامتحان','Open the exam'],
+    localCert:['شهادتك في كورس','Your certificate in'],
+    localCert2:['محلية وغير مسجلة — أعد الامتحان النهائي مرة لتسجيلها والتحقق منها','is local and unregistered — retake the final once to register and verify it'],
+    announcements:['إعلانات الأكاديمية','Academy announcements'],
+    newAnn:['إعلان منشور — آخرها:','published announcement(s) — latest:'],
+    noAnn:['لا إعلانات منشورة حاليًا','No announcements published right now'],
+    viewAnn:['شوف الإعلانات','View announcements'],
+    noAlerts:['لا تنبيهات دلوقتي. كمّل خطوتك الجاية.','No alerts right now. Continue with your next step.'],
+    continueLesson:['كمّل درسك الجاي في','Continue your next lesson in'],
+    startCourse:['ابدأ كورس','Start'],
+    basedOn:['مرشح لك حسب اهتماماتك في ملفك','Recommended from the interests in your profile'],
+    askAbqarino:['اسأل عبقرينو عن خطوتي الجاية','Ask Abqarino about my next step'],
+    openLesson:['افتح الدرس','Open the lesson'], openCourse:['افتح الكورس','Open the course'],
+    allDone:['خلصت كل الكورسات المتاحة وشهاداتها. أحسنت! اسأل عبقرينو يرشح لك اللي بعده.','You finished every available course and certificate. Well done! Ask Abqarino what is next.'],
+    askQ:['أنا طالب في NGD Academy، دي حالتي من لوحتي. إيه خطوتي الجاية الأنسب وليه؟','I am an NGD Academy student; this is my status from my dashboard. What is my best next step and why?'],
+  };
+  const ht=k=>HT[k][hubLang()==='en'?1:0];
+  function planInfo(){
+    let inputs=null,checks={};
+    try{inputs=JSON.parse(localStorage.getItem('ngd-plan-inputs')||'null')}catch(_){}
+    try{checks=JSON.parse(localStorage.getItem('ngd-plan-checks')||'{}')}catch(_){}
+    if(!inputs||!inputs.course) return null;
+    const summary=hubData.summaries.find(x=>x.course.id===inputs.course);
+    if(!summary) return null;
+    const start=inputs.start?new Date(inputs.start+'T00:00:00'):null;
+    let finish=null;
+    if(inputs.mode==='end'&&inputs.end) finish=new Date(inputs.end+'T00:00:00');
+    else if(start&&inputs.days){finish=new Date(start);finish.setDate(finish.getDate()+Math.max(1,+inputs.days)-1);}
+    const keyPrefix=inputs.course+'|';
+    let checked=0;
+    Object.keys(checks).filter(k=>k.startsWith(keyPrefix)).forEach(k=>{
+      if(Array.isArray(checks[k])) checked=Math.max(checked,checks[k].length);
+    });
+    const totalItems=summary.course.lessons.length+1;
+    const doneItems=Math.min(totalItems,Math.max(checked,summary.progress.done+(summary.state.certificate?1:0)));
+    const today=new Date(); today.setHours(0,0,0,0);
+    const rest=Array.isArray(inputs.rest)?inputs.rest:[5];
+    let status='active';
+    if(doneItems>=totalItems) status='finished';
+    else if(finish&&today>finish) status='overdue';
+    else if(rest.includes(today.getDay())) status='rest';
+    else if(start&&today<start) status='upcoming';
+    return {inputs,summary,finish,doneItems,totalItems,status,
+      percent:totalItems?Math.round(doneItems/totalItems*100):0};
+  }
+  function nextStepInfo(){
+    const summaries=hubData.summaries;
+    const target=hubData.continueWith||hubData.nearest&&hubData.nearest.progress.percent>0?hubData.continueWith||hubData.nearest:null;
+    if(target&&!target.state.certificate){
+      const idx=target.course.lessons.findIndex(l=>!target.state.lessons?.[l.id]?.quizPassed);
+      return {summary:target,lessonIndex:idx,kind:idx===-1?'final':'lesson'};
+    }
+    const notStarted=summaries.filter(x=>x.category==='not-started');
+    if(notStarted.length){
+      const profile=window.NGD_STUDENT_PROFILE||{};
+      const interest=String(profile.interest_areas||'').toLowerCase();
+      const keywords=[['برمج','programming'],['ويب','web-development'],['ذكاء','ai-'],['تصميم','ai-design'],['فيديو','ai-video-creation'],['محتوى','content-writing'],['سوشيال','content-writing'],['تسويق','content-writing-course'],['مقال','content-writing-course'],['موارد','hr-session'],['hr','hr-session'],['لينكد','linkedin-session'],['سيرة','cv-workshop'],['cv','cv-workshop'],['مهارات','soft-skills'],['ضغط','stress-management']];
+      let pick=null,based=false;
+      for(const [word,idPart] of keywords){
+        if(interest.includes(word)){pick=notStarted.find(x=>x.course.id.includes(idPart));if(pick){based=true;break;}}
+      }
+      return {summary:pick||notStarted[0],lessonIndex:0,kind:'start',basedOnInterest:based};
+    }
+    return null;
+  }
+  function buildStudentContext(plan,next){
+    const en=hubLang()==='en';
+    const profile=window.NGD_STUDENT_PROFILE||{};
+    const lines=[];
+    const level={beginner:en?'beginner':'مبتدئ',intermediate:en?'intermediate':'متوسط',advanced:en?'advanced':'متقدم'}[profile.experience_level];
+    if(level) lines.push((en?'Experience level: ':'مستوى الخبرة: ')+level);
+    if(profile.interest_areas) lines.push((en?'Interests: ':'الاهتمامات: ')+String(profile.interest_areas).slice(0,120));
+    const inProgress=hubData.summaries.filter(x=>x.category==='progress');
+    lines.push(inProgress.length
+      ? (en?'Courses in progress: ':'كورسات قيد التقدم: ')+inProgress.map(x=>`${x.course.titleAr} ${x.progress.percent}% (${x.progress.done}/${x.progress.total})`).join(en?'; ':'؛ ')
+      : (en?'No course in progress yet.':'لسه ما بدأش أي كورس.'));
+    const certs=hubData.summaries.filter(x=>x.state.certificate);
+    lines.push(certs.length
+      ? (en?'Certificates: ':'الشهادات: ')+certs.map(x=>`${x.course.titleAr} ${x.state.certificate.score}%`).join(en?'; ':'؛ ')
+      : (en?'No certificates yet.':'لا شهادات بعد.'));
+    if(hubData.quizAverage!==null) lines.push((en?'Average lesson-quiz score: ':'متوسط نتائج اختبارات الدروس: ')+hubData.quizAverage+'%');
+    if(plan) lines.push((en?'Study plan: ':'خطة المذاكرة: ')+plan.summary.course.titleAr+' — '+plan.percent+'% '+(en?'done':'منجزة')+(plan.finish?(', '+(en?'finish by ':'تخلص يوم ')+plan.finish.toLocaleDateString(en?'en-GB':'ar-EG')):''));
+    if(next) lines.push((en?'Portal suggested next step: ':'الخطوة الجاية المقترحة من البوابة: ')+next.summary.course.titleAr+(next.kind==='final'?(en?' (final exam)':' (الامتحان النهائي)'):''));
+    window.NGD_STUDENT_CONTEXT_TEXT=lines.join('\n').slice(0,900);
+  }
+  function renderHub(){
+    const box=document.getElementById('rc-hub');
+    if(!box||!hubData||view!=='dashboard') return;
+    const plan=planInfo(), next=nextStepInfo();
+    buildStudentContext(plan,next);
+    const en=hubLang()==='en';
+    const fmtDate=d=>d?d.toLocaleDateString(en?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long'}):'';
+    /* خطتي */
+    let planHtml;
+    if(plan){
+      const statusText={finished:ht('planFinished'),overdue:ht('planOverdue'),rest:ht('todayRest'),upcoming:'',active:ht('todayStudy')}[plan.status];
+      planHtml=`<p class="dash-panel-main">${esc(plan.summary.course.titleAr)}</p>
+        <div class="rc-progress" role="progressbar" aria-valuenow="${plan.percent}" aria-valuemin="0" aria-valuemax="100"><div style="width:${plan.percent}%"></div></div>
+        <p class="muted">${plan.doneItems} ${en?'of':'من'} ${plan.totalItems} · ${plan.percent}٪ ${ht('planDone')}${plan.finish?` · ${ht('finishOn')} ${fmtDate(plan.finish)}`:''} · ${plan.inputs.hours||1} ${ht('hoursDay')}</p>
+        ${statusText?`<p class="hub-alert-line">${statusText}</p>`:''}
+        <a class="btn" href="study-planner.html?course=${esc(plan.summary.course.id)}">${ht('openPlan')}</a>`;
+    }else{
+      const suggested=next?next.summary.course.id:(hubData.summaries[0]?.course.id||'');
+      planHtml=`<p class="muted">${ht('noPlan')}</p>
+        <a class="btn" href="study-planner.html?course=${esc(suggested)}">${ht('makePlan')}</a>`;
+    }
+    /* تنبيهاتي: من حالة الطالب الحقيقية + إعلانات الأكاديمية */
+    const alerts=[];
+    hubData.summaries.filter(x=>!x.state.certificate&&x.progress.total&&x.progress.done===x.progress.total)
+      .forEach(x=>alerts.push({text:`${ht('finalReady')}: ${x.course.titleAr}`,courseId:x.course.id,btn:ht('openFinal')}));
+    hubData.summaries.filter(x=>x.state.certificate?.localOnly)
+      .forEach(x=>alerts.push({text:`${ht('localCert')} ${x.course.titleAr} ${ht('localCert2')}`,courseId:x.course.id,btn:ht('openCourse')}));
+    if(plan&&(plan.status==='overdue'||plan.status==='active'))
+      alerts.push({text:plan.status==='overdue'?ht('planOverdue'):ht('todayStudy')+': '+plan.summary.course.titleAr,href:'study-planner.html?course='+plan.summary.course.id,btn:ht('openPlan')});
+    const ann=window.NGD_ANNOUNCEMENTS;
+    const alertsHtml=(alerts.length?`<ul class="hub-alerts">${alerts.slice(0,4).map(a=>`
+        <li><span>${esc(a.text)}</span>${a.courseId?`<button type="button" class="btn secondary hub-alert-btn" data-open-course="${esc(a.courseId)}">${esc(a.btn)}</button>`:a.href?`<a class="btn secondary hub-alert-btn" href="${esc(a.href)}">${esc(a.btn)}</a>`:''}</li>`).join('')}</ul>`
+      :`<p class="muted">${ht('noAlerts')}</p>`)
+      +`<p class="muted hub-ann">${ht('announcements')}: ${ann&&ann.count?`${ann.count} ${ht('newAnn')} ${esc(ann.latest||'')}`:ht('noAnn')}
+        <button type="button" class="btn secondary hub-alert-btn" id="rc-view-announcements">${ht('viewAnn')}</button></p>`;
+    /* خطوتي الجاية */
+    let nextHtml;
+    if(next){
+      const lesson=next.lessonIndex>=0?next.summary.course.lessons[next.lessonIndex]:null;
+      const title=next.kind==='final'?`${ht('finalReady')}: ${next.summary.course.titleAr}`
+        :next.kind==='start'?`${ht('startCourse')} ${next.summary.course.titleAr}`
+        :`${ht('continueLesson')} ${next.summary.course.titleAr}`;
+      nextHtml=`<p class="dash-panel-main">${esc(title)}</p>
+        ${lesson?`<p class="muted">${esc(lesson.titleAr||lesson.title||'')}</p>`:''}
+        ${next.basedOnInterest?`<p class="muted">${ht('basedOn')}</p>`:''}
+        <div class="hub-actions">
+          <button type="button" class="btn" data-open-course="${esc(next.summary.course.id)}">${next.kind==='final'?ht('openFinal'):ht('openLesson')}</button>
+          <button type="button" class="btn secondary" id="rc-ask-next">${ht('askAbqarino')}</button>
+        </div>`;
+    }else{
+      nextHtml=`<p class="muted">${ht('allDone')}</p>
+        <button type="button" class="btn secondary" id="rc-ask-next">${ht('askAbqarino')}</button>`;
+    }
+    box.innerHTML=`
+      <section class="dash-panel" aria-label="${ht('plan')}"><h3>${ht('plan')}</h3>${planHtml}</section>
+      <section class="dash-panel" aria-label="${ht('alerts')}"><h3>${ht('alerts')}</h3>${alertsHtml}</section>
+      <section class="dash-panel" aria-label="${ht('next')}"><h3>${ht('next')}</h3>${nextHtml}</section>`;
+    box.querySelectorAll('[data-open-course]').forEach(b=>b.onclick=()=>{
+      const c=courses.find(x=>x.id===b.dataset.openCourse);
+      if(c) openCourse(c);
+    });
+    const annBtn=document.getElementById('rc-view-announcements');
+    if(annBtn)annBtn.onclick=()=>document.getElementById('announcements')?.scrollIntoView({behavior:'smooth',block:'start'});
+    const askBtn=document.getElementById('rc-ask-next');
+    if(askBtn)askBtn.onclick=()=>{
+      window.NGD_PENDING_ASK={text:ht('askQ'),at:Date.now()};
+      document.dispatchEvent(new CustomEvent('ngd:ask-abqarino',{detail:{text:ht('askQ')}}));
+    };
+  }
   function renderDashboard(){
     stopPlayer();
     const summaries=courses.map(c=>{
@@ -211,6 +382,7 @@
               : '<p class="muted">ابدأ أول درس في أي كورس، وسيظهر هنا أقرب كورس لشهادتك الأولى.</p>'}
           </section>
         </div>
+        <div class="dashboard-panels dashboard-hub" id="rc-hub"></div>
         <div class="dashboard-panels dashboard-panels-1">
           <section class="dash-panel" aria-label="لوحة الأوائل">
             <h3>لوحة الأوائل</h3>
@@ -270,7 +442,9 @@
     const cont=document.getElementById('rc-continue');
     if(cont&&continueWith)cont.onclick=()=>openCourse(continueWith.course);
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
+    hubData={summaries,certificates,quizAverage,continueWith,nearest};
     applyDashFilter();
+    renderHub();
     loadLeaderboard();
   }
   async function loadLeaderboard(){
@@ -576,6 +750,8 @@
       }
     }catch(_){/* الخادم غير متاح: نكمل بالتقدم المحلي دون كسر الصفحة */}
   }
+  document.addEventListener('ngd:announcements', ()=>renderHub());
+  new MutationObserver(()=>renderHub()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('ngd:profile-status', e=>{
     profileComplete=Boolean(e.detail?.complete);
     profileName=e.detail?.profile?.full_name||profileName;

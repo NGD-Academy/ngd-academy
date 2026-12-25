@@ -394,6 +394,25 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.classList.remove("open"); });
   new MutationObserver(applyLang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   applyLang();
+  /* بوابة الطالب تقدر تفتح المساعد بسؤال جاهز عن خطوة الطالب الجاية
+     (تعبئة فقط، الطالب يراجع ويرسل بنفسه حتى لا يُستهلك حد أسئلته) */
+  function askAbqarino(text) {
+    applyLang();
+    panel.classList.add("open");
+    showChat();
+    if (text) input.value = text;
+    msgs.scrollTop = msgs.scrollHeight;
+    input.focus();
+  }
+  window.NGD_ASK_ABQARINO = askAbqarino;
+  document.addEventListener("ngd:ask-abqarino", function (e) {
+    askAbqarino(e.detail && e.detail.text);
+    window.NGD_PENDING_ASK = null;
+  });
+  if (window.NGD_PENDING_ASK && Date.now() - window.NGD_PENDING_ASK.at < 20000) {
+    askAbqarino(window.NGD_PENDING_ASK.text);
+    window.NGD_PENDING_ASK = null;
+  }
 
   panel.querySelector("#ngd-ai-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -426,7 +445,7 @@
     fetch(endpoint.replace(/\/$/, "") + "/chat", {
       method: "POST",
       headers: headers,
-      body: JSON.stringify({ lang: lang(), messages: chat.messages.slice(-8) })
+      body: JSON.stringify({ lang: lang(), messages: chat.messages.slice(-8), studentContext: window.NGD_STUDENT_CONTEXT_TEXT || undefined })
     }).then(function (r) { return r.json(); }).then(function (data) {
       var answer = (data && data.answer) || T[lang()].err;
       typing.innerHTML = renderMd(answer);

@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="assets/site.css?v=20261225-quiz">
   <link rel="stylesheet" href="assets/portal.css?v=20261222-readability">
-  <link rel="stylesheet" href="assets/recorded-course.css?v=20261224-course-cards">
+  <link rel="stylesheet" href="assets/recorded-course.css?v=20261225-student-hub">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="config/supabase-config.js"></script>
@@ -362,7 +362,9 @@
 
   await loadVolunteerTrainingProgram();
 
-  // Announcements
+  // Announcements — تُشارك مع لوحة الطالب لعرضها في «تنبيهاتي»
+  window.NGD_ANNOUNCEMENTS = { count: announcements.length, latest: announcements[0]?.title || "" };
+  document.dispatchEvent(new CustomEvent("ngd:announcements", { detail: window.NGD_ANNOUNCEMENTS }));
   document.getElementById("announcements").innerHTML =
     announcements.length
       ? announcements.map(announcement => `
@@ -381,6 +383,6 @@
 })();
 </script>
 <script src="config/recorded-courses.js?v=20261222-qfix" defer></script>
-<script src="assets/recorded-course.js?v=20261224-course-cards" defer></script>
-<script src="assets/i18n-loader.js?v=20261225-tools" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js"></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261224-btn" defer></script><script src="assets/site-search.js?v=20261225-tools" defer></script><script src="assets/theme-motion.js?v=20261225-motion-nodark" defer></script></body>
+<script src="assets/recorded-course.js?v=20261225-student-hub" defer></script>
+<script src="assets/i18n-loader.js?v=20261225-tools" defer></script><script src="assets/pwa.js?v=20261222-banner-fix" defer></script><script src="config/site-config.js"></script><script src="assets/lazy-widgets.js?v=20261222-admin-perf" data-srcs="assets/ai-assistant.js?v=20261225-student-hub" defer></script><script src="assets/site-search.js?v=20261225-tools" defer></script><script src="assets/theme-motion.js?v=20261225-motion-nodark" defer></script></body>
 </html>
