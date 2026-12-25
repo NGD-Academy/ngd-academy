@@ -1,20 +1,6 @@
-/* NGD Academy — visual motion + dark mode (2026-12-25).
+/* NGD Academy — visual motion (2026-12-25).
    Lightweight: one small stylesheet, transform/opacity only.
    All motion is disabled for prefers-reduced-motion. */
-
-/* ---------- theme toggle button (injected by theme-motion.js) ---------- */
-#ngd-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;flex:0 0 auto;
-  border:1px solid rgba(180,143,76,.65);border-radius:999px;background:rgba(255,255,255,.04);color:#fff;cursor:pointer;
-  transition:border-color .2s,background .2s,color .2s,transform .2s}
-#ngd-theme-toggle:hover{border-color:#B48F4C;background:rgba(180,143,76,.16);color:#F3E3B3;transform:translateY(-1px)}
-#ngd-theme-toggle:active{transform:scale(.94)}
-#ngd-theme-toggle:focus-visible{outline:2px solid #B48F4C;outline-offset:2px}
-#ngd-theme-toggle svg{width:16px;height:16px}
-#ngd-theme-toggle .ngd-icon-sun{display:none}
-html[data-theme="dark"] #ngd-theme-toggle .ngd-icon-sun{display:block}
-html[data-theme="dark"] #ngd-theme-toggle .ngd-icon-moon{display:none}
-#ngd-theme-toggle.ngd-theme-end{margin-inline-start:auto}
-#ngd-theme-toggle + #mobile-toggle,#ngd-theme-toggle + .menu-toggle{margin-inline-start:10px}
 
 /* ---------- reveal on scroll (JS adds .ngd-motion + .ngd-reveal) ---------- */
 html.ngd-motion .ngd-reveal{opacity:0;translate:0 22px;transition:opacity .65s ease,translate .65s cubic-bezier(.22,.61,.36,1)}
@@ -30,83 +16,9 @@ main article,main details{transition:translate .25s ease,box-shadow .25s ease,bo
 .btn,button,.ngd-btn,.portal-link,.programs-link,.track-filter,.back-link{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease,box-shadow .2s ease}
 .btn:active,button:active,.ngd-btn:active{transform:scale(.97)}
 
-/* smooth theme switch (only while toggling, added briefly by JS) */
-html.ngd-theme-anim body,html.ngd-theme-anim body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease !important}
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.ngd-motion .ngd-reveal{opacity:1;translate:none;transition:none}
   .card,.course-card,.faq-item,.stat,main article,main details,.btn,button,.ngd-btn{transition:none}
   .card:hover,.course-card:hover,main article:hover{translate:none}
-}
-
-/* ================= dark mode ================= */
-html[data-theme="dark"]{color-scheme:dark;--ivory:#07182e;--muted:#b9c6d4;--line:rgba(255,255,255,.14);--shadow:0 14px 36px rgba(0,0,0,.35)}
-html[data-theme="dark"] body{background:#07182e;color:#e8eef5}
-html[data-theme="dark"] .top,html[data-theme="dark"] .mobile-menu,html[data-theme="dark"] .ngd-topbar,html[data-theme="dark"] .ngd-mobile-menu{background:#051222}
-html[data-theme="dark"] .site-footer,html[data-theme="dark"] footer{background:#051222;color:#e8eef5}
-
-/* generic surfaces (site.css / portal.css / recorded-course.css) */
-html[data-theme="dark"] .card,html[data-theme="dark"] .course-card,html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .stat,html[data-theme="dark"] .state,html[data-theme="dark"] .program-tools,
-html[data-theme="dark"] .notice-card,html[data-theme="dark"] .platform-card,html[data-theme="dark"] table,
-html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,
-html[data-theme="dark"] .dashboard-card,html[data-theme="dark"] .lesson-card,html[data-theme="dark"] .quiz-card,
-html[data-theme="dark"] .auth-card,html[data-theme="dark"] .profile-card,html[data-theme="dark"] .modal,
-html[data-theme="dark"] .dialog,html[data-theme="dark"] details{background:#0d2745;color:#e8eef5;border-color:rgba(255,255,255,.14)}
-html[data-theme="dark"] .card p,html[data-theme="dark"] .course-card p,html[data-theme="dark"] .muted,
-html[data-theme="dark"] .section-head p,html[data-theme="dark"] .course-details,html[data-theme="dark"] .stat,
-html[data-theme="dark"] .notice-card,html[data-theme="dark"] small{color:#b9c6d4}
-html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,
-html[data-theme="dark"] .faq-item summary,html[data-theme="dark"] .state h3,html[data-theme="dark"] .notice-card strong,
-html[data-theme="dark"] .back-link{color:#f2f6fa}
-html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .pill{color:#e5c98d;background:rgba(180,143,76,.12)}
-html[data-theme="dark"] .stat strong{color:#e5c98d}
-html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
-  background:#0a2038;color:#e8eef5;border-color:rgba(255,255,255,.22)}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa3b8}
-html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .track-filter,html[data-theme="dark"] .count{
-  background:#0d2745;color:#e8eef5;border-color:rgba(255,255,255,.18)}
-html[data-theme="dark"] .track-filter.active{background:#B48F4C;color:#092342;border-color:#B48F4C}
-html[data-theme="dark"] .notice{background:#2a2110;color:#f0dfae;border-color:rgba(180,143,76,.45)}
-html[data-theme="dark"] th{background:#051222}html[data-theme="dark"] td{border-color:rgba(255,255,255,.12)}
-html[data-theme="dark"] .hero{background:radial-gradient(circle at 12% 18%,rgba(180,143,76,.18),transparent 34%),linear-gradient(135deg,#051222,#0a2038)}
-html[data-theme="dark"] hr{border-color:rgba(255,255,255,.14)}
-
-/* homepage utility classes (home.css) */
-html[data-theme="dark"] .bg-white{background-color:#0d2745}
-html[data-theme="dark"] .bg-\[\#F9F7F1\]{background-color:#07182e}
-html[data-theme="dark"] .bg-\[\#FFF9EA\],html[data-theme="dark"] .bg-\[\#F3E3B3\]{background-color:#2a2110}
-html[data-theme="dark"] .text-\[\#092342\]{color:#f2f6fa}
-html[data-theme="dark"] .text-\[\#4F5B66\],html[data-theme="dark"] .text-\[\#4F5B66\]\/70{color:#b9c6d4}
-html[data-theme="dark"] .text-\[\#86682F\]{color:#e5c98d}
-html[data-theme="dark"] .border-\[\#092342\]\/10,html[data-theme="dark"] .border-\[\#092342\]\/20,
-html[data-theme="dark"] .border-\[\#092342\]\/25{border-color:rgba(255,255,255,.14)}
-html[data-theme="dark"] .bg-\[\#092342\] .text-\[\#092342\],html[data-theme="dark"] .bg-\[\#B48F4C\] .text-\[\#092342\]{color:#092342}
-html[data-theme="dark"] .ngd-stage,html[data-theme="dark"] .ngd-hero{background:linear-gradient(180deg,#051222,#07182e)}
-html[data-theme="dark"] .ngd-hero-title{color:#f2f6fa}
-html[data-theme="dark"] .ngd-hero-lead{color:#c3ceda}
-
-/* search overlay + AI assistant (styles injected later; html prefix wins) */
-html[data-theme="dark"] .ngd-search-box{background:#0d2745;color:#e8eef5}
-html[data-theme="dark"] .ngd-search-head input{color:#e8eef5}
-html[data-theme="dark"] .ngd-search-close{background:#0a2038;color:#e8eef5;border-color:rgba(255,255,255,.2)}
-html[data-theme="dark"] .ngd-search-hit{background:#0a2038;color:#e8eef5;border-color:rgba(255,255,255,.14)}
-html[data-theme="dark"] #ngd-ai-panel{background:#0d2745;color:#e8eef5}
-html[data-theme="dark"] #ngd-ai-msgs,html[data-theme="dark"] #ngd-ai-history{background:#07182e}
-html[data-theme="dark"] .ngd-ai-bot,html[data-theme="dark"] .ngd-ai-hist-item{background:#0a2038;color:#e8eef5;border-color:rgba(255,255,255,.14)}
-html[data-theme="dark"] #ngd-ai-form{background:#0d2745;border-top-color:rgba(255,255,255,.14)}
-html[data-theme="dark"] #ngd-ai-input{background:#0a2038;color:#e8eef5;border-color:rgba(255,255,255,.22)}
-html[data-theme="dark"] .ngd-ai-act{color:#e8eef5;border-color:rgba(255,255,255,.25)}
-html[data-theme="dark"] .ngd-ai-act.on{background:#B48F4C;color:#092342}
-
-/* keep the unified header inside the viewport now it carries one more button */
-@media(max-width:1500px){
-  .ngd-nav{gap:18px;font-size:14px}
-  .nav{gap:18px;font-size:14px}
-  .ngd-actions,.header-actions{gap:8px}
-}
-@media(max-width:1240px){
-  .ngd-nav{gap:12px;font-size:13.5px}
-  .nav{gap:12px;font-size:13.5px}
 }
