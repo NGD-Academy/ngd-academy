@@ -156,6 +156,98 @@
     askQ:['أنا طالب في NGD Academy، دي حالتي من لوحتي. إيه خطوتي الجاية الأنسب وليه؟','I am an NGD Academy student; this is my status from my dashboard. What is my best next step and why?'],
   };
   const ht=k=>HT[k][hubLang()==='en'?1:0];
+  /* ===== سلسلة الأيام والنقاط (2026-12-25) =====
+     النقاط من بيانات الخادم الموثقة فقط: اجتياز اختبار درس لأول مرة
+     10 نقاط، شهادة مسجلة 50 نقطة، وكل يوم نشاط مسجل (محاولة اختبار
+     أو شهادة) 5 نقاط. السلسلة من أيام النشاط بتوقيت القاهرة، وتضم
+     يوم إكمال مشاهدة درس محليًا حتى قبل اختباره. الغياب يومًا كاملًا
+     يكسر السلسلة؛ وإن كان آخر نشاط أمس فالسلسلة حية حتى نهاية اليوم. */
+  let serverAttempts=null, serverCerts=null;
+  const RT={
+    title:['سلسلتي ونقاطي','My streak & points'],
+    streak:['يوم سلسلة','day streak'], points:['نقطة','points'],
+    longest:['أطول سلسلة','Longest streak'], days:['يوم','days'],
+    todayDone:['نشاط النهاردة اتسجل، سلسلتك مكملة 🔥','Today is counted — your streak continues 🔥'],
+    todayTodo:['ذاكر درسًا أو عدِّ اختبارًا النهاردة عشان سلسلتك ما تنكسرش','Study a lesson or pass a quiz today to keep your streak alive'],
+    startStreak:['ابدأ سلسلتك: ذاكر درسًا أو عدِّ اختبارًا النهاردة','Start your streak: study a lesson or pass a quiz today'],
+    breakdown:['منين جت نقاطي؟','Where do my points come from?'],
+    lessonPts:['اجتياز اختبارات دروس','lesson quizzes passed'],
+    certPts:['شهادات مسجلة','registered certificates'],
+    dayPts:['أيام نشاط','active days'],
+    rules:['اجتياز اختبار درس لأول مرة 10 نقاط · شهادة مسجلة 50 نقطة · كل يوم نشاط 5 نقاط. الغياب يومًا كاملًا يكسر السلسلة.','First lesson-quiz pass: 10 points · registered certificate: 50 points · each active day: 5 points. Missing a full day breaks the streak.'],
+  };
+  const rt=k=>RT[k][hubLang()==='en'?1:0];
+  const cairoDay=d=>{
+    try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+    catch(_){return d.toISOString().slice(0,10);}
+  };
+  const dayShift=(day,n)=>{const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+  function localActivityDays(){
+    try{const v=JSON.parse(localStorage.getItem(`ngd-activity-${user.id}`)||'[]');return Array.isArray(v)?v.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[];}
+    catch(_){return [];}
+  }
+  function recordActivity(){
+    if(!user)return;
+    const today=cairoDay(new Date());
+    const days=localActivityDays();
+    if(!days.includes(today)){
+      days.push(today);
+      try{localStorage.setItem(`ngd-activity-${user.id}`,JSON.stringify(days.slice(-400)));}catch(_){}
+    }
+  }
+  function computeRewards(){
+    let lessonPasses, certCount, serverDays;
+    if(serverAttempts&&serverCerts){
+      lessonPasses=new Set(serverAttempts.filter(a=>a.scope==='lesson'&&a.passed&&a.lesson_id)
+        .map(a=>a.course_id+'|'+a.lesson_id)).size;
+      certCount=serverCerts.length;
+      serverDays=new Set([
+        ...serverAttempts.map(a=>a.created_at?cairoDay(new Date(a.created_at)):null),
+        ...serverCerts.map(c=>c.issued_at?cairoDay(new Date(c.issued_at)):null),
+      ].filter(Boolean));
+    }else{
+      // الخادم غير متاح: من التقدم المحلي فقط حتى لا تختفي النقاط.
+      const summaries=hubData?.summaries||courses.map(c=>({course:c,state:stateFor(c)}));
+      lessonPasses=summaries.reduce((n,x)=>n+x.course.lessons.filter(l=>x.state.lessons?.[l.id]?.quizPassed).length,0);
+      certCount=summaries.filter(x=>x.state.certificate&&!x.state.certificate.localOnly).length;
+      serverDays=new Set();
+    }
+    const activeDays=new Set([...serverDays,...localActivityDays()]);
+    const points=lessonPasses*10+certCount*50+serverDays.size*5;
+    const today=cairoDay(new Date()), yesterday=dayShift(today,-1);
+    let streak=0, cursor=activeDays.has(today)?today:(activeDays.has(yesterday)?yesterday:null);
+    while(cursor&&activeDays.has(cursor)){streak++;cursor=dayShift(cursor,-1);}
+    let longest=0,run=0,prev=null;
+    [...activeDays].sort().forEach(day=>{
+      run=(prev&&dayShift(prev,1)===day)?run+1:1;
+      longest=Math.max(longest,run); prev=day;
+    });
+    return {points,streak,longest,lessonPasses,certCount,activeDayCount:serverDays.size,
+      activeDays,today,todayActive:activeDays.has(today)};
+  }
+  function rewardsStripHtml(){
+    const r=computeRewards();
+    const en=hubLang()==='en';
+    const week=[...Array(7)].map((_,i)=>dayShift(r.today,i-6));
+    const weekHtml=week.map(day=>{
+      const label=new Date(day+'T12:00:00Z').toLocaleDateString(en?'en-GB':'ar-EG',{weekday:'narrow',timeZone:'UTC'});
+      return `<span class="streak-day${r.activeDays.has(day)?' active':''}${day===r.today?' today':''}" title="${day}"><i>${r.activeDays.has(day)?'🔥':'·'}</i><small>${esc(label)}</small></span>`;
+    }).join('');
+    const status=r.todayActive?rt('todayDone'):(r.streak>0?rt('todayTodo'):rt('startStreak'));
+    return `<section class="dash-panel rewards-strip" aria-label="${rt('title')}">
+      <div class="rewards-main">
+        <span class="rewards-flame" aria-hidden="true">🔥</span>
+        <div><p class="rewards-big">${r.streak} <small>${rt('streak')}</small></p>
+        <p class="muted">${status}</p></div>
+      </div>
+      <div class="rewards-stat"><p class="rewards-big">⭐ ${r.points}</p><p class="muted">${rt('points')}</p></div>
+      <div class="rewards-stat"><p class="rewards-big">${r.longest}</p><p class="muted">${rt('longest')} (${rt('days')})</p></div>
+      <div class="streak-week" aria-hidden="true">${weekHtml}</div>
+      <details class="rewards-rules"><summary>${rt('breakdown')}</summary>
+        <p class="muted">${r.lessonPasses} ${rt('lessonPts')} × 10 · ${r.certCount} ${rt('certPts')} × 50 · ${r.activeDayCount} ${rt('dayPts')} × 5</p>
+        <p class="muted">${rt('rules')}</p></details>
+    </section>`;
+  }
   function planInfo(){
     let inputs=null,checks={};
     try{inputs=JSON.parse(localStorage.getItem('ngd-plan-inputs')||'null')}catch(_){}
@@ -278,6 +370,7 @@
         <button type="button" class="btn secondary" id="rc-ask-next">${ht('askAbqarino')}</button>`;
     }
     box.innerHTML=`
+      ${rewardsStripHtml()}
       <section class="dash-panel" aria-label="${ht('plan')}"><h3>${ht('plan')}</h3>${planHtml}</section>
       <section class="dash-panel" aria-label="${ht('alerts')}"><h3>${ht('alerts')}</h3>${alertsHtml}</section>
       <section class="dash-panel" aria-label="${ht('next')}"><h3>${ht('next')}</h3>${nextHtml}</section>`;
@@ -386,7 +479,11 @@
         <div class="dashboard-panels dashboard-panels-1">
           <section class="dash-panel" aria-label="لوحة الأوائل">
             <h3>لوحة الأوائل</h3>
-            <p class="muted">كل الحاصلين على شهادات بنتيجة الامتحان النهائي. تظهر الأسماء الأولى فقط.</p>
+            <p class="muted">كل الحاصلين على شهادات بنتيجة الامتحان النهائي، أو ترتيب الطلاب بالنقاط والسلسلة. تظهر الأسماء الأولى فقط.</p>
+            <div class="leaderboard-tabs" role="group" aria-label="نوع لوحة الأوائل">
+              <button type="button" class="filter-chip active" data-lb-tab="certs" aria-pressed="true">الشهادات</button>
+              <button type="button" class="filter-chip" data-lb-tab="points" aria-pressed="false">النقاط والسلسلة 🔥</button>
+            </div>
             <label class="leaderboard-picker"><span class="sr-only">اختر الكورس</span>
               <select id="rc-leaderboard-course"><option value="">كل الكورسات</option>${courses.map(c=>`<option value="${esc(c.id)}">${esc(c.titleAr)}</option>`).join('')}</select>
             </label>
@@ -451,8 +548,10 @@
     const box=document.getElementById('rc-leaderboard');
     const sel=document.getElementById('rc-leaderboard-course');
     if(!box||!sel)return;
-    const show=async()=>{
-      box.innerHTML='<p class="muted">جارٍ تحميل لوحة الأوائل…</p>';
+    let tab='certs';
+    const en=()=>hubLang()==='en';
+    const showCerts=async()=>{
+      box.innerHTML=`<p class="muted">${en()?'Loading the leaderboard…':'جارٍ تحميل لوحة الأوائل…'}</p>`;
       try{
         let q=db.from('ngd_leaderboard')
           .select('course_id,display_name,score,issued_at')
@@ -462,11 +561,44 @@
         if(error)throw error;
         box.innerHTML=data&&data.length
           ? `<ol class="leaderboard-list">${data.map((r,i)=>{const c=courses.find(x=>x.id===r.course_id);return `<li><span>${i+1}. ${esc(r.display_name||'طالب')}${!sel.value&&c?` <small class="muted">· ${esc(c.titleAr)}</small>`:''}</span><strong>${r.score}٪</strong></li>`}).join('')}</ol>`
-          : '<p class="muted">لا شهادات مسجلة بعد.</p>';
+          : `<p class="muted">${en()?'No registered certificates yet.':'لا شهادات مسجلة بعد.'}</p>`;
       }catch(_){
-        box.innerHTML='<p class="muted">ستظهر لوحة الأوائل بعد تفعيل حفظ النتائج في قاعدة البيانات وإصدار أول الشهادات.</p>';
+        box.innerHTML=`<p class="muted">${en()?'The leaderboard will appear once results are saved and the first certificates are issued.':'ستظهر لوحة الأوائل بعد تفعيل حفظ النتائج في قاعدة البيانات وإصدار أول الشهادات.'}</p>`;
       }
     };
+    const showPoints=async()=>{
+      const mine=computeRewards();
+      const myLine=`<p class="leaderboard-mine">${en()?'My points':'نقاطي'}: <strong>⭐ ${mine.points}</strong> · ${en()?'My streak':'سلسلتي'}: <strong>🔥 ${mine.streak} ${en()?'days':'يوم'}</strong></p>`;
+      box.innerHTML=myLine+`<p class="muted">${en()?'Loading the points ranking…':'جارٍ تحميل ترتيب النقاط…'}</p>`;
+      try{
+        const {data,error}=await db.from('ngd_points_leaderboard')
+          .select('display_name,points,streak_days,is_me')
+          .order('points',{ascending:false}).order('streak_days',{ascending:false}).limit(200);
+        if(error)throw error;
+        if(!data||!data.length){
+          box.innerHTML=myLine+`<p class="muted">${en()?'No points yet — pass a lesson quiz to appear here.':'لا نقاط بعد — عدِّ اختبار درس لتظهر هنا.'}</p>`;
+          return;
+        }
+        const myRank=data.findIndex(r=>r.is_me);
+        box.innerHTML=myLine
+          +(myRank>=0?`<p class="muted">${en()?'My rank':'ترتيبي'}: <strong>${myRank+1}</strong> ${en()?'of':'من'} ${data.length}</p>`:'')
+          +`<ol class="leaderboard-list">${data.map((r,i)=>`<li class="${r.is_me?'leaderboard-me':''}"><span>${i+1}. ${esc(r.display_name||'طالب')}${r.is_me?` <small>(${en()?'you':'أنت'})</small>`:''} <small class="muted">🔥 ${r.streak_days||0}</small></span><strong>⭐ ${r.points}</strong></li>`).join('')}</ol>`;
+      }catch(_){
+        // عرض ترتيب النقاط بين الطلاب يُفعَّل بملف SQL مرة واحدة في Supabase؛
+        // حتى ذلك الحين نقاط الطالب وسلسلته ظاهرتان من بياناته الموثقة.
+        box.innerHTML=myLine+`<p class="muted">${en()?'The points ranking across students will appear here soon. Your points and streak above are already counted from your real activity.':'ترتيب النقاط بين الطلاب هيظهر هنا قريبًا. نقاطك وسلسلتك فوق محسوبتان فعلًا من نشاطك الحقيقي.'}</p>`;
+      }
+    };
+    const show=()=>tab==='points'?showPoints():showCerts();
+    document.querySelectorAll('[data-lb-tab]').forEach(b=>b.onclick=()=>{
+      tab=b.dataset.lbTab;
+      document.querySelectorAll('[data-lb-tab]').forEach(x=>{
+        const active=x.dataset.lbTab===tab;
+        x.classList.toggle('active',active); x.setAttribute('aria-pressed',String(active));
+      });
+      sel.closest('.leaderboard-picker').style.display=tab==='points'?'none':'';
+      show();
+    });
     sel.onchange=show; show();
   }
   function renderCourse(){
@@ -535,7 +667,7 @@
     save();
     const el=document.getElementById('rc-watch-status');
     if(el)el.textContent=(s.completed||s.watched)?'اكتملت مشاهدة الدرس، وأصبح اختباره متاحًا في قائمة الدروس.':`شاهدت فعليًا ${watchedPercent(currentLesson)}٪ من الدرس — يُفتح الاختبار عند مشاهدة 90٪ فعليًا، والسحب للأمام لا يحتسب.`;
-    if(!wasWatched && s.watched && view==='course') render();
+    if(!wasWatched && s.watched && view==='course'){recordActivity();render();}
   }
   function renderLessonQuiz(lesson){
     const quiz=lesson.quiz; if(!quiz)return;
@@ -556,10 +688,14 @@
       const score=server.score;
       const correct=typeof server.correct==='number'?server.correct:Math.round(score/100*quiz.questions.length);
       const s=lessonState(lesson.id); s.quizAttempts=(s.quizAttempts||0)+1; s.quizScore=score;
+      const firstPass=score>=quiz.passPercent&&!s.quizPassed;
       if(score>=quiz.passPercent)s.quizPassed=true;
       save();
+      recordActivity();
+      if(serverAttempts)serverAttempts.push({course_id:course.id,scope:'lesson',lesson_id:lesson.id,score,passed:score>=quiz.passPercent,created_at:new Date().toISOString()});
       if(score>=quiz.passPercent){
-        notice=`أحسنت، اجتزت اختبار «${lesson.title}» بنتيجة ${score}٪.`;
+        const r=computeRewards();
+        notice=`أحسنت، اجتزت اختبار «${lesson.title}» بنتيجة ${score}٪.${firstPass?' +10 نقاط ⭐':''} سلسلتك ${r.streak} يوم 🔥 ونقاطك ${r.points}.`;
         const detailsHtml=mistakesHtml(lesson,myAnswers,server.details);
         render();
         if(detailsHtml){const area=document.getElementById('rc-quiz-area');if(area)area.innerHTML=detailsHtml;}
@@ -590,7 +726,12 @@
         state.certificate={name:profileName||user.email,course:course.title,date,score,serial:server.serial};
       }
       notice=state.certificate?`مبارك، اجتزت الامتحان النهائي بنتيجة ${score}٪. شهادتك جاهزة للتنزيل بالأسفل.`:`نتيجتك في هذه المحاولة ${score}٪، وهي أقل من حد النجاح ${course.passPercent}٪. راجع الدروس ثم حاول مرة أخرى.`;
-      save(); render();
+      save(); recordActivity();
+      if(serverAttempts)serverAttempts.push({course_id:course.id,scope:'final',lesson_id:null,score,passed,created_at:new Date().toISOString()});
+      if(passed&&serverCerts&&!serverCerts.some(c=>c.course_id===course.id))
+        serverCerts.push({course_id:course.id,score,issued_at:new Date().toISOString()});
+      if(passed){const r=computeRewards();notice+=` +50 نقطة ⭐ سلسلتك ${r.streak} يوم 🔥 ونقاطك ${r.points}.`;}
+      render();
       if(newlyEarned) celebrateCertificate();
     };
   }
@@ -714,6 +855,7 @@
         db.from('ngd_certificates').select('serial,course_id,course_title,student_name,score,issued_at')
       ]);
       const attempts=attRes.data||[], certs=certRes.data||[];
+      if(!attRes.error&&!certRes.error){serverAttempts=attempts;serverCerts=certs;}
       for(const c of courses){
         const st=stateFor(c); let changed=false;
         const mine=attempts.filter(a=>a.course_id===c.id);

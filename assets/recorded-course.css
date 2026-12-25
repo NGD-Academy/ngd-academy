@@ -262,3 +262,23 @@ button.dash-card-btn:hover{border-color:#d9c48f;transform:translateY(-2px)}
 .hub-ann{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px dashed rgba(9,35,66,.14);padding-top:10px;width:100%}
 .hub-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 @media(max-width:900px){.dashboard-hub{grid-template-columns:1fr}}
+
+/* سلسلة الأيام والنقاط (2026-12-25) */
+.dashboard-hub .rewards-strip{grid-column:1/-1;display:flex;justify-items:stretch;flex-wrap:wrap;align-items:center;gap:14px 28px;background:linear-gradient(135deg,#FFF8EA,#fff 55%);border-color:rgba(180,143,76,.45)}
+.rewards-main{display:flex;align-items:center;gap:12px}
+.rewards-flame{font-size:2.2rem;line-height:1}
+.rewards-big{margin:0;font-size:1.7rem;font-weight:800;color:#092342;line-height:1.2}
+.rewards-big small{font-size:.95rem;font-weight:700;color:#86682F}
+.rewards-stat{text-align:center}
+.streak-week{display:flex;gap:8px;margin-inline-start:auto}
+.streak-day{display:grid;justify-items:center;gap:2px;width:38px;padding:6px 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:#9aa7b8}
+.streak-day i{font-style:normal;font-size:1rem;line-height:1}
+.streak-day small{font-size:.72rem}
+.streak-day.active{border-color:rgba(180,143,76,.6);background:#FFF3D6;color:#86682F}
+.streak-day.today{outline:2px solid #B48F4C;outline-offset:1px}
+.rewards-rules{flex-basis:100%}
+.rewards-rules summary{cursor:pointer;font-weight:700;color:#86682F}
+.leaderboard-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.leaderboard-mine{font-size:1.05rem}
+.leaderboard-list li.leaderboard-me{background:#FFF3D6;border-radius:10px;padding:2px 10px;font-weight:700}
+@media(max-width:640px){.streak-week{margin-inline-start:0}.streak-day{width:34px}.rewards-big{font-size:1.45rem}}
