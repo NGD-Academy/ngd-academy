@@ -9,6 +9,8 @@
     { href: "events.html", ar: "الفعاليات والمعسكرات", en: "Events and camps", kind: "page", kw: "فعاليات معسكرات ورش" },
     { href: "volunteer.html", ar: "التطوع", en: "Volunteering", kind: "page", kw: "متطوع لجان انضم فريق" },
     { href: "trainer.html", ar: "انضم كمدرب", en: "Join as a trainer", kind: "page", kw: "مدرب تدريس محاضر تقديم كورس" },
+    { href: "path-quiz.html", ar: "اكتشف مسارك", en: "Discover your path", kind: "page", kw: "اختبار مسار كورس ابدأ تحديد" },
+    { href: "committee-quiz.html", ar: "اختر لجنتك", en: "Choose your committee", kind: "page", kw: "اختبار لجنة تطوع دور" },
     { href: "index.html#methodology", ar: "منهجيتنا", en: "Our methodology", kind: "section", kw: "منهجية طريقة تعليم" },
     { href: "index.html#journey", ar: "رحلة الطالب", en: "Student journey", kind: "section", kw: "رحلة طالب خطوات" },
     { href: "index.html#structure", ar: "هيكل الأكاديمية واللجان", en: "Academy structure and committees", kind: "section", kw: "هيكل لجان تنظيم موارد بشرية محتوى تسويق" },

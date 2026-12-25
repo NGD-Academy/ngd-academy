@@ -2,7 +2,7 @@
 // Student/admin/login/certificate pages, config scripts and every
 // cross-origin request (Supabase, YouTube, fonts, APIs) are never
 // intercepted or cached, so no student or admin data is stored here.
-const CACHE = 'ngd-static-v28';
+const CACHE = 'ngd-static-v29';
 const OFFLINE_PAGE = 'offline.html';
 // Public pages and the light core files they need, precached on install
 // so they open offline even if never visited. Heavy files (the 1.5MB
@@ -17,6 +17,8 @@ const PRECACHE = [
   'contact.html',
   'privacy.html',
   'trainer.html',
+  'path-quiz.html',
+  'committee-quiz.html',
   OFFLINE_PAGE,
   'manifest.webmanifest',
   'assets/site.css?v=20261224-finalfix',
