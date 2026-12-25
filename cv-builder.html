@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script>try{if(localStorage.getItem("ngd-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092342">
+  <meta name="description" content="أداة عمل سيرة ذاتية بنظام ATS لطلاب NGD Academy.">
+  <title>أداة عمل CV بنظام ATS | NGD Academy</title>
+  <link rel="stylesheet" href="assets/site.css?v=20261225-quiz">
+  <link rel="stylesheet" href="assets/portal.css?v=20261222-readability">
+  <link rel="stylesheet" href="assets/cv-builder.css?v=20261225-cv1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="config/supabase-config.js"></script>
+  <script src="assets/portal-common.js"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/theme-motion.css?v=20261225-motion-nodark">
+</head>
+<body class="student-page cv-page">
+<header class="portal-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">NGD</span>
+    <span>NGD ACADEMY
+      <small style="display:block;color:#C3CEDA;font-size:.82rem;font-weight:400" id="cv-brand-sub">أداة عمل CV بنظام ATS</small>
+    </span>
+  </a>
+  <nav class="portal-nav">
+    <a href="student.html" id="cv-nav-dashboard">لوحة الطالب</a>
+    <a href="programs.html" id="cv-nav-courses">الكورسات العامة</a>
+    <button id="cv-lang" type="button">English</button>
+    <button id="logout" type="button">تسجيل الخروج</button>
+  </nav>
+</header>
+<main class="wrap">
+  <div id="global-status" class="status hidden" role="status" aria-live="polite"></div>
+  <section class="hero">
+    <div class="eyebrow">ATS CV BUILDER</div>
+    <h1 id="cv-title">اعمل سيرتك الذاتية بنظام ATS</h1>
+    <p class="muted" id="cv-intro">اختر مجالك وصياغات جاهزة وعدّلها بدل ما تكتب من الصفر، وشوف درجة ATS ومطابقة الكلمات المفتاحية مع إعلان الوظيفة، وشهاداتك من الأكاديمية تتضاف تلقائيًا.</p>
+  </section>
+  <div id="cv-app"><p class="muted" id="cv-loading">جارٍ تحميل بياناتك وشهاداتك…</p></div>
+</main>
+<footer class="footer">© 2026 NGD Academy</footer>
+<script src="config/recorded-courses.js?v=20261222-qfix" defer></script>
+<script src="assets/cv-builder.js?v=20261225-cv2-lang" defer></script>
+<script src="assets/pwa.js?v=20261222-banner-fix" defer></script>
+<script src="assets/theme-motion.js?v=20261225-motion-nodark" defer></script>
+</body>
+</html>

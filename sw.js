@@ -2,7 +2,7 @@
 // Student/admin/login/certificate pages, config scripts and every
 // cross-origin request (Supabase, YouTube, fonts, APIs) are never
 // intercepted or cached, so no student or admin data is stored here.
-const CACHE = 'ngd-static-v35';
+const CACHE = 'ngd-static-v36';
 const OFFLINE_PAGE = 'offline.html';
 // Public pages and the light core files they need, precached on install
 // so they open offline even if never visited. Heavy files (the 1.5MB
@@ -64,7 +64,7 @@ self.addEventListener('activate', (event) => {
 });
 
 function isPrivatePage(pathname) {
-  return /\/(student|admin|login|certificate-verify)\.html$/.test(pathname);
+  return /\/(student|admin|login|certificate-verify|cv-builder)\.html$/.test(pathname);
 }
 
 self.addEventListener('fetch', (event) => {
