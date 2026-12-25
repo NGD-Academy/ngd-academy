@@ -444,7 +444,6 @@
           ${displayName||user.email?`<p class="dashboard-identity">${displayName?`<strong>${esc(displayName)}</strong>`:''}${user.email?`<span dir="ltr">${esc(user.email)}</span>`:''}</p>`:''}
           <p class="muted">اختر كورسًا من البطاقات التالية لفتح دروسه ومتابعة تقدمك، أو صفِّ الكورسات وابحث فيها من هنا.</p></div>
           <div class="dashboard-head-actions">
-            ${continueWith?`<button class="btn" type="button" id="rc-continue">تابع من حيث وقفت: ${esc(continueWith.course.titleAr)}</button>`:''}
             <a class="btn" href="cv-builder.html">${hubLang()==='en'?'Build my ATS CV':'اعمل سيرتي الذاتية ATS'}</a>
             <a class="btn secondary" href="certificate-verify.html">التحقق من الشهادة</a>
             <button class="btn secondary" type="button" id="rc-edit-profile">تعديل بياناتي</button>
@@ -555,8 +554,6 @@
     });
     const search=document.getElementById('rc-course-search');
     if(search)search.oninput=()=>{dashSearch=search.value;applyDashFilter()};
-    const cont=document.getElementById('rc-continue');
-    if(cont&&continueWith)cont.onclick=()=>openCourse(continueWith.course);
     document.getElementById('rc-edit-profile').onclick=()=>window.NGD_TOGGLE_PROFILE_EDIT?.();
     hubData={summaries,certificates,quizAverage,continueWith,nearest};
     applyDashFilter();
