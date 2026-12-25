@@ -28,20 +28,20 @@
             'Your answers point in more than one direction, which is normal while exploring. Start with the top result and try the alternative if it feels closer.'],
     startCourse: ['ابدأ الكورس في بوابة الطلاب', 'Start the course in the student portal'],
     firstCourse: ['الكورس اللي تبدأ بيه', 'The course to start with'],
-    noCourseYet: ['لسه مفيش كورس مسجل في المسار ده على المنصة، فابدأ بالكورس الأقرب ده وتابع صفحة البرامج للجديد.',
-                  'There is no recorded course in this track on the portal yet, so start with this closest course and follow the programs page for new releases.'],
     yourCommittee: ['اللجنة المناسبة لك', 'Your committee'],
     yourRole: ['دورك الأقرب فيها', 'Your closest role in it'],
     applyVolunteer: ['قدّم طلب التطوع', 'Apply to volunteer'],
     otherQuizPath: ['جرّب كمان اختبار اكتشف مسارك', 'Also try the Discover Your Path quiz'],
     otherQuizCommittee: ['جرّب كمان اختبار اختر لجنتك', 'Also try the Choose Your Committee quiz'],
-    introPath: ['15 سؤالًا قصيرًا عن اهتمامك ومهارتك وأسلوبك ووقتك، وفي الآخر نقترح لك المسار والكورس اللي تبدأ بيه.',
-                '15 short questions about your interests, skills, style and time. At the end we suggest your track and the course to start with.'],
-    introCommittee: ['15 سؤالًا قصيرًا عن مهارتك واهتمامك وأسلوب شغلك ووقتك، وفي الآخر نقترح لك لجنة التطوع ودورك فيها.',
-                     '15 short questions about your skills, interests, work style and time. At the end we suggest your volunteer committee and your role in it.']
+    introPath: ['أسئلة قصيرة عن اهتمامك ومهارتك وأسلوبك ووقتك، وفي الآخر نقترح لك المسار والكورس اللي تبدأ بيه.',
+                'Short questions about your interests, skills, style and time. At the end we suggest your track and the course to start with.'],
+    introCommittee: ['أسئلة قصيرة عن مهارتك واهتمامك وأسلوب شغلك ووقتك، وفي الآخر نقترح لك لجنة التطوع ودورك فيها.',
+                     'Short questions about your skills, interests, work style and time. At the end we suggest your volunteer committee and your role in it.']
   };
 
   /* ---------- Path quiz data ---------- */
+  /* Only tracks that already have recorded courses on the portal, so the
+     result always lands on an existing track with a course to start. */
   var TRACKS = {
     tech:     { name: ['المسار التكنولوجي', 'Technology Track'],
                 why: ['بتحب تبني وتجرّب بأدوات رقمية وتحل مشاكل بالتقنية.', 'You like building and experimenting with digital tools and solving problems with technology.'],
@@ -54,97 +54,100 @@
                 course: 'content-writing', courseName: ['كتابة محتوى السوشيال ميديا', 'Content Writing for Social Media'] },
     personal: { name: ['المهارات الشخصية والمهنية', 'Personal & Professional Skills'],
                 why: ['هدفك تطوّر نفسك مهنيًا: حضورك، سيرتك، وتعاملك مع ضغط الشغل.', 'Your goal is professional growth: your presence, your CV, and handling work pressure.'],
-                course: 'soft-skills', courseName: ['كورس المهارات الشخصية', 'Soft Skills Course'] },
-    languages:{ name: ['اللغات', 'Languages'],
-                why: ['اللغة عندك مفتاح الفرص، وبتحب التواصل مع ناس من ثقافات مختلفة.', 'Language is your key to opportunities, and you enjoy connecting across cultures.'],
-                course: 'linkedin-session', courseName: ['سيشن لينكدإن', 'LinkedIn Session'], noCourse: true },
-    research: { name: ['البحث العلمي والتعلم الأكاديمي', 'Scientific Research & Academic Learning'],
-                why: ['بتحب تسأل وتدقق وتوصل للحقيقة بالدليل مش بالانطباع.', 'You love asking, verifying, and reaching truth with evidence, not impressions.'],
-                course: 'ai-course', courseName: ['كورس الذكاء الاصطناعي', 'AI Course'], noCourse: true },
-    camps:    { name: ['المعسكرات والبرامج المكثفة', 'Camps & Intensive Programs'],
-                why: ['بتتعلم أحسن في تجربة مكثفة سريعة مع فريق وتحدي واضح.', 'You learn best in a fast, intensive experience with a team and a clear challenge.'],
-                course: 'ai-video-creation', courseName: ['كورس صناعة الفيديو بالذكاء الاصطناعي', 'AI Video Creation Course'], noCourse: true },
-    training: { name: ['التدريب والتعليم', 'Training & Education'],
-                why: ['بتستمتع تشرح وتبسط المعلومة وتشوف غيرك بيتعلم بسببك.', 'You enjoy explaining, simplifying, and watching others learn because of you.'],
-                course: 'soft-skills', courseName: ['كورس المهارات الشخصية', 'Soft Skills Course'], noCourse: true }
+                course: 'soft-skills', courseName: ['كورس المهارات الشخصية', 'Soft Skills Course'] }
   };
 
   var PATH_Q = [
     [['إيه أكتر حاجة بتشدك لما تتصفح الإنترنت؟', 'What grabs you most online?'], [
-      ['أدوات وتطبيقات جديدة أجربها', 'New tools and apps to try', { tech: 3, camps: 1 }],
-      ['قصص نجاح شركات ورواد أعمال', 'Company and entrepreneur success stories', { business: 3, personal: 1 }],
-      ['تصميمات وفيديوهات ومحتوى ملفت', 'Eye-catching designs, videos and content', { creative: 3 }],
-      ['مقالات وأبحاث بتشرح ظواهر', 'Articles and research explaining phenomena', { research: 3, languages: 1 }]]],
+      ['أدوات وتطبيقات جديدة أجربها', 'New tools and apps to try', {tech: 3}],
+      ['قصص نجاح شركات وفرق عمل', 'Company and team success stories', {business: 3}],
+      ['تصميمات وفيديوهات ومحتوى ملفت', 'Eye-catching designs, videos and content', {creative: 3}],
+      ['نصايح للسيرة الذاتية والمقابلات وتطوير الذات', 'CV, interview and self-development tips', {personal: 3}]
+    ]],
     [['هدفك الأساسي من التعلم دلوقتي؟', 'Your main learning goal right now?'], [
-      ['أبني مهارة تقنية مطلوبة', 'Build an in-demand technical skill', { tech: 3 }],
-      ['أبدأ مشروعي أو أطوّر شغلي', 'Start my project or grow my work', { business: 3, creative: 1 }],
-      ['أبني حضور مهني قوي', 'Build a strong professional presence', { personal: 3, languages: 1 }],
-      ['أعلّم غيري وأشارك خبرتي', 'Teach others and share my experience', { training: 3, research: 1 }]]],
+      ['أبدأ مشروعي أو أطوّر شغلي وأديره صح', 'Start my project or grow and manage my work well', {business: 3}],
+      ['أبني مهارة تقنية مطلوبة', 'Build an in-demand technical skill', {tech: 3}],
+      ['أبني حضور مهني قوي وأستعد لسوق العمل', 'Build a strong professional presence and get job-ready', {personal: 3}],
+      ['أصنع محتوى يوصل لناس أكتر', 'Create content that reaches more people', {creative: 3}]
+    ]],
     [['إيه المهارة الأقرب لك حاليًا؟', 'Which skill is closest to you now?'], [
-      ['التعامل مع الكمبيوتر والبرامج', 'Computers and software', { tech: 3 }],
-      ['الكتابة وصياغة الأفكار', 'Writing and shaping ideas', { creative: 3, research: 1 }],
-      ['الكلام والإقناع والتعامل مع الناس', 'Speaking, persuading, dealing with people', { business: 2, personal: 2, training: 1 }],
-      ['لغة أجنبية بحاول أتقنها', 'A foreign language I am working on', { languages: 3 }]]],
+      ['الكتابة والتصميم وصياغة الأفكار', 'Writing, design and shaping ideas', {creative: 3}],
+      ['الكلام والإقناع والتعامل مع الناس', 'Speaking, persuading, dealing with people', {personal: 3, business: 1}],
+      ['التعامل مع الكمبيوتر والبرامج', 'Computers and software', {tech: 3}],
+      ['تنظيم المهام ومتابعة الشغل', 'Organizing tasks and following up work', {business: 3}]
+    ]],
     [['بتحب تشتغل إزاي؟', 'How do you like to work?'], [
-      ['لوحدي بتركيز عميق', 'Alone, in deep focus', { tech: 2, research: 2 }],
-      ['مع فريق وحركة وتفاعل', 'With a team, energy and interaction', { camps: 3, business: 1 }],
-      ['أمام جمهور أو كاميرا', 'In front of an audience or camera', { creative: 2, training: 2 }],
-      ['بخطط وأتابع تنفيذ غيري', 'Planning and following up on others', { business: 3 }]]],
+      ['أركز على تطوير نفسي وعاداتي', 'Focus on developing myself and my habits', {personal: 3}],
+      ['أصنع حاجة تتشاف وتوصل للناس', 'Make something visible that reaches people', {creative: 3}],
+      ['أخطط وأتابع تنفيذ فريق', 'Plan and follow up a team\'s execution', {business: 3}],
+      ['لوحدي بتركيز عميق قدام الشاشة', 'Alone, in deep focus at the screen', {tech: 3}]
+    ]],
     [['لو هتعمل مشروع صغير في أسبوع، تختار؟', 'A one-week mini project: you pick?'], [
-      ['موقع أو تطبيق بسيط', 'A simple website or app', { tech: 3 }],
-      ['حملة محتوى لمنتج', 'A content campaign for a product', { creative: 3, business: 1 }],
-      ['ورشة تعليمية لزملائك', 'A teaching workshop for peers', { training: 3, camps: 1 }],
-      ['بحث صغير بنتائج موثقة', 'A small documented research piece', { research: 3 }]]],
-    [['وقتك المتاح للتعلم أسبوعيًا؟', 'Time you can give to learning weekly?'], [
-      ['ساعة أو اتنين', 'One or two hours', { personal: 2, languages: 1 }],
-      ['3-5 ساعات بانتظام', '3-5 hours regularly', { tech: 1, creative: 1, business: 1 }],
-      ['يوم كامل مكثف مرة واحدة', 'One full intensive day', { camps: 3 }],
-      ['كل يوم شوية صغيرين', 'A little every day', { languages: 2, research: 1 }]]],
-    [['مستواك الحالي عمومًا؟', 'Your current level overall?'], [
-      ['مبتدئ وببدأ من الصفر', 'Beginner, starting from zero', { personal: 2, camps: 1 }],
-      ['عندي أساسيات وعايز أتعمق', 'I have basics and want depth', { tech: 1, creative: 1, research: 1 }],
-      ['عندي خبرة وعايز أحوّلها لدخل', 'I have experience and want income from it', { business: 2, creative: 1 }],
-      ['عندي خبرة وعايز أعلّمها', 'I have experience and want to teach it', { training: 3 }]]],
-    [['إيه نوع المشاكل اللي تستمتع بحلها؟', 'Problems you enjoy solving?'], [
-      ['مشكلة تقنية ليها حل منطقي', 'A technical problem with a logical fix', { tech: 3 }],
-      ['مشكلة تنظيم وفريق ومواعيد', 'Organization, team and deadline issues', { business: 3 }],
-      ['فكرة مش واصلة للناس', 'An idea not reaching people', { creative: 2, training: 1 }],
-      ['سؤال محدش جاوب عليه بدقة', 'A question nobody answered precisely', { research: 3 }]]],
+      ['موقع أو تطبيق بسيط', 'A simple website or app', {tech: 3}],
+      ['حملة محتوى لمنتج أو فكرة', 'A content campaign for a product or idea', {creative: 3, business: 1}],
+      ['خطة إطلاق مشروع وتوزيع أدوار فريق', 'A project launch plan with team roles', {business: 3}],
+      ['سيرة ذاتية وحساب لينكدإن احترافي', 'A professional CV and LinkedIn profile', {personal: 3}]
+    ]],
     [['إيه الأداة اللي تحب تتقنها؟', 'A tool you would love to master?'], [
-      ['أدوات ذكاء اصطناعي وبرمجة', 'AI and programming tools', { tech: 3, creative: 1 }],
-      ['أدوات تصميم ومونتاج', 'Design and video editing tools', { creative: 3 }],
-      ['أدوات إدارة مشاريع وتسويق', 'Project management and marketing tools', { business: 3 }],
-      ['منصات لغات وترجمة', 'Language and translation platforms', { languages: 3 }]]],
+      ['أدوات إدارة المشاريع والموارد البشرية', 'Project management and HR tools', {business: 3}],
+      ['أدوات تصميم ومونتاج', 'Design and video editing tools', {creative: 3}],
+      ['أدوات ذكاء اصطناعي وبرمجة', 'AI and programming tools', {tech: 3, creative: 1}],
+      ['أدوات العرض والتقديم وتنظيم الوقت', 'Presentation and time-management tools', {personal: 3}]
+    ]],
+    [['إيه نوع المشاكل اللي تستمتع بحلها؟', 'Problems you enjoy solving?'], [
+      ['فكرة مش واصلة للناس', 'An idea not reaching people', {creative: 3, business: 1}],
+      ['مشكلة تقنية ليها حل منطقي', 'A technical problem with a logical fix', {tech: 3}],
+      ['ضغط وتشتت وضعف ثقة في الشغل', 'Pressure, distraction and low confidence at work', {personal: 3}],
+      ['مشكلة تنظيم وفريق ومواعيد', 'Organization, team and deadline issues', {business: 3}]
+    ]],
     [['مين الجمهور اللي تحب تأثر فيه؟', 'The audience you want to impact?'], [
-      ['عملاء بيشتروا منتج أو خدمة', 'Customers buying a product or service', { business: 2, creative: 2 }],
-      ['طلاب بيتعلموا منك', 'Students learning from you', { training: 3 }],
-      ['مجتمع مهني على لينكدإن', 'A professional community on LinkedIn', { personal: 3 }],
-      ['باحثين ومهتمين بالعلم', 'Researchers and science lovers', { research: 2, languages: 1 }]]],
+      ['أصحاب عمل وشبكة مهنية', 'Employers and a professional network', {personal: 3}],
+      ['متابعين بيحبوا المحتوى', 'Followers who love content', {creative: 3}],
+      ['عملاء وفريق بيشتغل معاك', 'Customers and a team working with you', {business: 3}],
+      ['مستخدمين لمنتج أو تطبيق', 'Users of a product or app', {tech: 3}]
+    ]],
     [['شغل أحلامك الأقرب؟', 'Your closest dream job?'], [
-      ['مطور أو متخصص تقني', 'Developer or tech specialist', { tech: 3 }],
-      ['صاحب مشروع أو مدير', 'Business owner or manager', { business: 3 }],
-      ['صانع محتوى أو مصمم', 'Content creator or designer', { creative: 3 }],
-      ['مدرب أو محاضر', 'Trainer or lecturer', { training: 3, personal: 1 }]]],
+      ['مطور أو متخصص تقني', 'Developer or tech specialist', {tech: 3}],
+      ['صانع محتوى أو مصمم', 'Content creator or designer', {creative: 3}],
+      ['صاحب مشروع أو مدير أو مسؤول موارد بشرية', 'Business owner, manager or HR specialist', {business: 3}],
+      ['موظف واثق جاهز للترقي والفرص', 'A confident professional ready for growth and opportunities', {personal: 3}]
+    ]],
     [['بتتعلم أحسن إزاي؟', 'How do you learn best?'], [
-      ['بالتجربة والتطبيق العملي', 'By experimenting and applying', { tech: 2, camps: 2 }],
-      ['بمشاهدة أمثلة وحالات حقيقية', 'Watching real examples and cases', { business: 1, creative: 1, personal: 1 }],
-      ['بالقراءة والتدقيق والمقارنة', 'Reading, verifying and comparing', { research: 3 }],
-      ['بالممارسة اليومية والمحادثة', 'Daily practice and conversation', { languages: 3 }]]],
+      ['بمشاهدة حالات شركات وفرق حقيقية', 'Watching real company and team cases', {business: 3}],
+      ['بالتجربة وبناء حاجة بإيدي', 'By experimenting and building something myself', {tech: 3}],
+      ['بصناعة ونشر محتوى وأخد رأي الناس', 'By creating, publishing and getting feedback', {creative: 3}],
+      ['بالتدريب على مواقف الشغل والمقابلات', 'By practicing work and interview situations', {personal: 3}]
+    ]],
     [['إيه التحدي اللي نفسك تتغلب عليه؟', 'A challenge you want to overcome?'], [
-      ['الخوف من التقنية والكود', 'Fear of technology and code', { tech: 3 }],
-      ['ضعف الظهور المهني والسيرة الذاتية', 'Weak professional presence and CV', { personal: 3 }],
-      ['التشتت وعدم الاستمرار', 'Distraction and inconsistency', { camps: 2, personal: 1 }],
-      ['ضعف لغة أجنبية بيوقف فرصي', 'A weak foreign language blocking opportunities', { languages: 3 }]]],
+      ['ضعف الظهور المهني والسيرة الذاتية', 'Weak professional presence and CV', {personal: 3}],
+      ['الخوف من التقنية والكود', 'Fear of technology and code', {tech: 3}],
+      ['إدارة الناس والمشاريع بثقة', 'Managing people and projects with confidence', {business: 3}],
+      ['أفكار حلوة مش بتتحول لمحتوى', 'Good ideas that never become content', {creative: 3}]
+    ]],
     [['لو حضرت فعالية، تختار؟', 'At an event, you choose?'], [
-      ['هاكاثون أو معسكر مكثف', 'A hackathon or intensive camp', { camps: 3, tech: 1 }],
-      ['جلسة عن ريادة الأعمال', 'An entrepreneurship session', { business: 3 }],
-      ['ورشة صناعة محتوى', 'A content creation workshop', { creative: 3 }],
-      ['محاضرة علمية متخصصة', 'A specialized scientific lecture', { research: 2, training: 1 }]]],
+      ['ورشة صناعة محتوى وتصميم', 'A content creation and design workshop', {creative: 3}],
+      ['جلسة مهارات شخصية واستعداد مهني', 'A soft-skills and career-readiness session', {personal: 3}],
+      ['ورشة برمجة أو ذكاء اصطناعي', 'A programming or AI workshop', {tech: 3}],
+      ['جلسة ريادة أعمال وإدارة', 'An entrepreneurship and management session', {business: 3}]
+    ]],
+    [['لو عندك أسبوع فاضي، تطلع منه بإيه؟', 'A free week: what do you produce?'], [
+      ['خطة مشروع أو نظام شغل لفريق', 'A project plan or work system for a team', {business: 3}],
+      ['سلسلة محتوى أو تصميمات جاهزة للنشر', 'A content series or designs ready to publish', {creative: 3}],
+      ['تطبيق أو موقع شغال', 'A working app or website', {tech: 3}],
+      ['ملف مهني قوي وخطة تطوير لنفسك', 'A strong professional profile and self-development plan', {personal: 3}]
+    ]],
+    [['إيه علامة النجاح اللي تفرحك أكتر؟', 'The success sign that makes you happiest?'], [
+      ['منتج تقني شغال والناس بتستخدمه', 'A working tech product people use', {tech: 3}],
+      ['فريق منظم ومشروع بيحقق نتائج', 'An organized team and a project delivering results', {business: 3}],
+      ['محتوى بينتشر وبيأثر في الناس', 'Content spreading and impacting people', {creative: 3}],
+      ['فرصة شغل أو ترقية بسبب حضورك المهني', 'A job opportunity or promotion thanks to your professional presence', {personal: 3}]
+    ]],
     [['جملة توصفك أكتر؟', 'The sentence that describes you most?'], [
-      ['أحب أبني حاجة تشتغل', 'I love building things that work', { tech: 3 }],
-      ['أحب أقود وأنظم وأنجز', 'I love leading, organizing, delivering', { business: 3, camps: 1 }],
-      ['أحب أبدع وأوصل إحساس', 'I love creating and conveying feeling', { creative: 3 }],
-      ['أحب أشرح وأبسط وأعلّم', 'I love explaining, simplifying, teaching', { training: 3 }]]]
+      ['أحب أبدع وأوصل إحساس وفكرة', 'I love creating and conveying feeling and ideas', {creative: 3}],
+      ['أحب أطوّر نفسي وأبني مستقبلي المهني', 'I love developing myself and building my career', {personal: 3}],
+      ['أحب أبني حاجة تشتغل', 'I love building things that work', {tech: 3}],
+      ['أحب أقود وأنظم وأنجز مع فريق', 'I love leading, organizing and delivering with a team', {business: 3}]
+    ]]
   ];
 
   /* ---------- Committee quiz data ---------- */
@@ -327,7 +330,6 @@
       '<p>' + esc(t(o.why)) + '</p>';
     if (kind !== 'committee') {
       html += '<p><strong>' + esc(t(UI.firstCourse)) + ':</strong> ' + esc(t(o.courseName)) + '</p>';
-      if (o.noCourse) html += '<p class="notice">' + esc(t(UI.noCourseYet)) + '</p>';
       if (!isAlt) html += '<p class="button-row"><a class="btn" href="student.html?course=' + o.course + '">' + esc(t(UI.startCourse)) + '</a></p>';
     } else if (!isAlt) {
       html += '<p class="button-row"><a class="btn" href="volunteer.html">' + esc(t(UI.applyVolunteer)) + '</a></p>';
