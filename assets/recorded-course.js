@@ -124,7 +124,7 @@
   }
   /* ===== تكامل دور الطالب (2026-12-25): خطتي + تنبيهاتي + خطوتي الجاية =====
      يربط الموجود فقط: تقدم البوابة وشهاداتها، خطة مخطط المذاكرة المحفوظة
-     على الجهاز (ngd-plan-inputs/checks)، إعلانات الأكاديمية، ومساعد
+     في حساب الطالب (مع نسخة محلية للعمل دون اتصال)، إعلانات الأكاديمية، ومساعد
      عبقرينو بملخص مستوى الطالب ليرشح الخطوة الجاية. */
   let hubData=null;
   const hubLang=()=>String(document.documentElement.lang||'ar').startsWith('en')?'en':'ar';
@@ -133,7 +133,7 @@
     noPlan:['لسه ما عملتش خطة مذاكرة. اعمل خطة لكورسك وهتظهر هنا وتتابعها من لوحتك.','You have not made a study plan yet. Build one for your course and it will show here.'],
     makePlan:['اعمل خطتي','Build my plan'], openPlan:['افتح خطتي','Open my plan'],
     deletePlan:['مسح الخطة','Delete plan'],
-    deletePlanConfirm:['متأكد إنك عايز تمسح خطتك؟ هتتمسح الخطة المحفوظة وعلامات إنجازها من الجهاز ده.','Are you sure you want to delete your plan? The saved plan and its checkmarks will be removed from this device.'],
+    deletePlanConfirm:['متأكد إنك عايز تمسح خطتك؟ هتتمسح الخطة المحفوظة في حسابك وعلامات إنجازها.','Are you sure you want to delete your plan? The plan saved to your account and its checkmarks will be removed.'],
     finishOn:['تخلص يوم','Finish by'], hoursDay:['ساعة مذاكرة في اليوم','study hours/day'],
     planDone:['خلصت من خطتك','of your plan done'],
     todayStudy:['النهاردة يوم مذاكرة حسب خطتك','Today is a study day in your plan'],
@@ -252,8 +252,12 @@
   }
   function planInfo(){
     let inputs=null,checks={};
-    try{inputs=JSON.parse(localStorage.getItem('ngd-plan-inputs')||'null')}catch(_){}
-    try{checks=JSON.parse(localStorage.getItem('ngd-plan-checks')||'{}')}catch(_){}
+    const accountPlan=window.NGDStudyPlanSync?.accountRecord?.();
+    if(accountPlan){inputs=accountPlan.inputs;checks=accountPlan.checks||{};}
+    else{
+      try{inputs=JSON.parse(localStorage.getItem('ngd-plan-inputs')||'null')}catch(_){}
+      try{checks=JSON.parse(localStorage.getItem('ngd-plan-checks')||'{}')}catch(_){}
+    }
     if(!inputs||!inputs.course) return null;
     const summary=hubData.summaries.find(x=>x.course.id===inputs.course);
     if(!summary) return null;
@@ -384,16 +388,13 @@
       if(c) openCourse(c);
     });
     const deletePlanBtn=document.getElementById('rc-delete-plan');
-    if(deletePlanBtn)deletePlanBtn.onclick=()=>{
+    if(deletePlanBtn)deletePlanBtn.onclick=async()=>{
       if(!window.confirm(ht('deletePlanConfirm'))) return;
-      try{localStorage.removeItem('ngd-plan-inputs');}catch(_){}
-      try{
-        const checks=JSON.parse(localStorage.getItem('ngd-plan-checks')||'{}');
-        const prefix=(deletePlanBtn.dataset.course||'')+'|';
-        Object.keys(checks).filter(k=>k.startsWith(prefix)).forEach(k=>delete checks[k]);
-        if(Object.keys(checks).length) localStorage.setItem('ngd-plan-checks',JSON.stringify(checks));
-        else localStorage.removeItem('ngd-plan-checks');
-      }catch(_){}
+      deletePlanBtn.disabled=true;
+      if(window.NGDStudyPlanSync) await window.NGDStudyPlanSync.clear();
+      else {
+        try{localStorage.removeItem('ngd-plan-inputs');localStorage.removeItem('ngd-plan-checks');localStorage.removeItem('ngd-plan-updated-at');}catch(_){}
+      }
       renderHub();
     };
     const annBtn=document.getElementById('rc-view-announcements');
@@ -922,7 +923,10 @@
     profileComplete=typeof window.NGD_PROFILE_COMPLETE==='boolean'
       ? window.NGD_PROFILE_COMPLETE
       : requiredProfileFields.every(f=>String(profile?.[f]||'').trim());
-    await restoreFromServer();
+    await Promise.all([
+      restoreFromServer(),
+      window.NGDStudyPlanSync ? window.NGDStudyPlanSync.init().catch(()=>null) : Promise.resolve(null)
+    ]);
     render();
     // رابط مباشر من بحث الرئيسية: student.html?course=<id>&lesson=<id>
     try{

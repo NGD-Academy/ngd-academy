@@ -63,6 +63,8 @@
     print: ['اطبع الجدول', 'Print schedule'],
     download: ['نزّل الجدول (تقويم)', 'Download schedule (calendar)'],
     toCalc: ['مش عارف الوقت المناسب؟ جرّب حاسبة وقت التعلم', 'Not sure about the pace? Try the learning-time calculator'],
+    savedAccount: ['خطتك محفوظة في حسابك وتظهر لك من أي جهاز.', 'Your plan is saved to your account and available on any device.'],
+    savedLocal: ['سجّل دخولك عشان خطتك تتحفظ في حسابك وتظهر من أي جهاز.', 'Sign in to save your plan to your account and use it on any device.'],
     warnTight: ['الوقت اللي اخترته ضيق على الكورس ده.', 'The time you chose is tight for this course.'],
     warnNeed: ['محتاج على الأقل', 'You need at least'],
     warnOr: ['أو تزود المذاكرة لـ', 'or raise studying to'],
@@ -230,6 +232,8 @@
       });
     });
 
+    var applyingAccountPlan = false;
+    var accountPlanReady = !window.NGDStudyPlanSync;
     function render() {
       var course = courseById(document.getElementById('p-course').value);
       var start = parseDate(document.getElementById('p-start').value) || today;
@@ -243,13 +247,17 @@
       } else {
         windowDays = Math.min(365, Math.max(1, +document.getElementById('p-days').value || 14));
       }
-      try {
-        localStorage.setItem('ngd-plan-inputs', JSON.stringify({
-          course: course.id, start: iso(start), mode: state.mode,
-          days: +document.getElementById('p-days').value || 14,
-          end: document.getElementById('p-end').value, hours: hours, rest: rest
-        }));
-      } catch (e) {}
+      var planInputs = {
+        course: course.id, start: iso(start), mode: state.mode,
+        days: +document.getElementById('p-days').value || 14,
+        end: document.getElementById('p-end').value, hours: hours, rest: rest
+      };
+      try { localStorage.setItem('ngd-plan-inputs', JSON.stringify(planInputs)); } catch (e) {}
+      if (accountPlanReady && !applyingAccountPlan && window.NGDStudyPlanSync) {
+        var savedChecks = {};
+        try { savedChecks = JSON.parse(localStorage.getItem('ngd-plan-checks') || '{}'); } catch (e) {}
+        window.NGDStudyPlanSync.save(planInputs, savedChecks);
+      }
       document.getElementById('p-calc-link').href = 'learning-calculator.html?course=' + course.id;
 
       var plan = buildPlan(course, start, windowDays, hours, restSet);
@@ -280,6 +288,7 @@
         '<div class="ngd-stat"><b>' + plan.groups.length + '</b><span>' + t(UI.studyDays) + '</span></div>' +
         '<div class="ngd-stat"><b>' + fmtDate(plan.dates[plan.dates.length - 1]) + '</b><span>' + t(UI.finishOn) + '</span></div></div>';
       html += '<p style="color:#4F5B66">' + t(UI.note) + '</p>';
+      html += '<p class="ngd-plan-save-status" style="color:#4F5B66">' + t(window.NGDStudyPlanSync && window.NGDStudyPlanSync.isSignedIn() ? UI.savedAccount : UI.savedLocal) + '</p>';
       if (!plan.feasible) {
         var needHours = Math.ceil((total / Math.max(1, plan.windowStudyDays)) / 15) * 15 / 60;
         html += '<div class="ngd-warn"><strong>' + t(UI.warnTight) + '</strong> ' + t(UI.warnNeed) + ' ' +
@@ -325,10 +334,12 @@
           b.closest('.ngd-item').classList.toggle('done', b.checked);
           var ids = [];
           out.querySelectorAll('input[data-item]:checked').forEach(function (x) { ids.push(x.getAttribute('data-item')); });
+          var allChecks = {};
           try {
-            var all = JSON.parse(localStorage.getItem('ngd-plan-checks') || '{}');
-            all[key] = ids; localStorage.setItem('ngd-plan-checks', JSON.stringify(all));
+            allChecks = JSON.parse(localStorage.getItem('ngd-plan-checks') || '{}');
+            allChecks[key] = ids; localStorage.setItem('ngd-plan-checks', JSON.stringify(allChecks));
           } catch (e) {}
+          if (accountPlanReady && window.NGDStudyPlanSync) window.NGDStudyPlanSync.save(planInputs, allChecks);
           updateProgress();
         });
       });
@@ -361,6 +372,31 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
     form.addEventListener('change', render);
     render();
+    if (window.NGDStudyPlanSync) {
+      window.NGDStudyPlanSync.init().then(function (record) {
+        accountPlanReady = true;
+        if (!record || !record.inputs) { render(); return; }
+        var explicit = q.get('start') || q.get('days') || q.get('end') || q.get('hours');
+        if (explicit) { render(); return; }
+        applyingAccountPlan = true;
+        state.mode = record.inputs.mode || 'days';
+        document.getElementById('p-course').value = record.inputs.course;
+        document.getElementById('p-start').value = record.inputs.start || iso(today);
+        document.getElementById('p-days').value = record.inputs.days || 14;
+        document.getElementById('p-end').value = record.inputs.end || iso(addDays(today, 13));
+        document.getElementById('p-hours').value = record.inputs.hours || 1;
+        form.querySelectorAll('.p-rest').forEach(function (box) {
+          box.checked = (record.inputs.rest || [5]).indexOf(+box.value) >= 0;
+        });
+        form.querySelectorAll('.ngd-mode button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-mode') === state.mode);
+        });
+        document.getElementById('p-days').hidden = state.mode === 'end';
+        document.getElementById('p-end').hidden = state.mode === 'days';
+        render();
+        applyingAccountPlan = false;
+      }).catch(function () { accountPlanReady = true; });
+    }
   }
 
   /* ---------------- Learning-time calculator ---------------- */

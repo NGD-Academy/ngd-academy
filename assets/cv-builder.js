@@ -846,9 +846,9 @@
   async function extractPdf(buf) {
     try {
       const pdfjs = await loadPdfJs();
-      const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+      const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, enableScripting: false }).promise;
       const pages = [];
-      for (let i = 1; i <= pdf.numPages; i++) {
+      for (let i = 1; i <= Math.min(pdf.numPages, 30); i++) {
         const page = await pdf.getPage(i);
         const tc = await page.getTextContent();
         const rows = [];

@@ -6,6 +6,7 @@
   var form = document.getElementById("trainer-form");
   if (!form) return;
   var status = document.getElementById("trainer-status");
+  var renderedAt = Date.now();
   var submit = document.getElementById("trainer-submit");
   var T = {
     ar: {
@@ -14,7 +15,8 @@
       fail: "تعذر إرسال الطلب الآن. جرّب مرة أخرى، أو أرسله عبر بريد الأكاديمية ngd.academy@gmail.com.",
       short: "اكتب خبرتك في موضوع التدريب بجمل أوضح قبل الإرسال.",
       missing: "من فضلك املأ كل الحقول قبل الإرسال، فكلها مطلوبة.",
-      cooldown: "أرسلت طلبًا منذ قليل. انتظر دقيقة قبل إرسال طلب آخر."
+      cooldown: "أرسلت طلبًا منذ قليل. انتظر دقيقة قبل إرسال طلب آخر.",
+      invalid: "راجع البريد الإلكتروني ورقم الهاتف والروابط قبل الإرسال."
     },
     en: {
       sending: "Sending your application…",
@@ -22,7 +24,8 @@
       fail: "Your application could not be sent now. Try again, or send it via the academy email ngd.academy@gmail.com.",
       short: "Please describe your experience in the training topic more clearly before sending.",
       missing: "Please fill in every field before sending; all fields are required.",
-      cooldown: "You sent an application a moment ago. Please wait a minute before sending another."
+      cooldown: "You sent an application a moment ago. Please wait a minute before sending another.",
+      invalid: "Please check the email, phone number and links before sending."
     }
   };
   form.addEventListener("submit", function (e) {
@@ -30,6 +33,7 @@
     var t = T[lang()];
     var data = new FormData(form);
     if (String(data.get("website") || "").trim()) return; /* honeypot */
+    if (Date.now() - renderedAt < 3000) { status.textContent = t.cooldown; return; } /* time trap */
     try {
       var last = Number(localStorage.getItem("ngd-trainer-last") || 0);
       if (Date.now() - last < 60000) { status.textContent = t.cooldown; return; }
@@ -58,6 +62,11 @@
       return;
     }
     if (payload.experience.length < 10) { status.textContent = t.short; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email) ||
+        !/^[+0-9][0-9\s-]{7,39}$/.test(payload.phone) ||
+        /(?:javascript|data|vbscript):/i.test(payload.links)) {
+      status.textContent = t.invalid; return;
+    }
     var cfg = window.NGD_SUPABASE_CONFIG || {};
     if (!cfg.supabaseUrl || !cfg.supabaseKey) { status.textContent = t.fail; return; }
     submit.disabled = true;
