@@ -48,6 +48,8 @@
       links: String(data.get("links") || "").trim(),
       notes: String(data.get("notes") || "").trim()
     };
+    var caps = { name: 120, email: 160, phone: 40, specialty: 160, track: 80, topic: 200, audience: 200, format: 80, sessions_count: 60, experience: 3000, links: 1000, notes: 1000 };
+    Object.keys(caps).forEach(function (k) { payload[k] = payload[k].slice(0, caps[k]); });
     var missing = Object.keys(payload).filter(function (k) { return !payload[k]; });
     if (missing.length) {
       status.textContent = t.missing;

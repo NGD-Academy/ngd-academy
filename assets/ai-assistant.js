@@ -252,7 +252,10 @@
     var h = 0; for (var i = 0; i < text.length; i++) h = ((h << 5) - h + text.charCodeAt(i)) | 0;
     return "a" + (h >>> 0).toString(36) + "-" + text.length;
   }
+  var lastRatingAt = 0;
   function sendRating(rating) {
+    if (Date.now() - lastRatingAt < 10000) return;
+    lastRatingAt = Date.now();
     var cfg = window.NGD_SUPABASE_CONFIG;
     if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) return;
     try {

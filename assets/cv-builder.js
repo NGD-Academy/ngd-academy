@@ -835,25 +835,11 @@
   let pdfJsPromise = null;
   function loadPdfJs() {
     if (!pdfJsPromise) pdfJsPromise = (async () => {
-      const sources = [
-        ['assets/vendor/pdf.min.js', 'assets/vendor/pdf.worker.min.js'],
-        ['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-         'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js']
-      ];
-      let lastErr = null;
-      for (const [src, worker] of sources) {
-        try {
-          await new Promise((resolve, reject) => {
-            const sc = document.createElement('script');
-            sc.src = src; sc.onload = resolve; sc.onerror = reject;
-            document.head.appendChild(sc);
-          });
-          if (!window.pdfjsLib) throw new Error('pdfjs-missing');
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = worker;
-          return window.pdfjsLib;
-        } catch (e) { lastErr = e; }
-      }
-      throw lastErr || new Error('pdfjs-load');
+      /* pdf.js 4.10.38 local only (fixes CVE-2024-4367 in 3.11.174);
+         no CDN fallback, so no third-party script can substitute it. */
+      const lib = await import(new URL('assets/vendor/pdf.min.mjs', window.location.href).href);
+      lib.GlobalWorkerOptions.workerSrc = new URL('assets/vendor/pdf.worker.min.mjs', window.location.href).href;
+      return lib;
     })();
     return pdfJsPromise;
   }
